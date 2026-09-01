@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+  <!-- Proton Official Shield Emblem -->
+  <defs>
+    <linearGradient id="protonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B365D"/>
+      <stop offset="100%" stop-color="#08172E"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="135" stroke="#1A1A1A" stroke-width="14" fill="url(#protonGrad)"/>
+  <circle cx="150" cy="150" r="115" stroke="#C0C0C0" stroke-width="6" fill="none"/>
+  <!-- Roaring Tiger Head Silhouette -->
+  <path d="M110 80 C135 75 185 85 210 120 C225 142 225 170 215 195 C200 225 160 235 135 225 C115 215 95 195 90 170 C85 145 92 120 110 80 Z" fill="#E51D24"/>
+  <path d="M130 110 C150 100 180 115 190 135 C195 145 195 160 185 175 C175 188 150 195 135 185 C120 175 115 155 120 135 C122 125 125 115 130 110 Z" fill="#FFFFFF"/>
+  <polygon points="150,135 175,160 145,170" fill="#1B365D"/>
+</svg>

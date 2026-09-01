@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+  <!-- Perodua Official Dual Loop Emblem -->
+  <path d="M150 15 C85 15 35 55 35 100 C35 145 85 185 150 185 C215 185 265 145 265 100 C265 55 215 15 150 15 Z" stroke="#1A1A1A" stroke-width="14" fill="none"/>
+  <path d="M125 45 C80 45 55 70 55 100 C55 130 80 155 125 155 C165 155 185 130 185 100 C185 70 165 45 125 45 Z" stroke="#008040" stroke-width="12" fill="none"/>
+  <path d="M125 45 C170 45 205 70 205 100 C205 130 170 155 125 155" stroke="#E51D24" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <circle cx="168" cy="100" r="14" fill="#008040"/>
+  <circle cx="168" cy="100" r="7" fill="#FFFFFF"/>
+</svg>

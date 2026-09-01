@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+  <!-- Daihatsu Official Red Stylized D -->
+  <path d="M50 30 L160 30 C220 30 250 60 250 100 C250 140 220 170 160 170 L50 170 Z" fill="#E51D24"/>
+  <path d="M85 62 L150 62 C185 62 205 78 205 100 C205 122 185 138 150 138 L85 138 Z" fill="#FFFFFF"/>
+  <polygon points="85,62 170,100 85,138" fill="#E51D24"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" fill="none">
+  <!-- Mitsubishi Official Three Red Diamonds -->
+  <!-- Top Diamond -->
+  <polygon points="150,15 185,75 150,135 115,75" fill="#E51D24"/>
+  <!-- Bottom Right Diamond -->
+  <polygon points="190,140 225,200 155,200 120,140" fill="#E51D24"/>
+  <!-- Bottom Left Diamond -->
+  <polygon points="110,140 180,200 110,200 75,140" fill="#E51D24"/>
+</svg>
