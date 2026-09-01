@@ -1,0 +1,83 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { connectToDatabase } from '@/lib/mongodb';
+import Part from '@/models/Part';
+
+export async function GET(request: NextRequest) {
+  try {
+    await connectToDatabase();
+    const { searchParams } = new URL(request.url);
+
+    const query = searchParams.get('q');
+    const brand = searchParams.get('brand');
+    const model = searchParams.get('model');
+    const category = searchParams.get('category');
+    const featured = searchParams.get('featured');
+    const sort = searchParams.get('sort') || 'newest';
+    const limit = parseInt(searchParams.get('limit') || '50', 10);
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const filter: Record<string, any> = {};
+
+    if (brand && brand !== 'all') {
+      filter.brand = { $regex: new RegExp(`^${brand}$`, 'i') };
+    }
+
+    if (model && model !== 'all') {
+      filter.vehicleModels = { $regex: new RegExp(model, 'i') };
+    }
+
+    if (category && category !== 'all') {
+      filter.category = category;
+    }
+
+    if (featured === 'true') {
+      filter.isFeatured = true;
+    }
+
+    if (query) {
+      filter.$or = [
+        { name: { $regex: query, $options: 'i' } },
+        { partNumber: { $regex: query, $options: 'i' } },
+        { description: { $regex: query, $options: 'i' } },
+        { vehicleModels: { $regex: query, $options: 'i' } },
+      ];
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let sortOption: Record<string, any> = { createdAt: -1 };
+    if (sort === 'price_asc') sortOption = { priceLKR: 1 };
+    if (sort === 'price_desc') sortOption = { priceLKR: -1 };
+    if (sort === 'name_asc') sortOption = { name: 1 };
+
+    const parts = await Part.find(filter).sort(sortOption).limit(limit).lean();
+
+    return NextResponse.json({
+      success: true,
+      count: parts.length,
+      data: parts,
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to fetch parts';
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    await connectToDatabase();
+    const body = await request.json();
+
+    if (!body.name || !body.partNumber || !body.brand || !body.priceLKR) {
+      return NextResponse.json(
+        { success: false, error: 'Missing required part details' },
+        { status: 400 }
+      );
+    }
+
+    const newPart = await Part.create(body);
+    return NextResponse.json({ success: true, data: newPart }, { status: 201 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to create part';
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
+  }
+}

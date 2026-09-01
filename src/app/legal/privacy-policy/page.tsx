@@ -1,0 +1,30 @@
+import React from 'react';
+import Link from 'next/link';
+
+export default function PrivacyPolicyPage() {
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-12 text-gray-800">
+      <nav className="text-xs text-gray-500 mb-4">
+        <Link href="/" className="hover:underline">Home</Link> / <span>Privacy Policy</span>
+      </nav>
+      <h1 className="text-3xl font-black mb-6 text-gray-900">Privacy Policy</h1>
+      <div className="space-y-4 text-sm text-gray-700 leading-relaxed bg-white p-8 rounded-2xl border border-gray-200 shadow-xs">
+        <p>
+          At <strong>Janatha Motors</strong> (Panchikawatta, Colombo 10), we are committed to protecting the privacy of our customers and website visitors.
+        </p>
+        <h2 className="text-base font-bold text-gray-900 pt-2">1. Information We Collect</h2>
+        <p>
+          When you place an order or submit a spare part inquiry on our website, we collect your name, phone number, delivery address, and vehicle details (including optional chassis numbers) to verify OEM fitment and complete courier dispatch.
+        </p>
+        <h2 className="text-base font-bold text-gray-900 pt-2">2. How We Use Your Information</h2>
+        <p>
+          Your information is solely used for order processing, logistics coordination with courier partners across Sri Lanka, and technical parts consultation. We never sell or share your data with third-party advertisers.
+        </p>
+        <h2 className="text-base font-bold text-gray-900 pt-2">3. Data Security</h2>
+        <p>
+          All order records are securely stored within our encrypted database with access restricted to authorized Janatha Motors sales and fulfillment personnel.
+        </p>
+      </div>
+    </div>
+  );
+}

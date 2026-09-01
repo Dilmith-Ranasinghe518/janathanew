@@ -1,0 +1,224 @@
+'use client';
+
+import React, { useState } from 'react';
+import { MessageSquare, X, CheckCircle2, Phone, Search, Car, HelpCircle } from 'lucide-react';
+
+export const QuickInquiryModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
+  isOpen,
+  onClose,
+}) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    vehicleMake: 'Perodua',
+    vehicleModel: 'Axia',
+    year: '2019',
+    chassisNumber: '',
+    partRequired: '',
+    message: '',
+  });
+
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubmitted(true);
+      }
+    } catch (err) {
+      console.error('Inquiry submission error', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-scaleUp">
+        {/* Header */}
+        <div className="flex items-center justify-between p-5 bg-[#111418] text-white">
+          <div className="flex items-center gap-2">
+            <Search className="w-5 h-5 text-[#E51D24]" />
+            <div>
+              <h3 className="text-sm font-bold">OEM Part & Chassis Finder</h3>
+              <p className="text-[11px] text-gray-400">
+                Can&apos;t find your part? Let our master technicians check the OEM catalogue.
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-1.5 text-gray-400 hover:text-white rounded-lg transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {submitted ? (
+          <div className="p-8 text-center space-y-4">
+            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-8 h-8" />
+            </div>
+            <h4 className="text-lg font-bold text-gray-900">Inquiry Received!</h4>
+            <p className="text-xs text-gray-600">
+              Our technical team in Panchikawatta is verifying part availability for your{' '}
+              <strong className="text-gray-900">{formData.vehicleMake} {formData.vehicleModel}</strong>.
+              We will contact you via WhatsApp / Phone shortly.
+            </p>
+            <div className="pt-2">
+              <button
+                onClick={onClose}
+                className="px-6 py-2.5 rounded-lg bg-[#E51D24] text-white text-xs font-bold uppercase tracking-wider"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-3.5">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                  Your Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Nimal"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                  Phone / WhatsApp *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="077 123 4567"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                  Make *
+                </label>
+                <select
+                  value={formData.vehicleMake}
+                  onChange={(e) => setFormData({ ...formData, vehicleMake: e.target.value })}
+                  className="w-full px-2.5 py-2 rounded-lg border border-gray-300 text-xs bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                >
+                  <option value="Perodua">Perodua</option>
+                  <option value="Proton">Proton</option>
+                  <option value="Toyota">Toyota</option>
+                  <option value="Daihatsu">Daihatsu</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                  Model *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Axia / Wira"
+                  value={formData.vehicleModel}
+                  onChange={(e) => setFormData({ ...formData, vehicleModel: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                  Year
+                </label>
+                <input
+                  type="text"
+                  placeholder="2018"
+                  value={formData.year}
+                  onChange={(e) => setFormData({ ...formData, year: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                Part Required / Description *
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. Steering rack assembly, Front bumper, Cylinder head"
+                value={formData.partRequired}
+                onChange={(e) => setFormData({ ...formData, partRequired: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                Chassis / Frame Number (Optional - for 100% exact match)
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. B201R-123456"
+                value={formData.chassisNumber}
+                onChange={(e) => setFormData({ ...formData, chassisNumber: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs font-mono focus:ring-2 focus:ring-[#E51D24] focus:outline-none uppercase"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50"
+            >
+              {loading ? 'Submitting...' : 'Send Inquiry to Janatha Motors'}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const FloatingWhatsApp: React.FC = () => {
+  return (
+    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2 group">
+      <div className="hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg">
+        Need help finding parts? Chat on WhatsApp
+      </div>
+      <a
+        href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center justify-center w-13 h-13 rounded-full bg-[#25D366] hover:bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 hover:scale-105 transition-all"
+        aria-label="WhatsApp Us"
+      >
+        <MessageSquare className="w-6 h-6 fill-white" />
+      </a>
+    </div>
+  );
+};
