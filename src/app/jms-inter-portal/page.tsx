@@ -7,7 +7,6 @@ import {
   Package,
   Car,
   MessageSquare,
-  Database,
   Plus,
   Search,
   Edit2,
@@ -99,7 +98,7 @@ export default function ManagementPortalPage() {
 
   // Tab state
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'parts' | 'models' | 'inquiries' | 'system'
+    'overview' | 'parts' | 'models' | 'inquiries'
   >('overview');
 
   // Data states
@@ -568,41 +567,6 @@ export default function ManagementPortalPage() {
     });
   };
 
-  // --- SEED DATABASE ACTION ---
-  const handleSeedDatabase = () => {
-    setConfirmDialog({
-      isOpen: true,
-      title: 'Re-Seed Catalog Database',
-      message: (
-        <span>
-          This will seed standard genuine Perodua &amp; Proton components and vehicle models into MongoDB. Proceed?
-        </span>
-      ),
-      confirmLabel: 'Seed Database Now',
-      cancelLabel: 'Cancel',
-      type: 'warning',
-      onConfirm: async () => {
-        setActionLoading(true);
-        try {
-          const res = await fetch('/api/seed', { method: 'POST' });
-          const data = await res.json();
-          if (data.success) {
-            showNotification('success', 'Database seeded successfully with genuine parts & vehicle models.');
-            fetchData();
-          } else {
-            showNotification('error', data.error || 'Seed failed.');
-          }
-        } catch (err) {
-          console.error(err);
-          showNotification('error', 'Error calling seed endpoint.');
-        } finally {
-          setActionLoading(false);
-          setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
-        }
-      },
-    });
-  };
-
   // Filtered Parts
   const filteredParts = parts.filter((part) => {
     if (partsBrandFilter !== 'all' && part.brand.toLowerCase() !== partsBrandFilter.toLowerCase()) {
@@ -839,7 +803,6 @@ export default function ManagementPortalPage() {
               icon: MessageSquare,
               highlight: newInquiriesCount > 0,
             },
-            { id: 'system', label: 'Database & Tools', icon: Database },
           ].map((tab) => {
             const IconComp = tab.icon;
             const isActive = activeTab === tab.id;
@@ -1431,37 +1394,6 @@ export default function ManagementPortalPage() {
           </div>
         )}
 
-        {/* ================= TAB 5: SYSTEM & SEED TOOLS ================= */}
-        {activeTab === 'system' && (
-          <div className="max-w-3xl space-y-6 animate-fadeIn">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Database & System Controls
-              </h2>
-              <p className="text-xs text-gray-400">
-                Manage backend database state and seed catalog records.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#161B22] border border-gray-800 space-y-4">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Database className="w-4 h-4 text-[#E51D24]" />
-                <span>Re-Seed Initial Catalog</span>
-              </h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                If your MongoDB database is empty or missing initial Perodua and Proton components, use this button to seed sample genuine parts and vehicle models from <code className="text-red-400 font-mono">seedData.ts</code>.
-              </p>
-              <button
-                onClick={handleSeedDatabase}
-                disabled={actionLoading}
-                className="px-5 py-2.5 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-md flex items-center gap-2 disabled:opacity-50"
-              >
-                <RefreshCw className={`w-4 h-4 ${actionLoading ? 'animate-spin' : ''}`} />
-                <span>{actionLoading ? 'Seeding Database...' : 'Seed Database Now'}</span>
-              </button>
-            </div>
-          </div>
-        )}
       </main>
 
       {/* --- MODAL: ADD / EDIT PART --- */}
