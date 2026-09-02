@@ -175,11 +175,19 @@ export default function PartDetailPage({
                 </div>
 
                 <div className="text-right">
-                  <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                    {part.stock > 0 ? `In Stock (${part.stock} units)` : 'Available on Request'}
+                  <span
+                    className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
+                      part.stock > 0
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-rose-100 text-rose-800'
+                    }`}
+                  >
+                    {part.stock > 0 ? 'In Stock' : 'Out of Stock'}
                   </span>
                   <span className="text-[10px] text-gray-500 block mt-1">
-                    Colombo 24h courier dispatch
+                    {part.stock > 0
+                      ? 'Colombo 24h courier dispatch'
+                      : 'Available on request / special order'}
                   </span>
                 </div>
               </div>

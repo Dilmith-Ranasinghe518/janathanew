@@ -131,8 +131,14 @@ export const FeaturedParts: React.FC = () => {
 
                     {/* Stock Status Badge */}
                     <div className="absolute top-2.5 right-2.5">
-                      <span className="px-2 py-0.5 rounded bg-emerald-600/90 backdrop-blur-sm text-[10px] font-bold text-white shadow-sm">
-                        {part.stock > 0 ? `In Stock (${part.stock})` : 'Order on Request'}
+                      <span
+                        className={`px-2.5 py-0.5 rounded backdrop-blur-sm text-[10px] font-bold shadow-sm ${
+                          part.stock > 0
+                            ? 'bg-emerald-600/90 text-white'
+                            : 'bg-rose-600/90 text-white'
+                        }`}
+                      >
+                        {part.stock > 0 ? 'In Stock' : 'Out of Stock'}
                       </span>
                     </div>
 
