@@ -34,6 +34,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { CustomConfirmDialog } from '@/components/CustomConfirmDialog';
 
 interface PartItem {
   _id: string;
@@ -146,6 +147,22 @@ export default function ManagementPortalPage() {
     description: '1.0L VVT-i Eco Engine',
     image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=800',
     accentColor: '#E51D24',
+  });
+
+  // Custom Confirm Dialog State
+  const [confirmDialog, setConfirmDialog] = useState<{
+    isOpen: boolean;
+    title: string;
+    message: React.ReactNode;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    type?: 'danger' | 'warning' | 'info';
+    onConfirm: () => Promise<void> | void;
+  }>({
+    isOpen: false,
+    title: '',
+    message: '',
+    onConfirm: () => {},
   });
 
   // Check existing session
@@ -316,21 +333,39 @@ export default function ManagementPortalPage() {
     }
   };
 
-  const handleDeletePart = async (id: string, name: string) => {
-    if (!confirm(`Are you sure you want to permanently delete "${name}"?`)) return;
-    try {
-      const res = await fetch(`/api/parts/${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        showNotification('success', 'Part deleted.');
-        setParts(parts.filter((p) => p._id !== id));
-      } else {
-        showNotification('error', data.error || 'Failed to delete.');
-      }
-    } catch (err) {
-      console.error(err);
-      showNotification('error', 'Network error deleting part.');
-    }
+  const handleDeletePart = (id: string, name: string) => {
+    setConfirmDialog({
+      isOpen: true,
+      title: 'Delete Genuine Component',
+      message: (
+        <span>
+          Are you sure you want to permanently delete{' '}
+          <strong className="text-white font-bold">&quot;{name}&quot;</strong>? This will remove it from the catalog and online store immediately.
+        </span>
+      ),
+      confirmLabel: 'Delete Component',
+      cancelLabel: 'Cancel',
+      type: 'danger',
+      onConfirm: async () => {
+        setActionLoading(true);
+        try {
+          const res = await fetch(`/api/parts/${id}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (data.success) {
+            showNotification('success', 'Component deleted from inventory.');
+            setParts((prev) => prev.filter((p) => p._id !== id));
+          } else {
+            showNotification('error', data.error || 'Failed to delete component.');
+          }
+        } catch (err) {
+          console.error(err);
+          showNotification('error', 'Network error deleting component.');
+        } finally {
+          setActionLoading(false);
+          setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+        }
+      },
+    });
   };
 
   const handleToggleStock = async (part: PartItem) => {
@@ -449,18 +484,38 @@ export default function ManagementPortalPage() {
     }
   };
 
-  const handleDeleteModel = async (id: string, name: string) => {
-    if (!confirm(`Are you sure you want to remove vehicle model "${name}"?`)) return;
-    try {
-      const res = await fetch(`/api/models/${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        showNotification('success', 'Model removed.');
-        setModels(models.filter((m) => m._id !== id));
-      }
-    } catch (err) {
-      console.error(err);
-    }
+  const handleDeleteModel = (id: string, name: string) => {
+    setConfirmDialog({
+      isOpen: true,
+      title: 'Remove Vehicle Model',
+      message: (
+        <span>
+          Are you sure you want to remove{' '}
+          <strong className="text-white font-bold">&quot;{name}&quot;</strong> from the vehicle directory? Customers will no longer see this model in &quot;Shop by Model&quot;.
+        </span>
+      ),
+      confirmLabel: 'Remove Model',
+      cancelLabel: 'Cancel',
+      type: 'danger',
+      onConfirm: async () => {
+        setActionLoading(true);
+        try {
+          const res = await fetch(`/api/models/${id}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (data.success) {
+            showNotification('success', 'Vehicle model removed.');
+            setModels((prev) => prev.filter((m) => m._id !== id));
+          } else {
+            showNotification('error', data.error || 'Failed to remove model.');
+          }
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setActionLoading(false);
+          setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+        }
+      },
+    });
   };
 
   // --- INQUIRY ACTIONS ---
@@ -486,40 +541,66 @@ export default function ManagementPortalPage() {
     }
   };
 
-  const handleDeleteInquiry = async (id: string) => {
-    if (!confirm('Delete this inquiry permanently?')) return;
-    try {
-      const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        setInquiries(inquiries.filter((inq) => inq._id !== id));
-        showNotification('success', 'Inquiry removed.');
-      }
-    } catch (err) {
-      console.error(err);
-    }
+  const handleDeleteInquiry = (id: string) => {
+    setConfirmDialog({
+      isOpen: true,
+      title: 'Delete Customer Inquiry',
+      message: 'Are you sure you want to permanently delete this customer inquiry record?',
+      confirmLabel: 'Delete Record',
+      cancelLabel: 'Cancel',
+      type: 'danger',
+      onConfirm: async () => {
+        setActionLoading(true);
+        try {
+          const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (data.success) {
+            setInquiries((prev) => prev.filter((inq) => inq._id !== id));
+            showNotification('success', 'Inquiry deleted.');
+          }
+        } catch (err) {
+          console.error(err);
+        } finally {
+          setActionLoading(false);
+          setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+        }
+      },
+    });
   };
 
   // --- SEED DATABASE ACTION ---
-  const handleSeedDatabase = async () => {
-    if (!confirm('This will seed/refresh the database with standard genuine inventory. Proceed?'))
-      return;
-    setActionLoading(true);
-    try {
-      const res = await fetch('/api/seed', { method: 'POST' });
-      const data = await res.json();
-      if (data.success) {
-        showNotification('success', 'Database seeded successfully with genuine parts & vehicle models.');
-        fetchData();
-      } else {
-        showNotification('error', data.error || 'Seed failed.');
-      }
-    } catch (err) {
-      console.error(err);
-      showNotification('error', 'Error calling seed endpoint.');
-    } finally {
-      setActionLoading(false);
-    }
+  const handleSeedDatabase = () => {
+    setConfirmDialog({
+      isOpen: true,
+      title: 'Re-Seed Catalog Database',
+      message: (
+        <span>
+          This will seed standard genuine Perodua &amp; Proton components and vehicle models into MongoDB. Proceed?
+        </span>
+      ),
+      confirmLabel: 'Seed Database Now',
+      cancelLabel: 'Cancel',
+      type: 'warning',
+      onConfirm: async () => {
+        setActionLoading(true);
+        try {
+          const res = await fetch('/api/seed', { method: 'POST' });
+          const data = await res.json();
+          if (data.success) {
+            showNotification('success', 'Database seeded successfully with genuine parts & vehicle models.');
+            fetchData();
+          } else {
+            showNotification('error', data.error || 'Seed failed.');
+          }
+        } catch (err) {
+          console.error(err);
+          showNotification('error', 'Error calling seed endpoint.');
+        } finally {
+          setActionLoading(false);
+          setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+        }
+      },
+    });
   };
 
   // Filtered Parts
@@ -886,7 +967,10 @@ export default function ManagementPortalPage() {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <strong className="text-white font-bold">{inq.name}</strong>
-                          <span className="text-gray-400 font-mono">({inq.phone})</span>
+                          <span className="text-gray-400 font-mono">📱 {inq.phone}</span>
+                          <span className="text-gray-500 font-mono text-[10px]">
+                            {new Date(inq.createdAt).toLocaleDateString()}
+                          </span>
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${
                               inq.status === 'new'
@@ -1263,6 +1347,17 @@ export default function ManagementPortalPage() {
                         <span className="text-gray-400 font-mono">📱 {inq.phone}</span>
                         <span className="text-gray-500 font-mono text-[10px]">
                           {new Date(inq.createdAt).toLocaleDateString()}
+                        </span>
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${
+                            inq.status === 'new'
+                              ? 'bg-amber-950 text-amber-300 border border-amber-800'
+                              : inq.status === 'contacted'
+                              ? 'bg-blue-950 text-blue-300 border border-blue-800'
+                              : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                          }`}
+                        >
+                          {inq.status}
                         </span>
                       </div>
 
@@ -1674,6 +1769,19 @@ export default function ManagementPortalPage() {
           </div>
         </div>
       )}
+
+      {/* --- CUSTOM CONFIRM DIALOG --- */}
+      <CustomConfirmDialog
+        isOpen={confirmDialog.isOpen}
+        title={confirmDialog.title}
+        message={confirmDialog.message}
+        confirmLabel={confirmDialog.confirmLabel}
+        cancelLabel={confirmDialog.cancelLabel}
+        type={confirmDialog.type}
+        isLoading={actionLoading}
+        onConfirm={confirmDialog.onConfirm}
+        onClose={() => setConfirmDialog((prev) => ({ ...prev, isOpen: false }))}
+      />
     </div>
   );
 }
