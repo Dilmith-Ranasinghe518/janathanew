@@ -60,34 +60,34 @@ export const QuickInquiryModal: React.FC<{
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-scaleUp">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-scaleUp max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 bg-[#111418] text-white">
+        <div className="flex items-center justify-between p-4 sm:p-5 bg-[#111418] text-white flex-shrink-0">
           <div className="flex items-center gap-2">
-            <Search className="w-5 h-5 text-[#E51D24]" />
+            <Search className="w-5 h-5 text-[#E51D24] flex-shrink-0" />
             <div>
               <h3 className="text-sm font-bold">OEM Part & Chassis Finder</h3>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[10px] sm:text-[11px] text-gray-400">
                 Can&apos;t find your part? Let our master technicians check the OEM catalogue.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-gray-400 hover:text-white rounded-lg transition-colors"
+            className="p-1.5 text-gray-400 hover:text-white rounded-lg transition-colors flex-shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {submitted ? (
-          <div className="p-8 text-center space-y-4">
+          <div className="p-6 sm:p-8 text-center space-y-4 overflow-y-auto">
             <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h4 className="text-lg font-bold text-gray-900">Inquiry Received!</h4>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-gray-600 leading-relaxed">
               Our technical team in Panchikawatta is verifying part availability for your{' '}
               <strong className="text-gray-900">{formData.vehicleMake} {formData.vehicleModel}</strong>.
               We will contact you via WhatsApp / Phone shortly.
@@ -102,8 +102,8 @@ export const QuickInquiryModal: React.FC<{
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-3.5">
-            <div className="grid grid-cols-2 gap-3">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 overflow-y-auto flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-gray-700 mb-1">
                   Your Name *
@@ -114,7 +114,7 @@ export const QuickInquiryModal: React.FC<{
                   placeholder="e.g. Nimal"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                  className="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
                 />
               </div>
               <div>
@@ -127,7 +127,7 @@ export const QuickInquiryModal: React.FC<{
                   placeholder="077 123 4567"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                  className="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
                 />
               </div>
             </div>
@@ -140,7 +140,7 @@ export const QuickInquiryModal: React.FC<{
                 <select
                   value={formData.vehicleMake}
                   onChange={(e) => setFormData({ ...formData, vehicleMake: e.target.value })}
-                  className="w-full px-2.5 py-2 rounded-lg border border-gray-300 text-xs bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                  className="w-full px-2 py-2.5 rounded-lg border border-gray-300 text-xs bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
                 >
                   <option value="Perodua">Perodua</option>
                   <option value="Proton">Proton</option>
@@ -157,10 +157,10 @@ export const QuickInquiryModal: React.FC<{
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Axia / Wira"
+                  placeholder="e.g. Axia"
                   value={formData.vehicleModel}
                   onChange={(e) => setFormData({ ...formData, vehicleModel: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                  className="w-full px-2.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
                 />
               </div>
 
@@ -173,7 +173,7 @@ export const QuickInquiryModal: React.FC<{
                   placeholder="2018"
                   value={formData.year}
                   onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                  className="w-full px-2.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
                 />
               </div>
             </div>
@@ -188,27 +188,27 @@ export const QuickInquiryModal: React.FC<{
                 placeholder="e.g. Steering rack assembly, Front bumper, Cylinder head"
                 value={formData.partRequired}
                 onChange={(e) => setFormData({ ...formData, partRequired: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block text-[11px] font-bold text-gray-700 mb-1">
-                Chassis / Frame Number (Optional - for 100% exact match)
+                Chassis / Frame Number (Optional)
               </label>
               <input
                 type="text"
                 placeholder="e.g. B201R-123456"
                 value={formData.chassisNumber}
                 onChange={(e) => setFormData({ ...formData, chassisNumber: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs font-mono focus:ring-2 focus:ring-[#E51D24] focus:outline-none uppercase"
+                className="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-xs font-mono focus:ring-2 focus:ring-[#E51D24] focus:outline-none uppercase"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 shadow-md active:scale-98"
             >
               {loading ? 'Submitting...' : 'Send Inquiry to Janatha Motors'}
             </button>
@@ -221,18 +221,18 @@ export const QuickInquiryModal: React.FC<{
 
 export const FloatingWhatsApp: React.FC = () => {
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2 group">
-      <div className="hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2 group">
+      <div className="hidden md:block opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg">
         Need help finding parts? Chat on WhatsApp
       </div>
       <a
         href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-13 h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-emerald-600/30 hover:scale-110 active:scale-95 transition-all"
+        className="flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all"
         aria-label="WhatsApp Us"
       >
-        <WhatsAppIcon className="w-7 h-7 fill-white" />
+        <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 fill-white" />
       </a>
     </div>
   );

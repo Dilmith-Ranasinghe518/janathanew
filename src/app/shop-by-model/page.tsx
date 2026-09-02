@@ -87,7 +87,7 @@ export default function ShopByModelPage() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="h-64 bg-gray-200 animate-pulse rounded-2xl" />
             ))}
@@ -107,12 +107,12 @@ export default function ShopByModelPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {peroduaList.map((model) => (
                     <Link
                       key={model.name}
                       href={`/parts?model=${encodeURIComponent(model.name)}`}
-                      className="group bg-white rounded-2xl border border-gray-200 p-5 shadow-xs hover:shadow-xl hover:border-[#E51D24] transition-all duration-300 flex flex-col justify-between"
+                      className="group bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-xs hover:shadow-xl hover:border-[#E51D24] transition-all duration-300 flex flex-col justify-between"
                     >
                       <div>
                         <div className="relative h-44 rounded-xl bg-gray-100 overflow-hidden mb-4">
@@ -167,7 +167,7 @@ export default function ShopByModelPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {protonList.map((model) => (
                     <Link
                       key={model.name}

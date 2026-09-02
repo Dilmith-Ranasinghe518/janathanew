@@ -20,40 +20,47 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
   const navLinks = [
     { name: 'HOME', href: '/' },
     { name: 'ABOUT US', href: '/about' },
     { name: 'SHOP BY MODEL', href: '/shop-by-model' },
+    { name: 'PARTS CATALOG', href: '/parts' },
     { name: 'CONTACT US', href: '/contact' },
   ];
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all duration-200">
       {/* Top micro bar for quick support */}
-      <div className="bg-[#111418] text-gray-300 text-xs py-1.5 px-4 border-b border-gray-800">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-gray-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#E51D24]" />
-              Official Genuine Perodua & Proton Specialist in Sri Lanka
+      <div className="bg-[#111418] text-gray-300 text-xs py-1.5 px-3 sm:px-4 border-b border-gray-800">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 truncate">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
+            <span className="text-[11px] sm:text-xs text-gray-400 truncate">
+              <span className="hidden sm:inline">Official Genuine </span>Perodua & Proton Specialist in SL
             </span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
             <a
               href="tel:+94112345678"
-              className="flex items-center gap-1 text-gray-300 hover:text-white transition-colors"
+              className="flex items-center gap-1 text-[11px] sm:text-xs text-gray-300 hover:text-white transition-colors"
             >
               <Phone className="w-3 h-3 text-[#E51D24]" />
-              <span className="hidden sm:inline">Call Us:</span> +94 11 234 5678
+              <span className="hidden md:inline">Call Us:</span>
+              <span className="font-mono">+94 11 234 5678</span>
             </a>
             <a
               href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20need%20assistance%20with%20spare%20parts"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#25D366] hover:text-emerald-400 transition-colors flex items-center gap-1.5 font-semibold"
+              className="text-[#25D366] hover:text-emerald-400 transition-colors flex items-center gap-1 text-[11px] sm:text-xs font-semibold"
             >
               <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>WhatsApp Us</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
@@ -66,14 +73,14 @@ export const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Left: Brand Logo */}
             <div className="flex-shrink-0 flex items-center">
               <Logo size="md" />
             </div>
 
             {/* Center: Desktop Nav Links */}
-            <nav className="hidden md:flex items-center space-x-8 lg:space-x-10">
+            <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
               {navLinks.map((link) => {
                 const isActive =
                   link.href === '/'
@@ -100,22 +107,22 @@ export const Navbar: React.FC = () => {
             </nav>
 
             {/* Right: Actions */}
-            <div className="flex items-center space-x-3 sm:space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               <a
                 href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
+                className="hidden xs:inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5" />
                 <span>Inquire on WhatsApp</span>
               </a>
 
-              {/* Mobile menu button */}
+              {/* Mobile menu toggle button */}
               <div className="flex md:hidden">
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="p-2 text-gray-700 hover:text-[#E51D24] focus:outline-none"
+                  className="p-2.5 rounded-xl text-gray-700 hover:text-[#E51D24] hover:bg-gray-100 focus:outline-none transition-colors"
                   aria-label="Toggle menu"
                 >
                   {mobileMenuOpen ? (
@@ -131,7 +138,7 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile menu dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-xl animate-fadeIn">
+          <div className="md:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-1.5 shadow-xl animate-fadeIn">
             {navLinks.map((link) => {
               const isActive =
                 link.href === '/'
@@ -142,10 +149,10 @@ export const Navbar: React.FC = () => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-3 py-2.5 rounded-lg text-sm font-semibold tracking-wide ${
+                  className={`block px-3.5 py-3 rounded-xl text-sm font-bold tracking-wide transition-colors ${
                     isActive
-                      ? 'bg-red-50 text-[#E51D24] font-bold'
-                      : 'text-gray-700 hover:bg-gray-50 hover:text-[#E51D24]'
+                      ? 'bg-red-50 text-[#E51D24]'
+                      : 'text-gray-800 hover:bg-gray-50 hover:text-[#E51D24]'
                   }`}
                 >
                   {link.name}
@@ -158,10 +165,17 @@ export const Navbar: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#25D366] text-white text-xs font-bold"
+                className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#25D366] text-white text-xs font-bold shadow-sm"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Chat on WhatsApp (+94 77 123 4567)</span>
+              </a>
+              <a
+                href="tel:+94112345678"
+                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gray-100 text-gray-800 text-xs font-bold"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#E51D24]" />
+                <span>Call Hotline (+94 11 234 5678)</span>
               </a>
             </div>
           </div>

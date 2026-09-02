@@ -209,7 +209,7 @@ export const ShopByModel: React.FC<ShopByModelProps> = ({
                   key={model.name}
                   href={`/parts?model=${encodeURIComponent(model.name)}`}
                   onClick={() => handleModelClick(model.name)}
-                  className={`flex-shrink-0 w-[270px] sm:w-[300px] lg:w-[320px] snap-start group relative bg-white rounded-2xl border transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-xl ${
+                  className={`flex-shrink-0 w-[260px] xs:w-[280px] sm:w-[300px] lg:w-[320px] snap-start group relative bg-white rounded-2xl border transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-xl ${
                     isSelected
                       ? 'border-[#E51D24] ring-2 ring-red-100'
                       : 'border-gray-200 hover:border-gray-300'

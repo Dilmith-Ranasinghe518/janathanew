@@ -102,15 +102,15 @@ export const Hero: React.FC = () => {
 
       {/* Hero Content Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
-        <div className="max-w-2xl lg:max-w-3xl space-y-6">
+        <div className="max-w-2xl lg:max-w-3xl space-y-5 sm:space-y-6">
           {/* 100% Genuine Parts Guaranteed Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E51D24] text-white text-xs sm:text-sm font-bold tracking-wide uppercase shadow-lg shadow-red-900/40 border border-red-400/30 animate-fadeIn">
-            <ShieldCheck className="w-4 h-4 text-white" />
-            <span>{slide.badge}</span>
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#E51D24] text-white text-[11px] sm:text-xs font-bold tracking-wide uppercase shadow-lg shadow-red-900/40 border border-red-400/30 animate-fadeIn">
+            <ShieldCheck className="w-3.5 h-3.5 text-white flex-shrink-0" />
+            <span className="truncate">{slide.badge}</span>
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15]">
+          <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15]">
             {slide.titlePrefix}{' '}
             <span className="text-[#FF6B6B] drop-shadow-sm font-black">
               {slide.highlightText}
@@ -119,40 +119,40 @@ export const Hero: React.FC = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg text-gray-300 font-normal leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-base lg:text-lg text-gray-300 font-normal leading-relaxed max-w-2xl">
             {slide.subtitle}
           </p>
 
-          {/* Dual Action Buttons matching screenshot */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          {/* Dual Action Buttons */}
+          <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-3 sm:gap-4 pt-2">
             <Link
               href={slide.primaryCtaLink}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg shadow-red-900/40 active:scale-95 group"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl sm:rounded-md bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg shadow-red-900/40 active:scale-95 group text-center"
             >
               <span>{slide.primaryCtaText}</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
             </Link>
 
             <Link
               href={slide.secondaryCtaLink}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-black/40 hover:bg-black/60 text-white text-xs sm:text-sm font-bold tracking-wider uppercase border border-gray-500/50 hover:border-gray-300 transition-all duration-200 backdrop-blur-sm active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl sm:rounded-md bg-black/40 hover:bg-black/60 text-white text-xs sm:text-sm font-bold tracking-wider uppercase border border-gray-500/50 hover:border-gray-300 transition-all duration-200 backdrop-blur-sm active:scale-95 text-center"
             >
               <span>{slide.secondaryCtaText}</span>
             </Link>
           </div>
 
           {/* Feature Micro-Pills */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 text-xs text-gray-400">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-3 sm:pt-4 text-xs text-gray-300 sm:text-gray-400">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#E51D24]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
               Direct Factory OEM Import
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#E51D24]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
               Colombo 24hr Dispatch
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#E51D24]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
               Chassis Fitment Guarantee
             </span>
           </div>

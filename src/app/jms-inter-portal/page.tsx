@@ -791,8 +791,8 @@ export default function ManagementPortalPage() {
       </header>
 
       {/* Navigation Sub-Tabs */}
-      <div className="bg-[#161B22] border-b border-gray-800 px-4 sm:px-8">
-        <div className="flex items-center space-x-1 sm:space-x-2 overflow-x-auto py-2">
+      <div className="bg-[#161B22] border-b border-gray-800 px-3 sm:px-8">
+        <div className="flex items-center space-x-1 sm:space-x-2 overflow-x-auto py-2 no-scrollbar scroll-smooth">
           {[
             { id: 'overview', label: 'Dashboard Overview', icon: LayoutDashboard },
             { id: 'parts', label: `Parts Catalog (${totalPartsCount})`, icon: Package },
@@ -810,7 +810,7 @@ export default function ManagementPortalPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
+                className={`flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-all whitespace-nowrap flex-shrink-0 ${
                   isActive
                     ? 'bg-[#E51D24] text-white shadow-sm shadow-red-900/30'
                     : tab.highlight
@@ -818,7 +818,7 @@ export default function ManagementPortalPage() {
                     : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'
                 }`}
               >
-                <IconComp className="w-3.5 h-3.5" />
+                <IconComp className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{tab.label}</span>
               </button>
             );
