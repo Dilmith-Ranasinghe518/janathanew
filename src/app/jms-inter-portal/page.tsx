@@ -795,12 +795,6 @@ export default function ManagementPortalPage() {
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Live DB connection badge */}
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-[11px] font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>MongoDB Connected</span>
-          </div>
-
           {/* Refresh Button */}
           <button
             onClick={fetchData}
