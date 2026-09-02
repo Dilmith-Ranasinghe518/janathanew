@@ -1,32 +1,46 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ShieldCheck, Users, Truck, CheckCircle2, Cog, Activity, Compass, Cpu } from 'lucide-react';
+import {
+  ShieldCheck,
+  Users,
+  Truck,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  Phone,
+  Search,
+  Building,
+  Zap,
+  Package,
+} from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { QuickInquiryModal } from './QuickInquiryModal';
 
 export const JanathaStandard: React.FC = () => {
-  const [activeHotspot, setActiveHotspot] = useState<number>(0);
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
 
-  const hotspots = [
+  const deliveryRegions = [
     {
-      id: 0,
-      title: 'Precision OEM Tolerance (±0.02mm)',
-      desc: 'All cylinder head gaskets, piston rings, and valve train parts match factory micron tolerances.',
-      coords: 'top-[35%] left-[25%]',
-      spec: '99.8% Factory Match',
+      region: 'Western Province',
+      areas: 'Colombo, Gampaha, Kalutara',
+      time: 'Same-Day / 3–5h Express',
+      badge: 'Fastest',
+      highlight: true,
     },
     {
-      id: 1,
-      title: 'Dynamic Thermal Endurance Test',
-      desc: 'Tested under high tropical humidity and stop-and-go Colombo road stress.',
-      coords: 'top-[65%] right-[25%]',
-      spec: 'ISO 9001 / OEM Certified',
+      region: 'Central & Southern',
+      areas: 'Kandy, Galle, Matara, Kurunegala',
+      time: 'Next-Day 24h Courier',
+      badge: 'Daily Dispatch',
+      highlight: false,
     },
     {
-      id: 2,
-      title: 'Anti-Counterfeit Hologram Verification',
-      desc: 'Each Perodua & Proton component carries genuine verifiable holographic security seal.',
-      coords: 'top-[20%] right-[30%]',
-      spec: '100% Guaranteed Original',
+      region: 'Island-Wide All Districts',
+      areas: 'Jaffna, Anuradhapura, Badulla & all 25 districts',
+      time: '24–48h Doorstep Delivery',
+      badge: 'COD Available',
+      highlight: false,
     },
   ];
 
@@ -52,7 +66,7 @@ export const JanathaStandard: React.FC = () => {
               We don&apos;t just sell parts; we provide peace of mind. Our rigorous verification process ensures that every component meets original equipment manufacturer (OEM) specifications.
             </p>
 
-            {/* 3 Feature Cards matching screenshot */}
+            {/* 3 Feature Cards */}
             <div className="space-y-3.5 pt-2">
               {/* Card 1: 100% Genuine Parts */}
               <div className="flex items-start gap-4 p-4 sm:p-5 rounded-xl bg-white border border-gray-200/90 shadow-sm transition-all duration-200 hover:border-red-200 hover:shadow-md">
@@ -64,7 +78,7 @@ export const JanathaStandard: React.FC = () => {
                     100% Genuine Parts
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 mt-0.5 leading-normal">
-                    Sourced directly from authorized manufacturers to ensure perfect compatibility and longevity.
+                    Sourced directly from authorized manufacturers in Malaysia & Japan to ensure perfect compatibility and longevity.
                   </p>
                 </div>
               </div>
@@ -79,7 +93,7 @@ export const JanathaStandard: React.FC = () => {
                     Expert Support
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 mt-0.5 leading-normal">
-                    Our technical team is ready to assist you in identifying the exact part required for your specific model year.
+                    Our master technical team cross-references your vehicle chassis number with official manufacturer EPC diagrams.
                   </p>
                 </div>
               </div>
@@ -91,125 +105,156 @@ export const JanathaStandard: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-gray-900">
-                    Fast Shipping
+                    Fast Island-Wide Shipping
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 mt-0.5 leading-normal">
-                    Streamlined logistics to get critical components to your garage as quickly as possible.
+                    Same-day dispatch from our Panchikawatta central store with Cash on Delivery (COD) across all 25 districts.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: FIG. 1 / SCHEMATIC Technical Blueprint matching mockup */}
+          {/* Right Column: Option 3 - Panchikawatta Central Hub & Island-Wide Delivery Matrix */}
           <div className="lg:col-span-5">
-            <div className="relative bg-white rounded-2xl border-2 border-gray-200 p-4 sm:p-6 shadow-lg shadow-gray-100">
-              {/* Outer Blueprint Container */}
-              <div className="relative bg-[#F3F4F6] rounded-xl border border-gray-300/80 p-5 sm:p-7 min-h-[380px] sm:min-h-[420px] flex flex-col justify-between overflow-hidden">
-                {/* Subtle blueprint grid overlay */}
-                <div
-                  className="absolute inset-0 opacity-40 pointer-events-none"
-                  style={{
-                    backgroundImage: `
-                      linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px)
-                    `,
-                    backgroundSize: '20px 20px',
-                  }}
-                />
+            <div className="relative bg-gradient-to-b from-[#111418] to-[#181C22] rounded-2xl border border-gray-800 p-5 sm:p-6 shadow-2xl text-white overflow-hidden">
+              {/* Background ambient glow */}
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[#E51D24]/10 rounded-full blur-3xl pointer-events-none" />
 
-                {/* Technical Header */}
-                <div className="relative z-10 flex items-center justify-between pb-3 border-b border-gray-300/70">
-                  <span className="font-mono text-[11px] font-bold text-gray-700 tracking-wider">
-                    FIG. 1 / SCHEMATIC
+              {/* Top Header Strip */}
+              <div className="relative z-10 flex items-center justify-between pb-4 border-b border-gray-800">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#E51D24]/20 border border-[#E51D24]/40 flex items-center justify-center text-[#E51D24]">
+                    <Building className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-white">
+                      Colombo Central Hub
+                    </h3>
+                    <p className="text-[10px] text-gray-400 font-mono">
+                      PANCHIKAWATTA ROAD, COLOMBO 10
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Counter Open</span>
+                </div>
+              </div>
+
+              {/* Panchikawatta Store Card */}
+              <div className="relative z-10 my-4 p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2.5">
+                <div className="flex items-start justify-between">
+                  <div className="space-y-0.5">
+                    <span className="text-[10px] font-bold text-[#E51D24] uppercase tracking-wider block">
+                      Physical Store & Workshop Supply
+                    </span>
+                    <h4 className="text-xs sm:text-sm font-bold text-gray-100">
+                      Janatha Motors Main Counter
+                    </h4>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-gray-300">
+                    Est. 2004
                   </span>
-                  <div className="flex items-center gap-2">
-                    <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                    <span className="font-mono text-[10px] text-gray-500 font-semibold">
-                      VERIFIED OEM SPEC
-                    </span>
-                  </div>
                 </div>
 
-                {/* Central Wireframe Schematic Structure */}
-                <div className="relative z-10 flex-1 my-4 flex flex-col items-center justify-center">
-                  {/* Top Schematic Box with Cog icon matching screenshot */}
-                  <div className="w-full max-w-[280px] h-24 bg-white/80 rounded-lg border border-gray-300 flex items-center justify-center mb-6 shadow-sm backdrop-blur-sm relative group">
-                    <div className="p-3 rounded-full bg-gray-100 text-gray-400 group-hover:text-[#E51D24] transition-colors">
-                      <Cog className="w-8 h-8 animate-spin" style={{ animationDuration: '16s' }} />
-                    </div>
-                    <span className="absolute bottom-1 right-2 text-[9px] font-mono text-gray-400">
-                      MOD-1KR-VE // 0.02mm
-                    </span>
+                <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                  <div className="flex items-center gap-1.5 text-gray-300">
+                    <MapPin className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
+                    <span className="truncate">No. 123, Panchikawatta</span>
                   </div>
+                  <div className="flex items-center gap-1.5 text-gray-300">
+                    <Clock className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
+                    <span>8:30 AM – 6:00 PM</span>
+                  </div>
+                </div>
+              </div>
 
-                  {/* Bottom Schematic Box with Car / Engine Wireframe matching screenshot */}
-                  <div className="w-full max-w-[260px] h-28 bg-white rounded-lg border-2 border-gray-300/90 ml-auto mr-4 flex flex-col items-center justify-center p-3 relative shadow-sm">
-                    {/* Pulsing red accent node indicator matching screenshot */}
-                    <button
-                      onClick={() => setActiveHotspot(1)}
-                      className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-[#E51D24] text-white flex items-center justify-center shadow-md shadow-red-500/40 hover:scale-110 transition-transform cursor-pointer"
-                      title="Inspect Thermal Spec"
+              {/* Island-Wide Delivery Matrix */}
+              <div className="relative z-10 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5 text-[#E51D24]" />
+                    Island-Wide Delivery Matrix (25 Districts)
+                  </span>
+                  <span className="text-[10px] font-mono text-emerald-400 font-bold">
+                    COD Available
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  {deliveryRegions.map((reg, idx) => (
+                    <div
+                      key={idx}
+                      className={`p-3 rounded-xl border transition-all text-xs flex items-center justify-between gap-3 ${
+                        reg.highlight
+                          ? 'bg-gradient-to-r from-red-950/40 to-transparent border-red-800/60'
+                          : 'bg-white/5 border-white/10'
+                      }`}
                     >
-                      <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
-                    </button>
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-gray-100 text-[11px]">
+                            {reg.region}
+                          </span>
+                          <span
+                            className={`text-[9px] font-mono px-1.5 py-0.2 rounded ${
+                              reg.highlight
+                                ? 'bg-[#E51D24] text-white font-bold'
+                                : 'bg-white/10 text-gray-400'
+                            }`}
+                          >
+                            {reg.badge}
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-gray-400 truncate">{reg.areas}</p>
+                      </div>
 
-                    <div className="text-[#E51D24] flex items-center justify-center mb-1">
-                      {/* Car chassis icon matching mockup */}
-                      <svg
-                        className="w-10 h-10"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C2.1 10.9 2 11.2 2 11.5V16c0 .6.4 1 1 1h2" />
-                        <circle cx="7" cy="17" r="2" />
-                        <path d="M9 17h6" />
-                        <circle cx="17" cy="17" r="2" />
-                      </svg>
+                      <div className="text-right flex-shrink-0">
+                        <span className="font-bold text-white text-[11px] block">
+                          {reg.time}
+                        </span>
+                        <span className="text-[9px] text-gray-400">Direct Courier</span>
+                      </div>
                     </div>
-
-                    <span className="text-[10px] font-mono font-bold text-gray-800">
-                      PERODUA / PROTON OEM FIT
-                    </span>
-                    <span className="text-[9px] text-gray-500 font-mono">
-                      CHASSIS SPEC: COMPLIANT
-                    </span>
-                  </div>
+                  ))}
                 </div>
+              </div>
 
-                {/* Hotspot details banner */}
-                <div className="relative z-10 bg-white/90 rounded-md p-2.5 border border-gray-200 mb-3 text-xs">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-gray-800">
-                    <span>{hotspots[activeHotspot].title}</span>
-                    <span className="text-[#E51D24] font-mono text-[10px]">
-                      {hotspots[activeHotspot].spec}
-                    </span>
-                  </div>
-                  <p className="text-[10px] text-gray-500 mt-0.5">
-                    {hotspots[activeHotspot].desc}
-                  </p>
-                </div>
+              {/* Bottom Direct CTA Buttons */}
+              <div className="relative z-10 pt-4 mt-4 border-t border-gray-800 flex items-center gap-2">
+                {/* Chassis Finder Modal Trigger */}
+                <button
+                  onClick={() => setInquiryModalOpen(true)}
+                  className="flex-1 py-2.5 px-3 rounded-xl border border-gray-700 bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
+                  title="Check Part for My Chassis"
+                >
+                  <Search className="w-3.5 h-3.5 text-[#E51D24]" />
+                  <span>Check Chassis</span>
+                </button>
 
-                {/* Progress bar matching mockup bottom bar */}
-                <div className="relative z-10 pt-2 border-t border-gray-300/70">
-                  <div className="flex items-center justify-between text-[9px] font-mono text-gray-500 mb-1">
-                    <span>OEM TOLERANCE CALIBRATION</span>
-                    <span className="font-bold text-gray-700">100%</span>
-                  </div>
-                  <div className="w-full h-2 bg-stone-300 rounded-full overflow-hidden flex">
-                    <div className="h-full bg-stone-400 w-4/5" />
-                    <div className="h-full bg-gray-900 w-1/5" />
-                  </div>
-                </div>
+                {/* WhatsApp Direct Contact Button */}
+                <a
+                  href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20spare%20parts%20availability%20at%20your%20Panchikawatta%20counter."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
+                  title="Chat with Colombo Counter on WhatsApp"
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  <span>WhatsApp Counter</span>
+                </a>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <QuickInquiryModal
+        isOpen={inquiryModalOpen}
+        onClose={() => setInquiryModalOpen(false)}
+      />
     </section>
   );
 };
