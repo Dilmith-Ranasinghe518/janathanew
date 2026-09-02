@@ -39,3 +39,29 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
+
+export async function POST(request: NextRequest) {
+  try {
+    await connectToDatabase();
+    const body = await request.json();
+
+    if (!body.name || !body.brand || !body.generationYears) {
+      return NextResponse.json(
+        { success: false, error: 'Name, brand, and generation years are required.' },
+        { status: 400 }
+      );
+    }
+
+    const slug = body.slug || body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+    const newModel = await VehicleModel.create({
+      ...body,
+      slug,
+    });
+
+    return NextResponse.json({ success: true, data: newModel }, { status: 201 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to create vehicle model';
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
+  }
+}

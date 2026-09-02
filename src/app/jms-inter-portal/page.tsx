@@ -1,0 +1,1679 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  LayoutDashboard,
+  Package,
+  Car,
+  MessageSquare,
+  Database,
+  Plus,
+  Search,
+  Edit2,
+  Trash2,
+  CheckCircle2,
+  AlertCircle,
+  Clock,
+  ArrowUpRight,
+  RefreshCw,
+  ShieldCheck,
+  Star,
+  X,
+  Phone,
+  Filter,
+  Save,
+  Sliders,
+  ExternalLink,
+  Lock,
+  User,
+  Eye,
+  EyeOff,
+  LogOut,
+  KeyRound,
+  ShieldAlert,
+} from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+
+interface PartItem {
+  _id: string;
+  name: string;
+  partNumber: string;
+  brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu' | 'Generic';
+  vehicleModels: string[];
+  category: string;
+  stock: number;
+  image: string;
+  description: string;
+  isGenuine: boolean;
+  warranty: string;
+  isFeatured?: boolean;
+}
+
+interface VehicleModelItem {
+  _id: string;
+  name: string;
+  brand: 'Perodua' | 'Proton';
+  slug: string;
+  generationYears: string;
+  popularPartsCount?: number;
+  description?: string;
+  image?: string;
+  accentColor?: string;
+}
+
+interface InquiryItem {
+  _id: string;
+  name: string;
+  phone: string;
+  vehicleMake: string;
+  vehicleModel: string;
+  year?: string;
+  partRequired: string;
+  chassisNumber?: string;
+  message?: string;
+  status: 'new' | 'contacted' | 'resolved';
+  createdAt: string;
+}
+
+const categoriesList = [
+  'Engine',
+  'Braking',
+  'Suspension & Steering',
+  'Transmission',
+  'Electrical',
+  'Filters & Fluids',
+  'Body & Lighting',
+  'Cooling System',
+];
+
+export default function ManagementPortalPage() {
+  // Auth state
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [loginUsername, setLoginUsername] = useState('admin');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [loginError, setLoginError] = useState('');
+  const [loginLoading, setLoginLoading] = useState(false);
+
+  // Tab state
+  const [activeTab, setActiveTab] = useState<
+    'overview' | 'parts' | 'models' | 'inquiries' | 'system'
+  >('overview');
+
+  // Data states
+  const [parts, setParts] = useState<PartItem[]>([]);
+  const [models, setModels] = useState<VehicleModelItem[]>([]);
+  const [inquiries, setInquiries] = useState<InquiryItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [actionLoading, setActionLoading] = useState(false);
+  const [notification, setNotification] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+
+  // Filter states
+  const [partsSearch, setPartsSearch] = useState('');
+  const [partsBrandFilter, setPartsBrandFilter] = useState('all');
+  const [partsCategoryFilter, setPartsCategoryFilter] = useState('all');
+  const [inquiryStatusFilter, setInquiryStatusFilter] = useState<
+    'all' | 'new' | 'contacted' | 'resolved'
+  >('all');
+
+  // Modals
+  const [partModalOpen, setPartModalOpen] = useState(false);
+  const [editingPart, setEditingPart] = useState<PartItem | null>(null);
+  const [partFormData, setPartFormData] = useState({
+    name: '',
+    partNumber: '',
+    brand: 'Perodua' as 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu',
+    vehicleModels: 'Axia, Bezza',
+    category: 'Engine',
+    stock: 10,
+    image: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=800',
+    description: '',
+    warranty: '6 Months Genuine Warranty',
+    isGenuine: true,
+    isFeatured: false,
+  });
+
+  const [modelModalOpen, setModelModalOpen] = useState(false);
+  const [editingModel, setEditingModel] = useState<VehicleModelItem | null>(null);
+  const [modelFormData, setModelFormData] = useState({
+    name: '',
+    brand: 'Perodua' as 'Perodua' | 'Proton',
+    generationYears: '2019 - Present',
+    description: '1.0L VVT-i Eco Engine',
+    image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=800',
+    accentColor: '#E51D24',
+  });
+
+  // Check existing session
+  useEffect(() => {
+    const sessionToken = localStorage.getItem('jms_portal_token');
+    if (sessionToken) {
+      setIsAuthenticated(true);
+      fetchData();
+    } else {
+      setIsAuthenticated(false);
+    }
+  }, []);
+
+  const showNotification = (type: 'success' | 'error', message: string) => {
+    setNotification({ type, message });
+    setTimeout(() => setNotification(null), 4000);
+  };
+
+  // --- LOGIN ACTION ---
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginLoading(true);
+    setLoginError('');
+
+    try {
+      const res = await fetch('/api/auth/portal-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: loginUsername,
+          password: loginPassword,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success && data.token) {
+        localStorage.setItem('jms_portal_token', data.token);
+        setIsAuthenticated(true);
+        showNotification('success', 'Logged in to Janatha Motors Control Center.');
+        fetchData();
+      } else {
+        setLoginError(data.error || 'Invalid credentials. Please verify username and password.');
+      }
+    } catch (err) {
+      console.error(err);
+      setLoginError('Authentication service unreachable. Please try again.');
+    } finally {
+      setLoginLoading(false);
+    }
+  };
+
+  // --- LOGOUT ACTION ---
+  const handleLogout = () => {
+    localStorage.removeItem('jms_portal_token');
+    setIsAuthenticated(false);
+    setLoginPassword('');
+    showNotification('success', 'Logged out successfully.');
+  };
+
+  // Fetch all data
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const [partsRes, modelsRes, inqRes] = await Promise.all([
+        fetch('/api/parts?limit=200'),
+        fetch('/api/models'),
+        fetch('/api/inquiries'),
+      ]);
+
+      const partsData = await partsRes.json();
+      const modelsData = await modelsRes.json();
+      const inqData = await inqRes.json();
+
+      if (partsData.success) setParts(partsData.data || []);
+      if (modelsData.success) setModels(modelsData.data || []);
+      if (inqData.success) setInquiries(inqData.data || []);
+    } catch (err) {
+      console.error('Failed to load portal data', err);
+      showNotification('error', 'Failed to connect to database API.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // --- PART ACTIONS ---
+  const handleOpenAddPart = () => {
+    setEditingPart(null);
+    setPartFormData({
+      name: '',
+      partNumber: '',
+      brand: 'Perodua',
+      vehicleModels: 'Axia, Bezza',
+      category: 'Engine',
+      stock: 10,
+      image: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=800',
+      description: 'Factory original genuine replacement component with manufacturer serial number.',
+      warranty: '6 Months Genuine Warranty',
+      isGenuine: true,
+      isFeatured: false,
+    });
+    setPartModalOpen(true);
+  };
+
+  const handleOpenEditPart = (part: PartItem) => {
+    setEditingPart(part);
+    setPartFormData({
+      name: part.name,
+      partNumber: part.partNumber,
+      brand: part.brand as 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu',
+      vehicleModels: part.vehicleModels.join(', '),
+      category: part.category,
+      stock: part.stock,
+      image: part.image,
+      description: part.description || '',
+      warranty: part.warranty || '6 Months Genuine Warranty',
+      isGenuine: part.isGenuine,
+      isFeatured: !!part.isFeatured,
+    });
+    setPartModalOpen(true);
+  };
+
+  const handleSavePart = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setActionLoading(true);
+    try {
+      const payload = {
+        ...partFormData,
+        vehicleModels: partFormData.vehicleModels
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
+      };
+
+      if (editingPart) {
+        const res = await fetch(`/api/parts/${editingPart._id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('success', 'Part updated successfully.');
+          setPartModalOpen(false);
+          fetchData();
+        } else {
+          showNotification('error', data.error || 'Failed to update part.');
+        }
+      } else {
+        const res = await fetch('/api/parts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('success', 'New part added to inventory.');
+          setPartModalOpen(false);
+          fetchData();
+        } else {
+          showNotification('error', data.error || 'Failed to create part.');
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      showNotification('error', 'Error saving part.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleDeletePart = async (id: string, name: string) => {
+    if (!confirm(`Are you sure you want to permanently delete "${name}"?`)) return;
+    try {
+      const res = await fetch(`/api/parts/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        showNotification('success', 'Part deleted.');
+        setParts(parts.filter((p) => p._id !== id));
+      } else {
+        showNotification('error', data.error || 'Failed to delete.');
+      }
+    } catch (err) {
+      console.error(err);
+      showNotification('error', 'Network error deleting part.');
+    }
+  };
+
+  const handleToggleStock = async (part: PartItem) => {
+    const newStock = part.stock > 0 ? 0 : 10;
+    try {
+      const res = await fetch(`/api/parts/${part._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stock: newStock }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setParts(
+          parts.map((p) => (p._id === part._id ? { ...p, stock: newStock } : p))
+        );
+        showNotification(
+          'success',
+          `"${part.name}" is now marked as ${newStock > 0 ? 'In Stock' : 'Out of Stock'}.`
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleToggleFeatured = async (part: PartItem) => {
+    const newFeatured = !part.isFeatured;
+    try {
+      const res = await fetch(`/api/parts/${part._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isFeatured: newFeatured }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setParts(
+          parts.map((p) =>
+            p._id === part._id ? { ...p, isFeatured: newFeatured } : p
+          )
+        );
+        showNotification(
+          'success',
+          `"${part.name}" ${newFeatured ? 'marked as Featured' : 'removed from Featured'}.`
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // --- MODEL ACTIONS ---
+  const handleOpenAddModel = () => {
+    setEditingModel(null);
+    setModelFormData({
+      name: '',
+      brand: 'Perodua',
+      generationYears: '2019 - Present',
+      description: '1.0L / 1.3L VVT-i Engine',
+      image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=800',
+      accentColor: '#E51D24',
+    });
+    setModelModalOpen(true);
+  };
+
+  const handleOpenEditModel = (model: VehicleModelItem) => {
+    setEditingModel(model);
+    setModelFormData({
+      name: model.name,
+      brand: model.brand,
+      generationYears: model.generationYears,
+      description: model.description || '',
+      image: model.image || '',
+      accentColor: model.accentColor || '#E51D24',
+    });
+    setModelModalOpen(true);
+  };
+
+  const handleSaveModel = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setActionLoading(true);
+    try {
+      if (editingModel) {
+        const res = await fetch(`/api/models/${editingModel._id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(modelFormData),
+        });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('success', 'Vehicle model updated.');
+          setModelModalOpen(false);
+          fetchData();
+        } else {
+          showNotification('error', data.error || 'Failed to update vehicle model.');
+        }
+      } else {
+        const res = await fetch('/api/models', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(modelFormData),
+        });
+        const data = await res.json();
+        if (data.success) {
+          showNotification('success', 'New vehicle model registered.');
+          setModelModalOpen(false);
+          fetchData();
+        } else {
+          showNotification('error', data.error || 'Failed to create model.');
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      showNotification('error', 'Error saving vehicle model.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleDeleteModel = async (id: string, name: string) => {
+    if (!confirm(`Are you sure you want to remove vehicle model "${name}"?`)) return;
+    try {
+      const res = await fetch(`/api/models/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        showNotification('success', 'Model removed.');
+        setModels(models.filter((m) => m._id !== id));
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // --- INQUIRY ACTIONS ---
+  const handleUpdateInquiryStatus = async (
+    id: string,
+    status: 'new' | 'contacted' | 'resolved'
+  ) => {
+    try {
+      const res = await fetch(`/api/inquiries/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setInquiries(
+          inquiries.map((inq) => (inq._id === id ? { ...inq, status } : inq))
+        );
+        showNotification('success', `Inquiry status set to "${status}".`);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleDeleteInquiry = async (id: string) => {
+    if (!confirm('Delete this inquiry permanently?')) return;
+    try {
+      const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        setInquiries(inquiries.filter((inq) => inq._id !== id));
+        showNotification('success', 'Inquiry removed.');
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // --- SEED DATABASE ACTION ---
+  const handleSeedDatabase = async () => {
+    if (!confirm('This will seed/refresh the database with standard genuine inventory. Proceed?'))
+      return;
+    setActionLoading(true);
+    try {
+      const res = await fetch('/api/seed', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        showNotification('success', 'Database seeded successfully with genuine parts & vehicle models.');
+        fetchData();
+      } else {
+        showNotification('error', data.error || 'Seed failed.');
+      }
+    } catch (err) {
+      console.error(err);
+      showNotification('error', 'Error calling seed endpoint.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // Filtered Parts
+  const filteredParts = parts.filter((part) => {
+    if (partsBrandFilter !== 'all' && part.brand.toLowerCase() !== partsBrandFilter.toLowerCase()) {
+      return false;
+    }
+    if (partsCategoryFilter !== 'all' && part.category !== partsCategoryFilter) {
+      return false;
+    }
+    if (partsSearch.trim()) {
+      const q = partsSearch.toLowerCase();
+      const matchName = part.name.toLowerCase().includes(q);
+      const matchOEM = part.partNumber.toLowerCase().includes(q);
+      const matchVehicles = part.vehicleModels?.some((v) => v.toLowerCase().includes(q));
+      if (!matchName && !matchOEM && !matchVehicles) return false;
+    }
+    return true;
+  });
+
+  // Filtered Inquiries
+  const filteredInquiries = inquiries.filter((inq) => {
+    if (inquiryStatusFilter !== 'all' && inq.status !== inquiryStatusFilter) return false;
+    return true;
+  });
+
+  // Key stats
+  const totalPartsCount = parts.length;
+  const inStockCount = parts.filter((p) => p.stock > 0).length;
+  const outOfStockCount = parts.filter((p) => p.stock <= 0).length;
+  const newInquiriesCount = inquiries.filter((i) => i.status === 'new').length;
+
+  // 1. Initial Loading Screen
+  if (isAuthenticated === null) {
+    return (
+      <div className="min-h-screen bg-[#0E1116] flex items-center justify-center">
+        <RefreshCw className="w-6 h-6 text-[#E51D24] animate-spin" />
+      </div>
+    );
+  }
+
+  // 2. Dedicated Admin Login Screen (if not authenticated)
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#0B0D11] bg-tech-grid flex items-center justify-center p-4 font-sans text-gray-100">
+        <div className="w-full max-w-md bg-[#161B22] border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+          {/* Ambient Top Glow */}
+          <div className="absolute top-0 right-0 w-48 h-48 bg-[#E51D24]/15 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Logo & Header */}
+          <div className="text-center space-y-2 pb-6 border-b border-gray-800">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#E51D24] text-white font-black text-xl shadow-lg shadow-red-900/40 mb-1">
+              JMS
+            </div>
+            <h1 className="text-xl font-bold text-white tracking-tight">
+              Janatha Motors Control Center
+            </h1>
+            <p className="text-xs text-gray-400">
+              Authorized Store Administration & Logistics Access
+            </p>
+          </div>
+
+          {/* Error Message */}
+          {loginError && (
+            <div className="mt-4 p-3 rounded-xl bg-red-950/80 border border-red-800/80 text-red-300 text-xs font-semibold flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-red-400 flex-shrink-0" />
+              <span>{loginError}</span>
+            </div>
+          )}
+
+          {/* Login Form */}
+          <form onSubmit={handleLogin} className="mt-6 space-y-4 text-xs">
+            <div>
+              <label className="block text-gray-300 font-bold mb-1.5 flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5 text-gray-400" />
+                <span>Username</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={loginUsername}
+                onChange={(e) => setLoginUsername(e.target.value)}
+                placeholder="admin"
+                className="w-full p-3 rounded-xl bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label className="block text-gray-300 font-bold mb-1.5 flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-gray-400" />
+                <span>Password</span>
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="w-full p-3 pr-10 rounded-xl bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24] transition-colors"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-3 text-gray-400 hover:text-gray-200"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <div className="p-3 rounded-xl bg-gray-900/80 border border-gray-800 text-[11px] text-gray-400 flex items-center justify-between">
+              <span className="font-mono">Default Credentials:</span>
+              <span className="font-mono text-gray-200 bg-gray-800 px-2 py-0.5 rounded">
+                admin / janatha2024
+              </span>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loginLoading}
+              className="w-full py-3 px-4 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold text-xs transition-all shadow-lg shadow-red-900/40 flex items-center justify-center gap-2 disabled:opacity-50 active:scale-98"
+            >
+              {loginLoading ? (
+                <>
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <span>Verifying Credentials...</span>
+                </>
+              ) : (
+                <>
+                  <KeyRound className="w-4 h-4" />
+                  <span>Enter Control Portal</span>
+                </>
+              )}
+            </button>
+          </form>
+
+          {/* Footer Back Link */}
+          <div className="mt-6 pt-4 border-t border-gray-800 text-center">
+            <Link
+              href="/"
+              className="text-[11px] text-gray-400 hover:text-gray-200 transition-colors inline-flex items-center gap-1"
+            >
+              <span>← Return to Public Storefront</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 3. Authenticated Admin Dashboard
+  return (
+    <div className="min-h-screen bg-[#0E1116] text-gray-100 flex flex-col font-sans">
+      {/* Toast Notification */}
+      {notification && (
+        <div
+          className={`fixed top-4 right-4 z-50 px-4 py-3 rounded-xl shadow-2xl border text-xs font-bold flex items-center gap-2 animate-slideDown ${
+            notification.type === 'success'
+              ? 'bg-emerald-950 border-emerald-700 text-emerald-300'
+              : 'bg-red-950 border-red-700 text-red-300'
+          }`}
+        >
+          {notification.type === 'success' ? (
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          ) : (
+            <AlertCircle className="w-4 h-4 text-red-400" />
+          )}
+          <span>{notification.message}</span>
+        </div>
+      )}
+
+      {/* Top Header Bar */}
+      <header className="bg-[#161B22] border-b border-gray-800 px-4 sm:px-8 py-3.5 sticky top-0 z-30 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#E51D24] flex items-center justify-center text-white font-black text-sm shadow-md shadow-red-900/40">
+            JMS
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                Janatha Motors Control Portal
+              </h1>
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-gray-800 text-gray-300 border border-gray-700">
+                v2.4
+              </span>
+            </div>
+            <p className="text-[11px] text-gray-400 hidden sm:block">
+              Store & Inventory Management Center
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          {/* Live DB connection badge */}
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-[11px] font-mono">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>MongoDB Connected</span>
+          </div>
+
+          {/* Refresh Button */}
+          <button
+            onClick={fetchData}
+            className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 transition-colors"
+            title="Refresh Data"
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+          </button>
+
+          {/* Link to Live Storefront */}
+          <Link
+            href="/"
+            target="_blank"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold border border-gray-700 transition-colors"
+          >
+            <span>Storefront</span>
+            <ExternalLink className="w-3.5 h-3.5 text-gray-400" />
+          </Link>
+
+          {/* Logout Button */}
+          <button
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-800 text-red-300 text-xs font-semibold transition-colors"
+            title="Sign out of management portal"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Navigation Sub-Tabs */}
+      <div className="bg-[#161B22] border-b border-gray-800 px-4 sm:px-8">
+        <div className="flex items-center space-x-1 sm:space-x-2 overflow-x-auto py-2">
+          {[
+            { id: 'overview', label: 'Dashboard Overview', icon: LayoutDashboard },
+            { id: 'parts', label: `Parts Catalog (${totalPartsCount})`, icon: Package },
+            { id: 'models', label: `Vehicle Models (${models.length})`, icon: Car },
+            {
+              id: 'inquiries',
+              label: `Customer Inquiries ${newInquiriesCount > 0 ? `(${newInquiriesCount} New)` : ''}`,
+              icon: MessageSquare,
+              highlight: newInquiriesCount > 0,
+            },
+            { id: 'system', label: 'Database & Tools', icon: Database },
+          ].map((tab) => {
+            const IconComp = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
+                  isActive
+                    ? 'bg-[#E51D24] text-white shadow-sm shadow-red-900/30'
+                    : tab.highlight
+                    ? 'bg-red-950/70 text-red-300 border border-red-800/80 hover:bg-red-900/40'
+                    : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'
+                }`}
+              >
+                <IconComp className="w-3.5 h-3.5" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8">
+        {/* ================= TAB 1: OVERVIEW ================= */}
+        {activeTab === 'overview' && (
+          <div className="space-y-8 animate-fadeIn">
+            {/* KPI Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              <div className="p-5 rounded-2xl bg-[#161B22] border border-gray-800 space-y-2">
+                <div className="flex items-center justify-between text-gray-400 text-xs">
+                  <span>Total Genuine Parts</span>
+                  <Package className="w-4 h-4 text-[#E51D24]" />
+                </div>
+                <div className="text-3xl font-black text-white">{totalPartsCount}</div>
+                <div className="text-[11px] text-gray-400 font-mono">
+                  {inStockCount} In Stock • {outOfStockCount} On Request
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#161B22] border border-gray-800 space-y-2">
+                <div className="flex items-center justify-between text-gray-400 text-xs">
+                  <span>Vehicle Models Registered</span>
+                  <Car className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div className="text-3xl font-black text-white">{models.length}</div>
+                <div className="text-[11px] text-gray-400 font-mono">
+                  Perodua & Proton Coverage
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#161B22] border border-gray-800 space-y-2">
+                <div className="flex items-center justify-between text-gray-400 text-xs">
+                  <span>Pending Customer Inquiries</span>
+                  <MessageSquare className="w-4 h-4 text-amber-400" />
+                </div>
+                <div className="text-3xl font-black text-amber-400">{newInquiriesCount}</div>
+                <div className="text-[11px] text-gray-400 font-mono">
+                  {inquiries.length} total customer requests
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#161B22] border border-gray-800 space-y-2">
+                <div className="flex items-center justify-between text-gray-400 text-xs">
+                  <span>Quick Actions</span>
+                  <Sliders className="w-4 h-4 text-blue-400" />
+                </div>
+                <div className="flex flex-col gap-1.5 pt-1">
+                  <button
+                    onClick={handleOpenAddPart}
+                    className="w-full py-1.5 px-2.5 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white text-[11px] font-bold transition-all flex items-center justify-center gap-1"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add New Part</span>
+                  </button>
+                  <button
+                    onClick={handleOpenAddModel}
+                    className="w-full py-1.5 px-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-[11px] font-bold transition-all flex items-center justify-center gap-1 border border-gray-700"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Vehicle Model</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Inquiries Quick Feed */}
+            <div className="p-6 rounded-2xl bg-[#161B22] border border-gray-800 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4 text-[#E51D24]" />
+                    <span>Recent Customer Chassis & Part Inquiries</span>
+                  </h3>
+                  <p className="text-xs text-gray-400 mt-0.5">
+                    Live requests submitted through store fitment forms
+                  </p>
+                </div>
+                <button
+                  onClick={() => setActiveTab('inquiries')}
+                  className="text-xs font-bold text-[#E51D24] hover:underline"
+                >
+                  View All ({inquiries.length}) →
+                </button>
+              </div>
+
+              {inquiries.length === 0 ? (
+                <div className="text-center py-8 text-gray-500 text-xs">
+                  No inquiries received yet.
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {inquiries.slice(0, 4).map((inq) => (
+                    <div
+                      key={inq._id}
+                      className="p-4 rounded-xl bg-gray-900/60 border border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <strong className="text-white font-bold">{inq.name}</strong>
+                          <span className="text-gray-400 font-mono">({inq.phone})</span>
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${
+                              inq.status === 'new'
+                                ? 'bg-amber-950 text-amber-300 border border-amber-800'
+                                : inq.status === 'contacted'
+                                ? 'bg-blue-950 text-blue-300 border border-blue-800'
+                                : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                            }`}
+                          >
+                            {inq.status}
+                          </span>
+                        </div>
+                        <p className="text-gray-300">
+                          Part: <strong className="text-white">{inq.partRequired}</strong> for{' '}
+                          <span className="text-red-400">
+                            {inq.vehicleMake} {inq.vehicleModel} {inq.year ? `(${inq.year})` : ''}
+                          </span>
+                          {inq.chassisNumber && (
+                            <span className="ml-2 text-gray-400 font-mono text-[11px]">
+                              Chassis: {inq.chassisNumber}
+                            </span>
+                          )}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+                            `Hi ${inq.name}, this is Janatha Motors regarding your inquiry for ${inq.partRequired} (${inq.vehicleMake} ${inq.vehicleModel}). We have genuine OEM stock available.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-[11px] font-bold flex items-center gap-1.5"
+                        >
+                          <WhatsAppIcon className="w-3 h-3" />
+                          <span>WhatsApp Reply</span>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 2: PARTS & INVENTORY ================= */}
+        {activeTab === 'parts' && (
+          <div className="space-y-6 animate-fadeIn">
+            {/* Header & Controls */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                  Genuine Spare Parts Inventory
+                </h2>
+                <p className="text-xs text-gray-400">
+                  Manage components, stock availability, OEM codes, and featured status.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleOpenAddPart}
+                  className="px-4 py-2 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-md shadow-red-900/30 flex items-center gap-1.5"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Add New Part</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Filter Bar */}
+            <div className="p-4 rounded-2xl bg-[#161B22] border border-gray-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="relative">
+                <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+                <input
+                  type="text"
+                  placeholder="Search name, OEM #, or model..."
+                  value={partsSearch}
+                  onChange={(e) => setPartsSearch(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-xs text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div>
+                <select
+                  value={partsBrandFilter}
+                  onChange={(e) => setPartsBrandFilter(e.target.value)}
+                  className="w-full p-2 rounded-lg bg-gray-900 border border-gray-700 text-xs text-white focus:outline-none focus:border-[#E51D24]"
+                >
+                  <option value="all">All Vehicle Brands</option>
+                  <option value="Perodua">Perodua Only</option>
+                  <option value="Proton">Proton Only</option>
+                  <option value="Toyota">Toyota</option>
+                  <option value="Daihatsu">Daihatsu</option>
+                </select>
+              </div>
+
+              <div>
+                <select
+                  value={partsCategoryFilter}
+                  onChange={(e) => setPartsCategoryFilter(e.target.value)}
+                  className="w-full p-2 rounded-lg bg-gray-900 border border-gray-700 text-xs text-white focus:outline-none focus:border-[#E51D24]"
+                >
+                  <option value="all">All Component Categories</option>
+                  {categoriesList.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Parts Table */}
+            <div className="rounded-2xl bg-[#161B22] border border-gray-800 overflow-hidden shadow-xl">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-gray-900/80 text-gray-400 uppercase font-mono text-[10px] border-b border-gray-800">
+                    <tr>
+                      <th className="py-3.5 px-4">Component</th>
+                      <th className="py-3.5 px-4">Brand / Models</th>
+                      <th className="py-3.5 px-4">Category</th>
+                      <th className="py-3.5 px-4 text-center">Availability Status</th>
+                      <th className="py-3.5 px-4 text-center">Featured</th>
+                      <th className="py-3.5 px-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800">
+                    {filteredParts.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="py-8 text-center text-gray-500">
+                          No components found matching your search.
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredParts.map((part) => (
+                        <tr key={part._id} className="hover:bg-gray-900/40 transition-colors">
+                          {/* Part Name & OEM */}
+                          <td className="py-3 px-4">
+                            <div className="flex items-center gap-3">
+                              <img
+                                src={part.image}
+                                alt={part.name}
+                                className="w-10 h-10 rounded-lg object-cover bg-gray-800 flex-shrink-0"
+                              />
+                              <div>
+                                <div className="font-bold text-white line-clamp-1">
+                                  {part.name}
+                                </div>
+                                <div className="text-[10px] font-mono text-[#E51D24]">
+                                  OEM: {part.partNumber}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+
+                          {/* Brand & Vehicles */}
+                          <td className="py-3 px-4">
+                            <span
+                              className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
+                                part.brand === 'Perodua'
+                                  ? 'bg-red-950 text-red-300 border border-red-800'
+                                  : 'bg-slate-800 text-slate-200 border border-slate-700'
+                              }`}
+                            >
+                              {part.brand}
+                            </span>
+                            <div className="text-[10px] text-gray-400 mt-0.5 line-clamp-1">
+                              {part.vehicleModels?.join(', ')}
+                            </div>
+                          </td>
+
+                          {/* Category */}
+                          <td className="py-3 px-4 text-gray-300">{part.category}</td>
+
+                          {/* In Stock / Out of Stock Quick Toggle */}
+                          <td className="py-3 px-4 text-center">
+                            <button
+                              onClick={() => handleToggleStock(part)}
+                              className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ${
+                                part.stock > 0
+                                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-800 hover:bg-emerald-900'
+                                  : 'bg-rose-950 text-rose-300 border border-rose-800 hover:bg-rose-900'
+                              }`}
+                              title="Click to toggle In Stock / Out of Stock"
+                            >
+                              {part.stock > 0 ? '● In Stock' : '○ Out of Stock'}
+                            </button>
+                          </td>
+
+                          {/* Featured Toggle */}
+                          <td className="py-3 px-4 text-center">
+                            <button
+                              onClick={() => handleToggleFeatured(part)}
+                              className={`p-1.5 rounded-lg transition-colors ${
+                                part.isFeatured
+                                  ? 'text-amber-400 hover:text-amber-300 bg-amber-950/40'
+                                  : 'text-gray-600 hover:text-gray-400'
+                              }`}
+                              title="Toggle Homepage Featured"
+                            >
+                              <Star className="w-4 h-4 fill-current" />
+                            </button>
+                          </td>
+
+                          {/* Actions */}
+                          <td className="py-3 px-4 text-right">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                onClick={() => handleOpenEditPart(part)}
+                                className="p-1.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors"
+                                title="Edit Component"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => handleDeletePart(part._id, part.name)}
+                                className="p-1.5 rounded bg-red-950/60 hover:bg-red-900 text-red-400 hover:text-red-200 transition-colors"
+                                title="Delete Component"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 3: VEHICLE MODELS ================= */}
+        {activeTab === 'models' && (
+          <div className="space-y-6 animate-fadeIn">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                  Perodua & Proton Vehicle Models
+                </h2>
+                <p className="text-xs text-gray-400">
+                  Manage the models displayed across &quot;Shop by Model&quot; image carousel and directories.
+                </p>
+              </div>
+
+              <button
+                onClick={handleOpenAddModel}
+                className="px-4 py-2 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-md shadow-red-900/30 flex items-center gap-1.5"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Vehicle Model</span>
+              </button>
+            </div>
+
+            {/* Models Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {models.map((model) => (
+                <div
+                  key={model._id}
+                  className="rounded-2xl bg-[#161B22] border border-gray-800 overflow-hidden shadow-lg flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative h-44 bg-gray-900 overflow-hidden">
+                      {model.image ? (
+                        <img
+                          src={model.image}
+                          alt={model.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-gray-600">
+                          <Car className="w-12 h-12" />
+                        </div>
+                      )}
+                      <span
+                        className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase ${
+                          model.brand === 'Perodua'
+                            ? 'bg-[#E51D24] text-white'
+                            : 'bg-slate-900 text-white'
+                        }`}
+                      >
+                        {model.brand}
+                      </span>
+                    </div>
+
+                    <div className="p-5 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-base font-bold text-white">{model.name}</h3>
+                        <span className="text-[10px] font-mono text-gray-400 bg-gray-800 px-2 py-0.5 rounded">
+                          {model.generationYears}
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-400 leading-relaxed">
+                        {model.description || 'Genuine factory components available.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-gray-900/60 border-t border-gray-800 flex items-center justify-between">
+                    <span className="text-[11px] text-gray-500 font-mono">
+                      Slug: /{model.slug}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => handleOpenEditModel(model)}
+                        className="p-1.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300"
+                        title="Edit Model"
+                      >
+                        <Edit2 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => handleDeleteModel(model._id, model.name)}
+                        className="p-1.5 rounded bg-red-950/60 hover:bg-red-900 text-red-400"
+                        title="Delete Model"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 4: CUSTOMER INQUIRIES ================= */}
+        {activeTab === 'inquiries' && (
+          <div className="space-y-6 animate-fadeIn">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                  Customer Chassis & Part Inquiries ({inquiries.length})
+                </h2>
+                <p className="text-xs text-gray-400">
+                  Review customer requests, update follow-up status, and directly respond via WhatsApp.
+                </p>
+              </div>
+
+              {/* Status Filter */}
+              <div className="flex items-center gap-2 bg-gray-900 p-1 rounded-xl border border-gray-800">
+                {(['all', 'new', 'contacted', 'resolved'] as const).map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => setInquiryStatusFilter(st)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-colors ${
+                      inquiryStatusFilter === st
+                        ? 'bg-[#E51D24] text-white'
+                        : 'text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    {st === 'all' ? 'All Inquiries' : st}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {filteredInquiries.length === 0 ? (
+              <div className="p-12 rounded-2xl bg-[#161B22] border border-gray-800 text-center text-gray-500 text-xs">
+                No inquiries found matching &quot;{inquiryStatusFilter}&quot;.
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {filteredInquiries.map((inq) => (
+                  <div
+                    key={inq._id}
+                    className="p-5 rounded-2xl bg-[#161B22] border border-gray-800 space-y-3 hover:border-gray-700 transition-colors"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-gray-800 text-xs">
+                      <div className="flex items-center gap-2">
+                        <strong className="text-sm font-bold text-white">{inq.name}</strong>
+                        <span className="text-gray-400 font-mono">📱 {inq.phone}</span>
+                        <span className="text-gray-500 font-mono text-[10px]">
+                          {new Date(inq.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+
+                      {/* Status select dropdown */}
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] text-gray-400">Status:</span>
+                        <select
+                          value={inq.status}
+                          onChange={(e) =>
+                            handleUpdateInquiryStatus(inq._id, e.target.value as any)
+                          }
+                          className={`p-1.5 rounded-lg text-[11px] font-bold bg-gray-900 border focus:outline-none ${
+                            inq.status === 'new'
+                              ? 'text-amber-300 border-amber-800'
+                              : inq.status === 'contacted'
+                              ? 'text-blue-300 border-blue-800'
+                              : 'text-emerald-300 border-emerald-800'
+                          }`}
+                        >
+                          <option value="new">● New (Pending)</option>
+                          <option value="contacted">● Contacted</option>
+                          <option value="resolved">● Resolved</option>
+                        </select>
+
+                        <button
+                          onClick={() => handleDeleteInquiry(inq._id)}
+                          className="p-1.5 rounded bg-gray-800 hover:bg-red-950 text-gray-400 hover:text-red-400 transition-colors"
+                          title="Delete Inquiry"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                      <div>
+                        <span className="text-gray-500 block text-[10px]">Requested Component</span>
+                        <span className="text-white font-bold">{inq.partRequired}</span>
+                      </div>
+                      <div>
+                        <span className="text-gray-500 block text-[10px]">Vehicle Fitment</span>
+                        <span className="text-red-400 font-semibold">
+                          {inq.vehicleMake} {inq.vehicleModel} {inq.year ? `(${inq.year})` : ''}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-gray-500 block text-[10px]">Chassis / Frame Number</span>
+                        <span className="text-gray-300 font-mono">
+                          {inq.chassisNumber || 'Not provided'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {inq.message && (
+                      <div className="p-2.5 rounded-lg bg-gray-900 text-gray-300 text-xs italic">
+                        &quot;{inq.message}&quot;
+                      </div>
+                    )}
+
+                    <div className="pt-1 flex items-center justify-end">
+                      <a
+                        href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+                          `Hi ${inq.name}, this is Janatha Motors regarding your inquiry for ${inq.partRequired} (${inq.vehicleMake} ${inq.vehicleModel}${inq.chassisNumber ? `, Chassis: ${inq.chassisNumber}` : ''}). We have checked our stock and have genuine parts available.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm"
+                      >
+                        <WhatsAppIcon className="w-3.5 h-3.5" />
+                        <span>Direct WhatsApp Customer</span>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ================= TAB 5: SYSTEM & SEED TOOLS ================= */}
+        {activeTab === 'system' && (
+          <div className="max-w-3xl space-y-6 animate-fadeIn">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                Database & System Controls
+              </h2>
+              <p className="text-xs text-gray-400">
+                Manage backend database state and seed catalog records.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#161B22] border border-gray-800 space-y-4">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Database className="w-4 h-4 text-[#E51D24]" />
+                <span>Re-Seed Initial Catalog</span>
+              </h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                If your MongoDB database is empty or missing initial Perodua and Proton components, use this button to seed sample genuine parts and vehicle models from <code className="text-red-400 font-mono">seedData.ts</code>.
+              </p>
+              <button
+                onClick={handleSeedDatabase}
+                disabled={actionLoading}
+                className="px-5 py-2.5 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-md flex items-center gap-2 disabled:opacity-50"
+              >
+                <RefreshCw className={`w-4 h-4 ${actionLoading ? 'animate-spin' : ''}`} />
+                <span>{actionLoading ? 'Seeding Database...' : 'Seed Database Now'}</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* --- MODAL: ADD / EDIT PART --- */}
+      {partModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="relative w-full max-w-lg bg-[#161B22] border border-gray-800 rounded-2xl shadow-2xl p-6 space-y-5 animate-scaleUp">
+            <div className="flex items-center justify-between pb-3 border-b border-gray-800">
+              <h3 className="text-base font-bold text-white">
+                {editingPart ? 'Edit Genuine Component' : 'Add New Genuine Component'}
+              </h3>
+              <button
+                onClick={() => setPartModalOpen(false)}
+                className="text-gray-400 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSavePart} className="space-y-4 text-xs">
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">
+                  Component Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Engine Valve Cover Gasket"
+                  value={partFormData.name}
+                  onChange={(e) =>
+                    setPartFormData({ ...partFormData, name: e.target.value })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">
+                    OEM Part # *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. 11213-97202"
+                    value={partFormData.partNumber}
+                    onChange={(e) =>
+                      setPartFormData({ ...partFormData, partNumber: e.target.value })
+                    }
+                    className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white font-mono focus:outline-none focus:border-[#E51D24]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">Brand *</label>
+                  <select
+                    value={partFormData.brand}
+                    onChange={(e) =>
+                      setPartFormData({ ...partFormData, brand: e.target.value as any })
+                    }
+                    className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                  >
+                    <option value="Perodua">Perodua</option>
+                    <option value="Proton">Proton</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Daihatsu">Daihatsu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">Category *</label>
+                  <select
+                    value={partFormData.category}
+                    onChange={(e) =>
+                      setPartFormData({ ...partFormData, category: e.target.value })
+                    }
+                    className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                  >
+                    {categoriesList.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">
+                    Stock Availability *
+                  </label>
+                  <select
+                    value={partFormData.stock > 0 ? 'instock' : 'outofstock'}
+                    onChange={(e) =>
+                      setPartFormData({
+                        ...partFormData,
+                        stock: e.target.value === 'instock' ? 10 : 0,
+                      })
+                    }
+                    className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                  >
+                    <option value="instock">In Stock (Available)</option>
+                    <option value="outofstock">Out of Stock (On Request)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">
+                  Compatible Models (comma separated) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Axia, Bezza, Myvi"
+                  value={partFormData.vehicleModels}
+                  onChange={(e) =>
+                    setPartFormData({ ...partFormData, vehicleModels: e.target.value })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">Image URL *</label>
+                <input
+                  type="url"
+                  required
+                  placeholder="https://..."
+                  value={partFormData.image}
+                  onChange={(e) =>
+                    setPartFormData({ ...partFormData, image: e.target.value })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">Description</label>
+                <textarea
+                  rows={2}
+                  value={partFormData.description}
+                  onChange={(e) =>
+                    setPartFormData({ ...partFormData, description: e.target.value })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div className="flex items-center gap-4 pt-1">
+                <label className="flex items-center gap-2 text-gray-300 font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={partFormData.isFeatured}
+                    onChange={(e) =>
+                      setPartFormData({ ...partFormData, isFeatured: e.target.checked })
+                    }
+                    className="w-4 h-4 rounded text-[#E51D24] bg-gray-900 border-gray-700"
+                  />
+                  <span>Feature on Homepage</span>
+                </label>
+              </div>
+
+              <div className="pt-3 flex items-center justify-end gap-2 border-t border-gray-800">
+                <button
+                  type="button"
+                  onClick={() => setPartModalOpen(false)}
+                  className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={actionLoading}
+                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold"
+                >
+                  {actionLoading ? 'Saving...' : 'Save Component'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* --- MODAL: ADD / EDIT VEHICLE MODEL --- */}
+      {modelModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="relative w-full max-w-md bg-[#161B22] border border-gray-800 rounded-2xl shadow-2xl p-6 space-y-5 animate-scaleUp">
+            <div className="flex items-center justify-between pb-3 border-b border-gray-800">
+              <h3 className="text-base font-bold text-white">
+                {editingModel ? 'Edit Vehicle Model' : 'Add Vehicle Model'}
+              </h3>
+              <button
+                onClick={() => setModelModalOpen(false)}
+                className="text-gray-400 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveModel} className="space-y-4 text-xs">
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">
+                  Model Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Axia, Saga, Bezza"
+                  value={modelFormData.name}
+                  onChange={(e) =>
+                    setModelFormData({ ...modelFormData, name: e.target.value })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">Brand *</label>
+                <select
+                  value={modelFormData.brand}
+                  onChange={(e) =>
+                    setModelFormData({ ...modelFormData, brand: e.target.value as any })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                >
+                  <option value="Perodua">Perodua</option>
+                  <option value="Proton">Proton</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">
+                  Generation Years *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. 2014 - 2023"
+                  value={modelFormData.generationYears}
+                  onChange={(e) =>
+                    setModelFormData({
+                      ...modelFormData,
+                      generationYears: e.target.value,
+                    })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">
+                  Engine / Spec Description
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. 1.0L 1KR-VE Eco Engine"
+                  value={modelFormData.description}
+                  onChange={(e) =>
+                    setModelFormData({
+                      ...modelFormData,
+                      description: e.target.value,
+                    })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">Image URL</label>
+                <input
+                  type="url"
+                  placeholder="https://..."
+                  value={modelFormData.image}
+                  onChange={(e) =>
+                    setModelFormData({ ...modelFormData, image: e.target.value })
+                  }
+                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
+                />
+              </div>
+
+              <div className="pt-3 flex items-center justify-end gap-2 border-t border-gray-800">
+                <button
+                  type="button"
+                  onClick={() => setModelModalOpen(false)}
+                  className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={actionLoading}
+                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold"
+                >
+                  {actionLoading ? 'Saving...' : 'Save Model'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

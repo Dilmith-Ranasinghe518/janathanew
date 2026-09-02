@@ -67,14 +67,18 @@ export async function POST(request: NextRequest) {
     await connectToDatabase();
     const body = await request.json();
 
-    if (!body.name || !body.partNumber || !body.brand || !body.priceLKR) {
+    if (!body.name || !body.partNumber || !body.brand) {
       return NextResponse.json(
-        { success: false, error: 'Missing required part details' },
+        { success: false, error: 'Name, part number, and brand are required.' },
         { status: 400 }
       );
     }
 
-    const newPart = await Part.create(body);
+    const newPart = await Part.create({
+      ...body,
+      priceLKR: body.priceLKR || 0,
+      stock: body.stock !== undefined ? body.stock : 10,
+    });
     return NextResponse.json({ success: true, data: newPart }, { status: 201 });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Failed to create part';
