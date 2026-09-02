@@ -15,7 +15,7 @@ export default function TermsOfServicePage() {
         </p>
         <h2 className="text-base font-bold text-gray-900 pt-2">2. Pricing and Payment</h2>
         <p>
-          All prices are listed in Sri Lankan Rupees (LKR) and reflect counter/online retail pricing. Delivery charges are calculated based on destination district. Cash on Delivery (COD) is available across all 25 districts.
+          Courier delivery charges are calculated based on destination district with door-to-door delivery available across all 25 districts.
         </p>
         <h2 className="text-base font-bold text-gray-900 pt-2">3. Fitment Responsibility</h2>
         <p>

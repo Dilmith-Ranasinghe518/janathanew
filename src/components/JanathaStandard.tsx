@@ -39,7 +39,7 @@ export const JanathaStandard: React.FC = () => {
       region: 'Island-Wide All Districts',
       areas: 'Jaffna, Anuradhapura, Badulla & all 25 districts',
       time: '24–48h Doorstep Delivery',
-      badge: 'COD Available',
+      badge: 'All 25 Districts',
       highlight: false,
     },
   ];
@@ -108,7 +108,7 @@ export const JanathaStandard: React.FC = () => {
                     Fast Island-Wide Shipping
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 mt-0.5 leading-normal">
-                    Same-day dispatch from our Panchikawatta central store with Cash on Delivery (COD) across all 25 districts.
+                    Same-day dispatch from our Panchikawatta central store across all 25 districts.
                   </p>
                 </div>
               </div>
@@ -179,7 +179,7 @@ export const JanathaStandard: React.FC = () => {
                     Island-Wide Delivery Matrix (25 Districts)
                   </span>
                   <span className="text-[10px] font-mono text-emerald-400 font-bold">
-                    COD Available
+                    Doorstep Delivery
                   </span>
                 </div>
 

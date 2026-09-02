@@ -45,7 +45,7 @@ export default function AboutPage() {
     {
       icon: Truck,
       title: 'Prompt Island-Wide Courier Network',
-      desc: 'Same-day dispatch from our Panchikawatta central warehouse. Guaranteed door-to-door courier service with Cash on Delivery (COD) across all 25 districts in Sri Lanka.',
+      desc: 'Same-day dispatch from our Panchikawatta central warehouse. Guaranteed door-to-door prompt courier service across all 25 districts in Sri Lanka.',
     },
     {
       icon: Users,
