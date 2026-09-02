@@ -37,17 +37,28 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-40 w-full transition-all duration-200">
       {/* Top micro bar for quick support */}
       <div className="bg-[#111418] text-gray-300 text-xs py-1.5 px-3 sm:px-4 border-b border-gray-800">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 truncate">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          {/* Slogan visible on sm+ screens */}
+          <div className="hidden sm:flex items-center gap-2 truncate">
             <ShieldCheck className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
-            <span className="text-[11px] sm:text-xs text-gray-400 truncate">
-              <span className="hidden sm:inline">Official Genuine </span>Perodua & Proton Specialist in SL
+            <span className="text-xs text-gray-300 truncate">
+              Official Genuine Perodua & Proton Specialist in Sri Lanka
             </span>
           </div>
-          <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+
+          {/* Left on mobile: Quick phone number */}
+          <div className="flex sm:hidden items-center gap-1 text-[11px] text-gray-300">
+            <Phone className="w-3 h-3 text-[#E51D24]" />
+            <a href="tel:+94112345678" className="font-mono hover:text-white">
+              +94 11 234 5678
+            </a>
+          </div>
+
+          {/* Right side contact links */}
+          <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0 ml-auto">
             <a
               href="tel:+94112345678"
-              className="flex items-center gap-1 text-[11px] sm:text-xs text-gray-300 hover:text-white transition-colors"
+              className="hidden sm:flex items-center gap-1 text-xs text-gray-300 hover:text-white transition-colors"
             >
               <Phone className="w-3 h-3 text-[#E51D24]" />
               <span className="hidden md:inline">Call Us:</span>
@@ -60,7 +71,7 @@ export const Navbar: React.FC = () => {
               className="text-[#25D366] hover:text-emerald-400 transition-colors flex items-center gap-1 text-[11px] sm:text-xs font-semibold"
             >
               <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
+              <span>WhatsApp Us</span>
             </a>
           </div>
         </div>
@@ -73,7 +84,7 @@ export const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-20">
+          <div className="flex items-center justify-between h-14 sm:h-18">
             {/* Left: Brand Logo */}
             <div className="flex-shrink-0 flex items-center">
               <Logo size="md" />

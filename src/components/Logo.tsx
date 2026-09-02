@@ -31,10 +31,10 @@ export const Logo: React.FC<LogoProps> = ({
           viewBox="0 0 240 160"
           className={
             size === 'sm'
-              ? 'w-24 h-12'
+              ? 'w-20 h-10'
               : size === 'lg'
-              ? 'w-48 h-24'
-              : 'w-36 h-16'
+              ? 'w-40 h-20 sm:w-48 sm:h-24'
+              : 'w-26 h-11 sm:w-34 sm:h-14'
           }
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

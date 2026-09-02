@@ -76,7 +76,7 @@ export const Hero: React.FC = () => {
   const slide = slides[currentSlide];
 
   return (
-    <section className="relative w-full min-h-[560px] lg:min-h-[640px] flex items-center bg-[#0d1117] overflow-hidden">
+    <section className="relative w-full min-h-[480px] sm:min-h-[560px] lg:min-h-[640px] flex items-center bg-[#0d1117] overflow-hidden">
       {/* Background with Dark Automotive Workbench Overlay matching screenshot */}
       <div className="absolute inset-0 z-0">
         {slides.map((s, idx) => (
@@ -101,16 +101,16 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Hero Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
-        <div className="max-w-2xl lg:max-w-3xl space-y-5 sm:space-y-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24">
+        <div className="max-w-2xl lg:max-w-3xl space-y-3.5 sm:space-y-6">
           {/* 100% Genuine Parts Guaranteed Badge */}
-          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#E51D24] text-white text-[11px] sm:text-xs font-bold tracking-wide uppercase shadow-lg shadow-red-900/40 border border-red-400/30 animate-fadeIn">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#E51D24] text-white text-[10px] sm:text-xs font-bold tracking-wide uppercase shadow-lg shadow-red-900/40 border border-red-400/30 animate-fadeIn">
             <ShieldCheck className="w-3.5 h-3.5 text-white flex-shrink-0" />
             <span className="truncate">{slide.badge}</span>
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15]">
+          <h1 className="text-xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.2]">
             {slide.titlePrefix}{' '}
             <span className="text-[#FF6B6B] drop-shadow-sm font-black">
               {slide.highlightText}
@@ -119,15 +119,15 @@ export const Hero: React.FC = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-xs sm:text-base lg:text-lg text-gray-300 font-normal leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-base lg:text-lg text-gray-300 font-normal leading-relaxed max-w-2xl line-clamp-3 sm:line-clamp-none">
             {slide.subtitle}
           </p>
 
           {/* Dual Action Buttons */}
-          <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-3 sm:gap-4 pt-2">
+          <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
             <Link
               href={slide.primaryCtaLink}
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl sm:rounded-md bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg shadow-red-900/40 active:scale-95 group text-center"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-xl sm:rounded-md bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-200 shadow-lg shadow-red-900/40 active:scale-95 group text-center"
             >
               <span>{slide.primaryCtaText}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
@@ -135,23 +135,23 @@ export const Hero: React.FC = () => {
 
             <Link
               href={slide.secondaryCtaLink}
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl sm:rounded-md bg-black/40 hover:bg-black/60 text-white text-xs sm:text-sm font-bold tracking-wider uppercase border border-gray-500/50 hover:border-gray-300 transition-all duration-200 backdrop-blur-sm active:scale-95 text-center"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-xl sm:rounded-md bg-black/40 hover:bg-black/60 text-white text-xs sm:text-sm font-bold tracking-wider uppercase border border-gray-500/50 hover:border-gray-300 transition-all duration-200 backdrop-blur-sm active:scale-95 text-center"
             >
               <span>{slide.secondaryCtaText}</span>
             </Link>
           </div>
 
           {/* Feature Micro-Pills */}
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6 pt-3 sm:pt-4 text-xs text-gray-300 sm:text-gray-400">
-            <span className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 sm:pt-4 text-[11px] sm:text-xs text-gray-300 sm:text-gray-400">
+            <span className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
               Direct Factory OEM Import
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
               Colombo 24hr Dispatch
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
               Chassis Fitment Guarantee
             </span>
@@ -159,16 +159,16 @@ export const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Carousel Indicators at bottom matching exact screenshot 3 dashes */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 flex items-center space-x-2.5">
+      {/* Carousel Indicators at bottom */}
+      <div className="absolute bottom-3.5 sm:bottom-6 left-1/2 transform -translate-x-1/2 z-20 flex items-center space-x-2">
         {slides.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setCurrentSlide(idx)}
             className={`transition-all duration-300 rounded-full focus:outline-none ${
               idx === currentSlide
-                ? 'w-9 h-1.5 bg-[#E51D24]'
-                : 'w-6 h-1.5 bg-gray-500/50 hover:bg-gray-400'
+                ? 'w-7 sm:w-9 h-1 sm:h-1.5 bg-[#E51D24]'
+                : 'w-4 sm:w-6 h-1 sm:h-1.5 bg-gray-500/50 hover:bg-gray-400'
             }`}
             aria-label={`Slide ${idx + 1}`}
           />
