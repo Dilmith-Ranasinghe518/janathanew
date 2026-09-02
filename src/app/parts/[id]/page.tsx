@@ -2,20 +2,16 @@
 
 import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
-import { useCart } from '@/context/CartContext';
 import {
   ShieldCheck,
-  Check,
-  ShoppingCart,
   MessageCircle,
   Truck,
   RotateCcw,
   Tag,
   Car,
-  ChevronRight,
-  AlertCircle,
   Plus,
   Minus,
+  Wrench,
 } from 'lucide-react';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 
@@ -46,10 +42,7 @@ export default function PartDetailPage({
   const [related, setRelated] = useState<PartDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState(false);
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
-
-  const { addToCart } = useCart();
 
   useEffect(() => {
     async function loadPart() {
@@ -93,23 +86,6 @@ export default function PartDetailPage({
       </div>
     );
   }
-
-  const handleAdd = () => {
-    addToCart(
-      {
-        partId: part._id,
-        name: part.name,
-        partNumber: part.partNumber,
-        priceLKR: part.priceLKR,
-        image: part.image,
-        brand: part.brand,
-        vehicleModels: part.vehicleModels,
-      },
-      quantity
-    );
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
-  };
 
   const specs = part.specifications || {};
 
@@ -242,13 +218,14 @@ export default function PartDetailPage({
                 </p>
               </div>
 
-              {/* Quantity & Add to Cart Controls */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+              {/* Quantity & WhatsApp Order Controls */}
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 {/* Quantity adjuster */}
-                <div className="flex items-center border border-gray-300 rounded-xl bg-white p-1">
+                <div className="flex items-center justify-between sm:justify-start border border-gray-300 rounded-xl bg-white p-1">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="p-2 text-gray-600 hover:text-black hover:bg-gray-100 rounded-lg transition-colors"
+                    aria-label="Decrease quantity"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -256,46 +233,35 @@ export default function PartDetailPage({
                   <button
                     onClick={() => setQuantity(quantity + 1)}
                     className="p-2 text-gray-600 hover:text-black hover:bg-gray-100 rounded-lg transition-colors"
+                    aria-label="Increase quantity"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </div>
 
-                {/* Add to Cart button */}
-                <button
-                  onClick={handleAdd}
-                  className={`flex-1 w-full sm:w-auto py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg ${
-                    added
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-[#E51D24] hover:bg-[#C8141A] text-white shadow-red-900/30 active:scale-98'
-                  }`}
-                >
-                  {added ? (
-                    <>
-                      <Check className="w-5 h-5" />
-                      <span>Added to Your Cart!</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingCart className="w-5 h-5" />
-                      <span>Add to Cart (LKR {(part.priceLKR * quantity).toLocaleString()})</span>
-                    </>
-                  )}
-                </button>
-
-                {/* Direct WhatsApp button */}
+                {/* Primary: Direct WhatsApp Order */}
                 <a
                   href={`https://wa.me/94771234567?text=${encodeURIComponent(
-                    `Hi Janatha Motors, I want to order ${quantity}x ${part.name} (OEM: ${part.partNumber}) for LKR ${(part.priceLKR * quantity).toLocaleString()}. My delivery location is:`
+                    `Hi Janatha Motors, I would like to order ${quantity}x ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand}) for LKR ${(part.priceLKR * quantity).toLocaleString()}. My delivery location is:`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto p-3.5 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
-                  title="Instant Order on WhatsApp"
+                  className="flex-1 py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 bg-[#E51D24] hover:bg-[#C8141A] text-white shadow-lg shadow-red-900/30 active:scale-98"
+                  title="Direct WhatsApp Order"
                 >
-                  <MessageCircle className="w-5 h-5 text-emerald-600" />
-                  <span>WhatsApp Order</span>
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Order via WhatsApp (LKR {(part.priceLKR * quantity).toLocaleString()})</span>
                 </a>
+
+                {/* Secondary: Check Chassis Fitment */}
+                <button
+                  onClick={() => setInquiryModalOpen(true)}
+                  className="py-3.5 px-5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 transition-colors flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
+                  title="Verify Chassis Fitment"
+                >
+                  <Wrench className="w-4 h-4 text-[#E51D24]" />
+                  <span>Check Fitment</span>
+                </button>
               </div>
 
               {/* Need Help link */}

@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { CartProvider } from '@/context/CartContext';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { CartDrawer } from '@/components/CartDrawer';
 import { FloatingWhatsApp } from '@/components/QuickInquiryModal';
 
 export const metadata: Metadata = {
@@ -30,13 +28,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="antialiased bg-[#FAFAFA] text-[#181D27] min-h-screen flex flex-col justify-between selection:bg-[#E51D24] selection:text-white">
-        <CartProvider>
-          <Navbar />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <FloatingWhatsApp />
-        </CartProvider>
+        <Navbar />
+        <main className="flex-grow">{children}</main>
+        <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

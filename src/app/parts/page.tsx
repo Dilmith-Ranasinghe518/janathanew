@@ -3,8 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useCart } from '@/context/CartContext';
-import { Search, Filter, ShieldCheck, ShoppingCart, Check, MessageCircle, X, ChevronDown, SlidersHorizontal } from 'lucide-react';
+import { Search, Filter, ShieldCheck, MessageCircle, X, ChevronDown, SlidersHorizontal, ArrowRight } from 'lucide-react';
 import { Suspense } from 'react';
 
 const categories = [
@@ -65,9 +64,6 @@ function PartsCatalogContent() {
       : 'All Brands'
   );
   const [sortBy, setSortBy] = useState<'featured' | 'price_asc' | 'price_desc' | 'name_asc'>('featured');
-  const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
-
-  const { addToCart } = useCart();
 
   useEffect(() => {
     async function fetchCatalog() {
@@ -127,22 +123,6 @@ function PartsCatalogContent() {
       return 0;
     });
   }, [parts, searchQuery, selectedBrand, selectedCategory, selectedModel, sortBy]);
-
-  const handleAddToCart = (part: PartItem) => {
-    addToCart({
-      partId: part._id,
-      name: part.name,
-      partNumber: part.partNumber,
-      priceLKR: part.priceLKR,
-      image: part.image,
-      brand: part.brand,
-      vehicleModels: part.vehicleModels,
-    });
-    setAddedIds((prev) => ({ ...prev, [part._id]: true }));
-    setTimeout(() => {
-      setAddedIds((prev) => ({ ...prev, [part._id]: false }));
-    }, 2000);
-  };
 
   const handleClearFilters = () => {
     setSearchQuery('');
@@ -423,36 +403,24 @@ function PartsCatalogContent() {
                   <div className="flex items-center gap-1.5">
                     <a
                       href={`https://wa.me/94771234567?text=${encodeURIComponent(
-                        `Hi Janatha Motors, I want to order ${part.name} (OEM: ${part.partNumber}) for LKR ${part.priceLKR}`
+                        `Hi Janatha Motors, I want to order ${part.name} (OEM: ${part.partNumber}) for LKR ${part.priceLKR.toLocaleString()}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-sm shadow-red-900/20 active:scale-95"
                       title="Direct WhatsApp order"
                     >
-                      <MessageCircle className="w-4 h-4" />
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Order</span>
                     </a>
 
-                    <button
-                      onClick={() => handleAddToCart(part)}
-                      className={`inline-flex items-center justify-center p-2.5 sm:px-3 sm:py-2 rounded-lg text-xs font-bold transition-all ${
-                        addedIds[part._id]
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[#E51D24] hover:bg-[#C8141A] text-white shadow-sm shadow-red-900/20 active:scale-95'
-                      }`}
+                    <Link
+                      href={`/parts/${part._id}`}
+                      className="p-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+                      title="View Details"
                     >
-                      {addedIds[part._id] ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          <span className="hidden sm:inline ml-1">Added</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingCart className="w-4 h-4" />
-                          <span className="hidden sm:inline ml-1">Add</span>
-                        </>
-                      )}
-                    </button>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </div>
                 </div>
               </div>
