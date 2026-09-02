@@ -1,0 +1,418 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import {
+  ShieldCheck,
+  Award,
+  Truck,
+  Users,
+  CheckCircle2,
+  Car,
+  Wrench,
+  Building,
+  ArrowRight,
+  Phone,
+  Sparkles,
+  Search,
+  Clock,
+  MapPin,
+} from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { QuickInquiryModal } from '@/components/QuickInquiryModal';
+
+export default function AboutPage() {
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
+
+  const stats = [
+    { label: 'Years of Counter Excellence', value: '20+' },
+    { label: 'OEM Parts in Colombo Stock', value: '10,000+' },
+    { label: 'Districts Delivered Island-Wide', value: '25/25' },
+    { label: 'Genuine Manufacturer Match', value: '100%' },
+  ];
+
+  const pillars = [
+    {
+      icon: ShieldCheck,
+      title: '100% Genuine OEM Guarantee',
+      desc: 'Every single component sold across our counter is direct factory-imported from Malaysia and Japan with manufacturer serial verification. Zero counterfeit parts.',
+    },
+    {
+      icon: Wrench,
+      title: 'Chassis-Matched Technical Precision',
+      desc: 'Our master parts specialists cross-verify your vehicle chassis number and engine code with official technical EPC diagrams before dispatch to ensure 100% fitment accuracy.',
+    },
+    {
+      icon: Truck,
+      title: 'Prompt Island-Wide Courier Network',
+      desc: 'Same-day dispatch from our Panchikawatta central warehouse. Guaranteed door-to-door courier service with Cash on Delivery (COD) across all 25 districts in Sri Lanka.',
+    },
+    {
+      icon: Users,
+      title: 'Trusted Workshop & Fleet Partner',
+      desc: 'Supplying over 350+ certified automobile workshops, authorized collision centers, and commercial fleet managers throughout the island with bulk genuine supplies.',
+    },
+  ];
+
+  const milestones = [
+    {
+      year: '2004',
+      title: 'Panchikawatta Counter Established',
+      desc: 'Founded in the heart of Colombo 10 with a focused mission: bringing authentic, factory-direct Perodua and Proton components to Sri Lankan drivers.',
+    },
+    {
+      year: '2012',
+      title: 'Dedicated Perodua & Proton Import Lines',
+      desc: 'Expanded direct partnership with certified OEM suppliers in Malaysia, securing complete inventory access for Kelisa, Kenari, Viva, Wira, and Gen 2.',
+    },
+    {
+      year: '2018',
+      title: 'Modern Fleet & Next-Gen Support',
+      desc: 'Integrated full inventory for current-generation Perodua Axia, Bezza, Myvi Gen 3, and Proton Saga / Persona / Preve models.',
+    },
+    {
+      year: 'Present',
+      title: 'Digital Ordering & Island-Wide Logistics',
+      desc: 'Empowering customers nationwide with instant WhatsApp parts lookup, online chassis fitment verification, and rapid courier delivery.',
+    },
+  ];
+
+  return (
+    <div className="w-full bg-[#FAFAFA] min-h-screen">
+      {/* 1. Hero Section */}
+      <section className="relative bg-[#111418] text-white py-16 sm:py-24 overflow-hidden">
+        {/* Background Subtle Gradient & Grid Accent */}
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#E51D24_1px,transparent_1px)] [background-size:16px_16px]" />
+        <div className="absolute -right-40 -top-40 w-96 h-96 bg-[#E51D24]/15 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-5">
+            {/* Tagline */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-800/60 text-[#FF4D4D] text-xs font-bold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Established 2004 • Colombo, Sri Lanka</span>
+            </div>
+
+            {/* Main Title */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
+              Sri Lanka&apos;s Trusted Specialist for <span className="text-[#E51D24]">Genuine Perodua & Proton</span> Parts
+            </h1>
+
+            {/* Subtitle */}
+            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
+              For over two decades, Janatha Motors has been Sri Lanka&apos;s premier direct importer and stockist of 100% factory-original Malaysian automotive components. We bridge the gap between manufacturer precision and island-wide vehicle owners.
+            </p>
+
+            {/* Quick Action CTAs */}
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <Link
+                href="/parts"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg shadow-red-900/30 active:scale-98"
+              >
+                <span>Browse Genuine Parts</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20learn%20more%20about%20your%20genuine%20spare%20parts%20availability"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md active:scale-98"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>Chat with Specialist</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Stats Strip */}
+      <section className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {stats.map((s, idx) => (
+              <div key={idx} className="space-y-1">
+                <div className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
+                  {s.value}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-500 font-medium">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Our Mission & Story */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Story Text */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E51D24]">
+                <Building className="w-4 h-4" />
+                <span>Our Heritage & Origin</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight">
+                Born in Panchikawatta. Built on Authenticity and Trust.
+              </h2>
+              <div className="space-y-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                <p>
+                  Panchikawatta Road in Colombo 10 has always been the heart of Sri Lanka&apos;s motor spare parts industry. In 2004, <strong>Janatha Motors</strong> was founded with a straightforward standard: eliminate the uncertainty of duplicate or substandard replacement parts for Malaysian vehicles.
+                </p>
+                <p>
+                  As Perodua and Proton models became Sri Lanka&apos;s most reliable daily drivers — from economical <em>Kelisa</em> and <em>Viva</em> to modern <em>Axia</em>, <em>Bezza</em>, and <em>Proton Saga</em> — the need for verified OEM components became critical. Substandard timing belts, counterfeit brake pads, and inferior suspension arms cause premature mechanical failures.
+                </p>
+                <p>
+                  At Janatha Motors, every part on our shelf is sourced directly from certified original equipment manufacturers. When you purchase from us, you receive the exact component designed for your vehicle&apos;s factory specifications.
+                </p>
+              </div>
+
+              {/* Bullet Highlights */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {[
+                  'Direct Factory Import from Malaysia & Japan',
+                  'Chassis Serial Verification for Guaranteed Fit',
+                  'Counter Sales & 24h Island-Wide Courier',
+                  'Dedicated Perodua & Proton EPC System',
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2 text-xs font-bold text-gray-800">
+                    <CheckCircle2 className="w-4 h-4 text-[#E51D24] flex-shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Brand Badge Visual Showcase */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#111418] to-gray-900 text-white shadow-xl space-y-6 border border-gray-800">
+                <div className="flex items-center justify-between pb-4 border-b border-gray-800">
+                  <div>
+                    <span className="text-xs text-gray-400 block font-mono">Counter Location</span>
+                    <h4 className="text-sm font-bold text-white">Panchikawatta Central Store</h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded bg-[#E51D24] text-white text-[11px] font-bold uppercase tracking-wider">
+                    Open Mon–Sat
+                  </span>
+                </div>
+
+                <div className="space-y-4 text-xs">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="block text-white text-sm">Store Address:</strong>
+                      <span className="text-gray-300">123 Panchikawatta Road, Colombo 10, Sri Lanka</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Clock className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="block text-white text-sm">Counter Operating Hours:</strong>
+                      <span className="text-gray-300">Monday – Saturday: 8:30 AM – 6:00 PM</span>
+                      <span className="block text-gray-400 text-[11px]">Closed on Sundays & Poya Days</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="block text-white text-sm">Customer Hotline:</strong>
+                      <span className="text-gray-300">+94 11 234 5678 / +94 77 123 4567</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    onClick={() => setInquiryModalOpen(true)}
+                    className="w-full py-3 px-4 rounded-xl bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold uppercase tracking-wider transition-colors shadow-sm flex items-center justify-center gap-2"
+                  >
+                    <Search className="w-4 h-4 text-[#E51D24]" />
+                    <span>Inquire Part Availability</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Core Pillars of Excellence */}
+      <section className="py-16 sm:py-20 bg-[#F4F5F7] border-y border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E51D24]">
+              The Janatha Motors Standard
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight mt-1">
+              Why Drivers & Workshops Rely On Us
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 mt-2">
+              Every process at Janatha Motors is structured around authenticity, technical accuracy, and rapid dispatch.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {pillars.map((pillar, idx) => {
+              const IconComp = pillar.icon;
+              return (
+                <div
+                  key={idx}
+                  className="p-6 rounded-2xl bg-white border border-gray-200 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div className="space-y-4">
+                    <div className="w-12 h-12 rounded-xl bg-red-50 text-[#E51D24] flex items-center justify-center">
+                      <IconComp className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-base font-bold text-gray-900">{pillar.title}</h3>
+                    <p className="text-xs text-gray-600 leading-relaxed">{pillar.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Brand Specialization */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E51D24]">
+              Specialized Manufacturer Expertise
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight mt-1">
+              Complete Perodua & Proton Coverage
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 mt-2">
+              We stock the full range of genuine engine, braking, suspension, transmission, and electrical components.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Perodua Box */}
+            <div className="p-8 rounded-2xl bg-gradient-to-br from-red-50 to-white border border-red-200 shadow-sm space-y-5">
+              <div className="flex items-center justify-between">
+                <span className="px-3 py-1 rounded-md bg-[#E51D24] text-white text-xs font-bold uppercase tracking-wider">
+                  PERODUA GENUINE
+                </span>
+                <span className="text-xs font-bold text-gray-500">Daihatsu / Toyota Platform</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-gray-900">
+                Complete Perodua Model Range
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Full mechanical, body, electrical, and maintenance stock for <strong>Axia (1.0L)</strong>, <strong>Bezza (1.0L / 1.3L)</strong>, <strong>Myvi Gen 1, 2 & 3</strong>, <strong>Viva (EJ-VE / EJ-DE)</strong>, <strong>Kelisa</strong>, <strong>Kenari</strong>, and <strong>Ativa Turbo</strong>.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/parts?brand=Perodua"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E51D24] hover:underline"
+                >
+                  <span>Explore All Perodua Parts</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Proton Box */}
+            <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-100 to-white border border-gray-300 shadow-sm space-y-5">
+              <div className="flex items-center justify-between">
+                <span className="px-3 py-1 rounded-md bg-[#111418] text-white text-xs font-bold uppercase tracking-wider">
+                  PROTON GENUINE
+                </span>
+                <span className="text-xs font-bold text-gray-500">CamPro / Geely Platform</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-gray-900">
+                Complete Proton Model Range
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Full mechanical, transmission, and cooling components for <strong>Proton Wira (1.3 / 1.5)</strong>, <strong>Gen 2 / Persona (1.6 CamPro)</strong>, <strong>Saga FLX / VVT</strong>, <strong>Preve Turbo</strong>, and <strong>Exora</strong>.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/parts?brand=Proton"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-900 hover:text-[#E51D24] hover:underline"
+                >
+                  <span>Explore All Proton Parts</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Milestones Timeline */}
+      <section className="py-16 sm:py-20 bg-[#FAFAFA] border-t border-gray-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E51D24]">
+              20 Years of Milestones
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight mt-1">
+              Our Journey in Sri Lanka
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            {milestones.map((m, idx) => (
+              <div
+                key={idx}
+                className="p-6 sm:p-7 rounded-2xl bg-white border border-gray-200 shadow-xs flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"
+              >
+                <div className="flex-shrink-0">
+                  <span className="inline-block px-4 py-2 rounded-xl bg-red-50 text-[#E51D24] font-black text-base sm:text-lg border border-red-200">
+                    {m.year}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-gray-900">{m.title}</h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{m.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Call To Action Banner */}
+      <section className="py-14 sm:py-18 bg-[#111418] text-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
+            Need an Authentic Part for Your Perodua or Proton?
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto leading-relaxed">
+            Our Panchikawatta counter specialists are ready to match your part number or chassis code with factory precision.
+          </p>
+          <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
+            <Link
+              href="/parts"
+              className="px-6 py-3.5 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg active:scale-98"
+            >
+              Explore Parts Catalog
+            </Link>
+            <a
+              href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20a%20genuine%20part%20for%20my%20vehicle"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md active:scale-98 flex items-center gap-2"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>WhatsApp Inquiry</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Inquiry Modal */}
+      <QuickInquiryModal
+        isOpen={inquiryModalOpen}
+        onClose={() => setInquiryModalOpen(false)}
+      />
+    </div>
+  );
+}

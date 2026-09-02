@@ -56,6 +56,11 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
+                <Link href="/about" className="hover:text-[#E51D24] transition-colors">
+                  About Janatha Motors
+                </Link>
+              </li>
+              <li>
                 <Link href="/parts" className="hover:text-[#E51D24] transition-colors">
                   Online Parts Catalog
                 </Link>
