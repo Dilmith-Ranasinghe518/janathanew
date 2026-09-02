@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Search, Filter, ShieldCheck, MessageCircle, X, ChevronDown, SlidersHorizontal, ArrowRight } from 'lucide-react';
 import { Suspense } from 'react';
+import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 
 const categories = [
   'All Categories',
@@ -37,7 +38,7 @@ interface PartItem {
   brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu';
   vehicleModels: string[];
   category: string;
-  priceLKR: number;
+  priceLKR?: number;
   originalPriceLKR?: number;
   stock: number;
   image: string;
@@ -63,7 +64,9 @@ function PartsCatalogContent() {
       ? 'Proton'
       : 'All Brands'
   );
-  const [sortBy, setSortBy] = useState<'featured' | 'price_asc' | 'price_desc' | 'name_asc'>('featured');
+  const [sortBy, setSortBy] = useState<'featured' | 'name_asc'>('featured');
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
+  const [selectedPartForInquiry, setSelectedPartForInquiry] = useState<PartItem | null>(null);
 
   useEffect(() => {
     async function fetchCatalog() {
@@ -117,8 +120,6 @@ function PartsCatalogContent() {
 
       return true;
     }).sort((a, b) => {
-      if (sortBy === 'price_asc') return a.priceLKR - b.priceLKR;
-      if (sortBy === 'price_desc') return b.priceLKR - a.priceLKR;
       if (sortBy === 'name_asc') return a.name.localeCompare(b.name);
       return 0;
     });
@@ -160,32 +161,32 @@ function PartsCatalogContent() {
 
           {/* Quick Search input */}
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search by part name or OEM code..."
+              placeholder="Search part name, OEM #, chassis..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-white rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none shadow-xs"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#E51D24] shadow-xs"
             />
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700"
+                className="absolute right-3 top-3 text-gray-400 hover:text-gray-600"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
         </div>
 
-        {/* Filter Toolbar */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 my-6 shadow-xs space-y-4">
+        {/* Filters and Controls */}
+        <div className="my-6 p-4 sm:p-5 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {/* Brand Filter */}
             <div>
               <label className="block text-[11px] font-bold text-gray-700 mb-1">
-                Make / Manufacturer
+                Vehicle Brand
               </label>
               <select
                 value={selectedBrand}
@@ -193,12 +194,12 @@ function PartsCatalogContent() {
                 className="w-full p-2.5 rounded-lg border border-gray-300 text-xs font-semibold bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
               >
                 <option value="All Brands">All Brands (Perodua & Proton)</option>
-                <option value="Perodua">Perodua Only</option>
-                <option value="Proton">Proton Only</option>
+                <option value="Perodua">Perodua</option>
+                <option value="Proton">Proton</option>
               </select>
             </div>
 
-            {/* Vehicle Model Filter */}
+            {/* Model Filter */}
             <div>
               <label className="block text-[11px] font-bold text-gray-700 mb-1">
                 Vehicle Model
@@ -219,7 +220,7 @@ function PartsCatalogContent() {
             {/* Category Filter */}
             <div>
               <label className="block text-[11px] font-bold text-gray-700 mb-1">
-                Part Category
+                Component Category
               </label>
               <select
                 value={selectedCategory}
@@ -240,15 +241,12 @@ function PartsCatalogContent() {
                 Sort By
               </label>
               <select
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 value={sortBy}
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 onChange={(e) => setSortBy(e.target.value as any)}
                 className="w-full p-2.5 rounded-lg border border-gray-300 text-xs font-semibold bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
               >
                 <option value="featured">Featured First</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
                 <option value="name_asc">Alphabetical (A-Z)</option>
               </select>
             </div>
@@ -283,18 +281,19 @@ function PartsCatalogContent() {
                 </span>
               )}
               {searchQuery && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gray-100 text-gray-800 font-semibold border border-gray-200">
-                  Keyword: {searchQuery}
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gray-100 text-gray-800 font-semibold border border-gray-300">
+                  Search: &quot;{searchQuery}&quot;
                   <button onClick={() => setSearchQuery('')}>
                     <X className="w-3 h-3" />
                   </button>
                 </span>
               )}
+
               <button
                 onClick={handleClearFilters}
-                className="text-xs text-red-600 hover:underline font-bold ml-auto"
+                className="text-[#E51D24] hover:underline font-bold text-xs ml-auto"
               >
-                Reset All Filters
+                Clear All Filters
               </button>
             </div>
           )}
@@ -302,52 +301,38 @@ function PartsCatalogContent() {
 
         {/* Parts Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-              <div key={n} className="h-80 bg-gray-200 animate-pulse rounded-2xl" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+              <div key={i} className="h-80 bg-gray-200 animate-pulse rounded-2xl" />
             ))}
           </div>
         ) : filteredParts.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-2xl border border-gray-200 p-8 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-red-50 text-[#E51D24] flex items-center justify-center mx-auto">
-              <SlidersHorizontal className="w-8 h-8" />
-            </div>
-            <h3 className="text-lg font-bold text-gray-900">No matching spare parts found</h3>
-            <p className="text-xs sm:text-sm text-gray-500 max-w-md mx-auto">
-              We may still have this part in our physical warehouse at Panchikawatta. Reach out directly with your chassis number.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <button
-                onClick={handleClearFilters}
-                className="px-5 py-2.5 rounded-lg border border-gray-300 text-xs font-bold uppercase tracking-wider"
-              >
-                Clear Search
-              </button>
-              <a
-                href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20a%20part%20not%20listed%20in%20the%20catalog"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-lg bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider shadow-sm"
-              >
-                Inquire on WhatsApp
-              </a>
-            </div>
+          <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300">
+            <p className="text-base font-bold text-gray-700">No genuine components found</p>
+            <p className="text-xs text-gray-500 mt-1">Try clearing your filters or changing your vehicle selection.</p>
+            <button
+              onClick={handleClearFilters}
+              className="mt-4 px-5 py-2 bg-[#E51D24] text-white text-xs font-bold uppercase rounded-lg"
+            >
+              Reset Filters
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredParts.map((part) => (
               <div
                 key={part._id}
-                className="group relative bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="group relative bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative w-full h-48 bg-gray-50 overflow-hidden">
+                  {/* Image Container */}
+                  <div className="relative w-full h-48 bg-gray-100 overflow-hidden">
                     <img
                       src={part.image}
                       alt={part.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
                     />
-
                     <div className="absolute top-2.5 left-2.5">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-white/95 backdrop-blur-sm text-[11px] font-bold text-gray-900 shadow-sm border border-gray-200">
                         <ShieldCheck className="w-3 h-3 text-[#E51D24]" />
@@ -355,13 +340,20 @@ function PartsCatalogContent() {
                       </span>
                     </div>
 
+                    <div className="absolute top-2.5 right-2.5">
+                      <span className="px-2 py-0.5 rounded bg-emerald-600/90 backdrop-blur-sm text-[10px] font-bold text-white shadow-sm">
+                        {part.stock > 0 ? `In Stock (${part.stock})` : 'On Request'}
+                      </span>
+                    </div>
+
                     <div className="absolute bottom-2.5 left-2.5">
-                      <span className="px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-[10px] font-bold text-white uppercase">
+                      <span className="px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-[10px] font-bold text-white uppercase tracking-wider">
                         {part.brand}
                       </span>
                     </div>
                   </div>
 
+                  {/* Body Content */}
                   <div className="p-4 sm:p-5">
                     <div className="flex items-center justify-between text-[11px] text-gray-500 font-mono mb-1.5">
                       <span>OEM: {part.partNumber}</span>
@@ -371,11 +363,12 @@ function PartsCatalogContent() {
                     <Link
                       href={`/parts/${part._id}`}
                       className="block text-sm font-bold text-gray-900 group-hover:text-[#E51D24] transition-colors line-clamp-2"
+                      title={part.name}
                     >
                       {part.name}
                     </Link>
 
-                    <div className="mt-2.5 flex flex-wrap gap-1">
+                    <div className="mt-2 flex flex-wrap gap-1">
                       {part.vehicleModels.map((v) => (
                         <span
                           key={v}
@@ -388,46 +381,50 @@ function PartsCatalogContent() {
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-5 pt-0 border-t border-gray-100 flex items-center justify-between gap-2 mt-2">
-                  <div>
-                    <div className="text-base font-black text-gray-900">
-                      LKR {part.priceLKR.toLocaleString()}
-                    </div>
-                    {part.originalPriceLKR && (
-                      <div className="text-[11px] text-gray-400 line-through">
-                        LKR {part.originalPriceLKR.toLocaleString()}
-                      </div>
-                    )}
-                  </div>
+                {/* Footer Inquire & WhatsApp Buttons */}
+                <div className="p-4 sm:p-5 pt-0 border-t border-gray-100 flex items-center gap-2 mt-2">
+                  <button
+                    onClick={() => {
+                      setSelectedPartForInquiry(part);
+                      setInquiryModalOpen(true);
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs font-bold transition-all hover:border-[#E51D24] hover:text-[#E51D24] shadow-2xs active:scale-95"
+                    title="Inquire about this part"
+                  >
+                    <Search className="w-3.5 h-3.5 text-[#E51D24]" />
+                    <span>Inquire</span>
+                  </button>
 
-                  <div className="flex items-center gap-1.5">
-                    <a
-                      href={`https://wa.me/94771234567?text=${encodeURIComponent(
-                        `Hi Janatha Motors, I want to order ${part.name} (OEM: ${part.partNumber}) for LKR ${part.priceLKR.toLocaleString()}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-sm shadow-red-900/20 active:scale-95"
-                      title="Direct WhatsApp order"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5" />
-                      <span>Order</span>
-                    </a>
-
-                    <Link
-                      href={`/parts/${part._id}`}
-                      className="p-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
-                      title="View Details"
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
+                  <a
+                    href={`https://wa.me/94771234567?text=${encodeURIComponent(
+                      `Hi Janatha Motors, I want to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand})`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
+                    title="Chat on WhatsApp"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
                 </div>
               </div>
             ))}
           </div>
         )}
       </div>
+
+      <QuickInquiryModal
+        isOpen={inquiryModalOpen}
+        onClose={() => setInquiryModalOpen(false)}
+        initialPart={
+          selectedPartForInquiry
+            ? `${selectedPartForInquiry.name} (OEM: ${selectedPartForInquiry.partNumber})`
+            : ''
+        }
+        initialMake={selectedPartForInquiry?.brand || 'Perodua'}
+        initialModel={selectedPartForInquiry?.vehicleModels[0] || 'Axia'}
+      />
     </div>
   );
 }

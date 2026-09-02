@@ -164,28 +164,22 @@ export default function PartDetailPage({
                 {part.name}
               </h1>
 
-              {/* Pricing Strip */}
+              {/* Availability & Verification Strip (No prices) */}
               <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
                 <div>
-                  <span className="text-xs text-gray-500 block">Retail Price (Inc. Tax)</span>
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-2xl sm:text-3xl font-black text-gray-900">
-                      LKR {part.priceLKR.toLocaleString()}
-                    </span>
-                    {part.originalPriceLKR && (
-                      <span className="text-sm text-gray-400 line-through">
-                        LKR {part.originalPriceLKR.toLocaleString()}
-                      </span>
-                    )}
-                  </div>
+                  <span className="text-xs text-gray-500 block">Stock & Verification</span>
+                  <span className="text-sm font-bold text-gray-900 flex items-center gap-1.5 mt-0.5">
+                    <ShieldCheck className="w-4 h-4 text-[#E51D24]" />
+                    Factory Verified OEM Part
+                  </span>
                 </div>
 
                 <div className="text-right">
                   <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                    {part.stock > 0 ? `In Stock (${part.stock} units)` : 'Special Order'}
+                    {part.stock > 0 ? `In Stock (${part.stock} units)` : 'Available on Request'}
                   </span>
                   <span className="text-[10px] text-gray-500 block mt-1">
-                    Ready for courier dispatch
+                    Colombo 24h courier dispatch
                   </span>
                 </div>
               </div>
@@ -218,49 +212,30 @@ export default function PartDetailPage({
                 </p>
               </div>
 
-              {/* Quantity & WhatsApp Order Controls */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                {/* Quantity adjuster */}
-                <div className="flex items-center justify-between sm:justify-start border border-gray-300 rounded-xl bg-white p-1">
-                  <button
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="p-2 text-gray-600 hover:text-black hover:bg-gray-100 rounded-lg transition-colors"
-                    aria-label="Decrease quantity"
-                  >
-                    <Minus className="w-4 h-4" />
-                  </button>
-                  <span className="px-4 text-sm font-bold text-gray-900">{quantity}</span>
-                  <button
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="p-2 text-gray-600 hover:text-black hover:bg-gray-100 rounded-lg transition-colors"
-                    aria-label="Increase quantity"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* Primary: Direct WhatsApp Order */}
+              {/* WhatsApp & Chassis Inquiry Action Buttons */}
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch gap-3">
+                {/* Primary: Direct WhatsApp Inquiry */}
                 <a
                   href={`https://wa.me/94771234567?text=${encodeURIComponent(
-                    `Hi Janatha Motors, I would like to order ${quantity}x ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand}) for LKR ${(part.priceLKR * quantity).toLocaleString()}. My delivery location is:`
+                    `Hi Janatha Motors, I would like to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand}). Is this available for delivery?`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 bg-[#E51D24] hover:bg-[#C8141A] text-white shadow-lg shadow-red-900/30 active:scale-98"
-                  title="Direct WhatsApp Order"
+                  className="flex-1 py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg shadow-emerald-900/20 active:scale-98"
+                  title="Direct WhatsApp Inquiry"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  <span>Order via WhatsApp (LKR {(part.priceLKR * quantity).toLocaleString()})</span>
+                  <span>Inquire via WhatsApp</span>
                 </a>
 
                 {/* Secondary: Check Chassis Fitment */}
                 <button
                   onClick={() => setInquiryModalOpen(true)}
-                  className="py-3.5 px-5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 transition-colors flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
+                  className="py-3.5 px-6 rounded-xl border border-gray-300 bg-[#111418] hover:bg-black text-white transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider active:scale-98 shadow-sm"
                   title="Verify Chassis Fitment"
                 >
                   <Wrench className="w-4 h-4 text-[#E51D24]" />
-                  <span>Check Fitment</span>
+                  <span>Inquire with Chassis #</span>
                 </button>
               </div>
 
@@ -326,10 +301,8 @@ export default function PartDetailPage({
                     </h4>
                   </div>
                   <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-xs font-bold text-gray-900">
-                      LKR {rel.priceLKR.toLocaleString()}
-                    </span>
-                    <span className="text-[11px] font-bold text-[#E51D24]">View Part →</span>
+                    <span className="text-xs font-semibold text-gray-600">OEM Genuine</span>
+                    <span className="text-[11px] font-bold text-[#E51D24]">View & Inquire →</span>
                   </div>
                 </Link>
               ))}
@@ -341,6 +314,9 @@ export default function PartDetailPage({
       <QuickInquiryModal
         isOpen={inquiryModalOpen}
         onClose={() => setInquiryModalOpen(false)}
+        initialPart={`${part.name} (OEM: ${part.partNumber})`}
+        initialMake={part.brand}
+        initialModel={part.vehicleModels[0] || 'Axia'}
       />
     </div>
   );

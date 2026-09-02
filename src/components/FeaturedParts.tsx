@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ShieldCheck, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Sparkles, MessageCircle, Search } from 'lucide-react';
+import { QuickInquiryModal } from './QuickInquiryModal';
 
 export interface PartItem {
   _id: string;
@@ -11,7 +12,7 @@ export interface PartItem {
   brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu';
   vehicleModels: string[];
   category: string;
-  priceLKR: number;
+  priceLKR?: number;
   originalPriceLKR?: number;
   stock: number;
   image: string;
@@ -25,6 +26,8 @@ export const FeaturedParts: React.FC = () => {
   const [parts, setParts] = useState<PartItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'all' | 'Perodua' | 'Proton'>('all');
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
+  const [selectedPartForInquiry, setSelectedPartForInquiry] = useState<PartItem | null>(null);
 
   useEffect(() => {
     async function fetchParts() {
@@ -176,43 +179,34 @@ export const FeaturedParts: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Footer Price & Order Actions */}
-                <div className="p-4 sm:p-5 pt-0 border-t border-gray-100 flex items-center justify-between gap-2 mt-2">
-                  <div>
-                    <div className="text-base sm:text-lg font-black text-gray-900">
-                      LKR {part.priceLKR.toLocaleString()}
-                    </div>
-                    {part.originalPriceLKR && (
-                      <div className="text-[11px] text-gray-400 line-through">
-                        LKR {part.originalPriceLKR.toLocaleString()}
-                      </div>
-                    )}
-                  </div>
+                {/* Footer Inquire & WhatsApp Action Buttons (No prices) */}
+                <div className="p-4 sm:p-5 pt-0 border-t border-gray-100 flex items-center gap-2 mt-3">
+                  {/* Inquire Button */}
+                  <button
+                    onClick={() => {
+                      setSelectedPartForInquiry(part);
+                      setInquiryModalOpen(true);
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs font-bold transition-all hover:border-[#E51D24] hover:text-[#E51D24] shadow-2xs active:scale-95"
+                    title="Inquire about this part"
+                  >
+                    <Search className="w-3.5 h-3.5 text-[#E51D24]" />
+                    <span>Inquire</span>
+                  </button>
 
-                  <div className="flex items-center gap-1.5">
-                    {/* Direct WhatsApp Order */}
-                    <a
-                      href={`https://wa.me/94771234567?text=${encodeURIComponent(
-                        `Hi Janatha Motors, I want to order ${part.name} (OEM: ${part.partNumber}) for LKR ${part.priceLKR.toLocaleString()}`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-sm shadow-red-900/20 active:scale-95"
-                      title="Direct WhatsApp Order"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5" />
-                      <span>Order</span>
-                    </a>
-
-                    {/* View Details Link */}
-                    <Link
-                      href={`/parts/${part._id}`}
-                      className="p-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
-                      title="View Details"
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
+                  {/* WhatsApp Button */}
+                  <a
+                    href={`https://wa.me/94771234567?text=${encodeURIComponent(
+                      `Hi Janatha Motors, I want to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand})`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
+                    title="Chat on WhatsApp"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
                 </div>
               </div>
             ))}
@@ -230,6 +224,18 @@ export const FeaturedParts: React.FC = () => {
           </Link>
         </div>
       </div>
+
+      <QuickInquiryModal
+        isOpen={inquiryModalOpen}
+        onClose={() => setInquiryModalOpen(false)}
+        initialPart={
+          selectedPartForInquiry
+            ? `${selectedPartForInquiry.name} (OEM: ${selectedPartForInquiry.partNumber})`
+            : ''
+        }
+        initialMake={selectedPartForInquiry?.brand || 'Perodua'}
+        initialModel={selectedPartForInquiry?.vehicleModels[0] || 'Axia'}
+      />
     </section>
   );
 };

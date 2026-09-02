@@ -1,22 +1,36 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MessageSquare, X, CheckCircle2, Phone, Search, Car, HelpCircle } from 'lucide-react';
 
-export const QuickInquiryModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
-  isOpen,
-  onClose,
-}) => {
+export const QuickInquiryModal: React.FC<{
+  isOpen: boolean;
+  onClose: () => void;
+  initialPart?: string;
+  initialMake?: string;
+  initialModel?: string;
+}> = ({ isOpen, onClose, initialPart = '', initialMake = 'Perodua', initialModel = 'Axia' }) => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    vehicleMake: 'Perodua',
-    vehicleModel: 'Axia',
+    vehicleMake: initialMake,
+    vehicleModel: initialModel,
     year: '2019',
     chassisNumber: '',
-    partRequired: '',
+    partRequired: initialPart,
     message: '',
   });
+
+  useEffect(() => {
+    if (isOpen) {
+      setFormData((prev) => ({
+        ...prev,
+        vehicleMake: initialMake || prev.vehicleMake,
+        vehicleModel: initialModel || prev.vehicleModel,
+        partRequired: initialPart || prev.partRequired,
+      }));
+    }
+  }, [isOpen, initialPart, initialMake, initialModel]);
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
