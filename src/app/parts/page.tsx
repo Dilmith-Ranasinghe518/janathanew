@@ -3,9 +3,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, Filter, ShieldCheck, MessageCircle, X, ChevronDown, SlidersHorizontal, ArrowRight } from 'lucide-react';
+import { Search, Filter, ShieldCheck, X, ChevronDown, SlidersHorizontal, ArrowRight } from 'lucide-react';
 import { Suspense } from 'react';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 const categories = [
   'All Categories',
@@ -404,7 +405,7 @@ function PartsCatalogContent() {
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
                     title="Chat on WhatsApp"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
                   </a>
                 </div>

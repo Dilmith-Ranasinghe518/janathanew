@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Logo } from './Logo';
-import { Phone, Mail, MapPin, MessageSquare, ShieldCheck, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, Clock } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Footer: React.FC = () => {
   return (
@@ -15,77 +16,53 @@ export const Footer: React.FC = () => {
               Janatha Motors
             </h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-sm">
-              Your Trusted Source for Genuine Spare Parts. Specializing in Perodua and Proton components.
+              Sri Lanka&apos;s premier direct importer and stockist of genuine OEM spare parts for Perodua and Proton motor vehicles. Over two decades of technical expertise and counter service.
             </p>
-
-            <div className="pt-2 space-y-2 text-xs text-gray-600">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
-                <span>No. 128, Panchikawatta Road, Colombo 10, Sri Lanka</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
-                <span>Hotline: +94 11 234 5678 / +94 77 123 4567</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
-                <span>Mon - Sat: 8:30 AM - 6:00 PM | Sunday: Closed</span>
-              </div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-gray-800">
+              <ShieldCheck className="w-4 h-4 text-[#E51D24]" />
+              <span>100% Genuine Components with Factory Serial Guarantee</span>
             </div>
           </div>
 
-          {/* Column 2: Legal */}
-          <div className="md:col-span-3 space-y-3">
+          {/* Column 2: Panchikawatta Counter & Workshop Contact */}
+          <div className="md:col-span-4 space-y-3">
             <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-              Legal
+              Colombo Store & Counter
             </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <Link
-                  href="/legal/privacy-policy"
-                  className="hover:text-[#E51D24] transition-colors"
-                >
-                  Privacy Policy
-                </Link>
+            <ul className="space-y-2.5 text-xs">
+              <li className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                <span>123 Panchikawatta Road, Colombo 10, Sri Lanka</span>
               </li>
-              <li>
-                <Link
-                  href="/legal/terms-of-service"
-                  className="hover:text-[#E51D24] transition-colors"
-                >
-                  Terms of Service
-                </Link>
+              <li className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#E51D24] flex-shrink-0" />
+                <span>Hotline: +94 11 234 5678 / +94 77 123 4567</span>
               </li>
-              <li>
-                <Link
-                  href="/legal/warranty-policy"
-                  className="hover:text-[#E51D24] transition-colors"
-                >
-                  Warranty & Return Policy
-                </Link>
+              <li className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#E51D24] flex-shrink-0" />
+                <span>parts@janathamotors.lk</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#E51D24] flex-shrink-0" />
+                <span>Mon – Sat: 8:30 AM – 6:00 PM (Closed on Sunday & Poya)</span>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Company */}
-          <div className="md:col-span-4 space-y-3">
+          {/* Column 3: Quick Navigation */}
+          <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-              Company
+              Quick Links
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/contact" className="hover:text-[#E51D24] transition-colors">
-                  Store Locations
+                <Link href="/parts" className="hover:text-[#E51D24] transition-colors">
+                  Online Parts Catalog
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-[#E51D24] transition-colors">
                   Support & Technical Inquiry
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop-by-model" className="hover:text-[#E51D24] transition-colors">
-                  Perodua & Proton Vehicle Directory
                 </Link>
               </li>
               <li>
@@ -95,7 +72,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#25D366] hover:text-emerald-700 font-semibold"
                 >
-                  <MessageSquare className="w-3.5 h-3.5" />
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
                   Chat with a Technician on WhatsApp
                 </a>
               </li>

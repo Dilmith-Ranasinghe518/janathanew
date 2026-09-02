@@ -4,7 +4,6 @@ import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import {
   ShieldCheck,
-  MessageCircle,
   Truck,
   RotateCcw,
   Tag,
@@ -14,6 +13,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 interface PartDetail {
   _id: string;
@@ -224,7 +224,7 @@ export default function PartDetailPage({
                   className="flex-1 py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg shadow-emerald-900/20 active:scale-98"
                   title="Direct WhatsApp Inquiry"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <WhatsAppIcon className="w-5 h-5" />
                   <span>Inquire via WhatsApp</span>
                 </a>
 

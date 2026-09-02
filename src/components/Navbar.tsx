@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from './Logo';
-import { Menu, X, Phone, ShieldCheck, Search, MessageSquare } from 'lucide-react';
+import { Menu, X, Phone, ShieldCheck, Search } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
@@ -49,9 +50,9 @@ export const Navbar: React.FC = () => {
               href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20need%20assistance%20with%20spare%20parts"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#25D366] hover:text-emerald-400 transition-colors flex items-center gap-1 font-semibold"
+              className="text-[#25D366] hover:text-emerald-400 transition-colors flex items-center gap-1.5 font-semibold"
             >
-              <MessageSquare className="w-3 h-3" />
+              <WhatsAppIcon className="w-3.5 h-3.5" />
               <span>WhatsApp Us</span>
             </a>
           </div>
@@ -114,9 +115,10 @@ export const Navbar: React.FC = () => {
                 href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold transition-all shadow-sm shadow-red-900/20 active:scale-95"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
               >
-                <span>Inquire Now</span>
+                <WhatsAppIcon className="w-3.5 h-3.5" />
+                <span>Inquire on WhatsApp</span>
               </a>
 
               {/* Mobile menu button */}
@@ -175,7 +177,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#25D366] text-white text-xs font-bold"
               >
-                <MessageSquare className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>Chat on WhatsApp (+94 77 123 4567)</span>
               </a>
             </div>

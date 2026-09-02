@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { MessageSquare, X, CheckCircle2, Phone, Search, Car, HelpCircle } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const QuickInquiryModal: React.FC<{
   isOpen: boolean;
@@ -228,10 +229,10 @@ export const FloatingWhatsApp: React.FC = () => {
         href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-13 h-13 rounded-full bg-[#25D366] hover:bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 hover:scale-105 transition-all"
+        className="flex items-center justify-center w-13 h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-emerald-600/30 hover:scale-110 active:scale-95 transition-all"
         aria-label="WhatsApp Us"
       >
-        <MessageSquare className="w-6 h-6 fill-white" />
+        <WhatsAppIcon className="w-7 h-7 fill-white" />
       </a>
     </div>
   );

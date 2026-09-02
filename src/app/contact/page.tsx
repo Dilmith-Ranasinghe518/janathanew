@@ -13,7 +13,9 @@ import {
   AlertCircle,
   Building,
   Car,
+  HelpCircle,
 } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -138,9 +140,9 @@ export default function ContactPage() {
                   href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20have%20an%20inquiry%20regarding%20genuine%20spare%20parts."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm active:scale-98"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>Chat with Technician on WhatsApp</span>
                 </a>
               </div>

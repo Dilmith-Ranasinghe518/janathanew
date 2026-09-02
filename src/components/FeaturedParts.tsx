@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ShieldCheck, ArrowRight, Sparkles, MessageCircle, Search } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Sparkles, Search } from 'lucide-react';
 import { QuickInquiryModal } from './QuickInquiryModal';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export interface PartItem {
   _id: string;
@@ -204,7 +205,7 @@ export const FeaturedParts: React.FC = () => {
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
                     title="Chat on WhatsApp"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
                   </a>
                 </div>
