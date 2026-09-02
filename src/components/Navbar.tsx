@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from './Logo';
-import { Menu, X, Phone, ShieldCheck, Search } from 'lucide-react';
+import { Menu, X, Phone, ShieldCheck } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Navbar: React.FC = () => {
@@ -24,7 +24,6 @@ export const Navbar: React.FC = () => {
     { name: 'HOME', href: '/' },
     { name: 'ABOUT US', href: '/about' },
     { name: 'SHOP BY MODEL', href: '/shop-by-model' },
-    { name: 'GENUINE PARTS', href: '/parts' },
     { name: 'CONTACT US', href: '/contact' },
   ];
 
@@ -100,23 +99,13 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
-            {/* Right: Search & Actions */}
+            {/* Right: Actions */}
             <div className="flex items-center space-x-3 sm:space-x-4">
-              <Link
-                href="/parts"
-                className="flex items-center gap-1.5 text-xs text-gray-700 hover:text-gray-900 px-3.5 py-2 rounded-full border border-gray-200 bg-gray-50 hover:bg-gray-100 transition-colors shadow-2xs"
-                title="Search Parts"
-              >
-                <Search className="w-3.5 h-3.5 text-gray-500" />
-                <span className="font-medium hidden sm:inline">Search Parts...</span>
-                <span className="font-medium sm:hidden">Search</span>
-              </Link>
-
               <a
                 href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5" />
                 <span>Inquire on WhatsApp</span>
@@ -164,13 +153,6 @@ export const Navbar: React.FC = () => {
               );
             })}
             <div className="pt-3 border-t border-gray-100 flex flex-col gap-2">
-              <Link
-                href="/parts"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#E51D24] text-white text-sm font-semibold"
-              >
-                Browse Genuine Parts Catalog
-              </Link>
               <a
                 href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
                 target="_blank"
