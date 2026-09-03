@@ -7,15 +7,14 @@ import {
   Phone,
   Mail,
   Clock,
-  MessageSquare,
-  ShieldCheck,
   CheckCircle2,
   AlertCircle,
   Building,
-  Car,
-  HelpCircle,
   Navigation,
   ExternalLink,
+  PhoneCall,
+  Car,
+  Search,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
@@ -61,134 +60,178 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="w-full bg-[#FAFAFA] min-h-screen py-10 sm:py-14">
+    <div className="w-full bg-[#FAFAFA] min-h-screen py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs text-gray-500 mb-3">
-          <Link href="/" className="hover:text-gray-900">Home</Link>
+        <nav className="flex items-center gap-2 text-xs text-gray-500 mb-4">
+          <Link href="/" className="hover:text-gray-900 transition-colors">
+            Home
+          </Link>
           <span>/</span>
-          <span className="text-gray-900 font-semibold">Contact Us & Store Location</span>
+          <span className="text-gray-900 font-semibold">Contact & Branches</span>
         </nav>
 
-        {/* Header */}
-        <div className="pb-8 border-b border-gray-200 mb-10">
-          <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
+        {/* Page Header */}
+        <div className="pb-6 border-b border-gray-200 mb-8">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 tracking-tight">
             Contact Janatha Motors
           </h1>
-          <p className="text-sm text-gray-600 mt-1 max-w-2xl">
-            Sri Lanka&apos;s trusted dealer for genuine Perodua and Proton automotive components. Visit our main store in Panchikawatta or reach our technicians directly.
+          <p className="text-xs sm:text-sm text-gray-600 mt-1 max-w-2xl leading-relaxed">
+            Sri Lanka&apos;s trusted dealer for genuine Perodua &amp; Proton spare parts. Visit our two central Colombo branches or submit an inquiry below for instant stock verification.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Column: Store Details */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Main Location Card */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-xs space-y-6">
-              <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
-                <div className="p-2.5 rounded-xl bg-red-50 text-[#E51D24]">
-                  <Building className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-gray-900">Colombo Store Branches</h2>
-                  <p className="text-xs text-gray-500">2 Convenient Central Locations</p>
-                </div>
-              </div>
-
-              <div className="space-y-4 text-xs sm:text-sm text-gray-700">
-                {/* Branch 1 */}
-                <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200/70 space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-[#E51D24] text-white text-[10px] font-bold uppercase">
-                      Branch 1 (Main)
-                    </span>
-                    <strong className="text-gray-900 text-xs sm:text-sm">Panchikawatta Main Store</strong>
+        {/* Main Grid: Left Branch Info + Right Inquiry Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Store Details & Branches Card */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+              <div>
+                {/* Header Strip */}
+                <div className="flex items-center gap-3 pb-5 border-b border-gray-100">
+                  <div className="p-2.5 rounded-xl bg-red-50 text-[#E51D24] flex-shrink-0">
+                    <Building className="w-6 h-6" />
                   </div>
-                  <div className="flex items-start gap-2 pt-1 text-xs text-gray-600">
-                    <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                    <span>Federal Motors Building, 153 1/4, 1st Floor, No. 155 Panchikawatta Road, Colombo 01000</span>
-                  </div>
-                </div>
-
-                {/* Branch 2 */}
-                <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200/70 space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-gray-900 text-white text-[10px] font-bold uppercase">
-                      Branch 2
-                    </span>
-                    <strong className="text-gray-900 text-xs sm:text-sm">Mohideen Masjid Branch</strong>
-                  </div>
-                  <div className="flex items-start gap-2 pt-1 text-xs text-gray-600">
-                    <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                    <span>No. 225, 25 Mohideen Masjid Road, Colombo 01000</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 pt-2">
-                  <Phone className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-gray-900 mb-0.5">Direct Hotlines & WhatsApp:</strong>
-                    <div className="space-y-0.5">
-                      <a href="tel:+94713190234" className="text-[#E51D24] hover:underline font-semibold block">
-                        +94 71 319 0234 (Counter Sales & Hotline)
+                    <h2 className="text-base sm:text-lg font-bold text-gray-900">
+                      Colombo Store Branches
+                    </h2>
+                    <p className="text-xs text-gray-500">2 Convenient Central Locations</p>
+                  </div>
+                </div>
+
+                {/* Branches List */}
+                <div className="space-y-3.5 my-5">
+                  {/* Branch 1 */}
+                  <div className="p-4 rounded-xl bg-gray-50/80 border border-gray-200/80 hover:border-gray-300 transition-colors space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-md bg-[#E51D24] text-white text-[10px] font-black uppercase tracking-wider">
+                        Branch 1 (Main)
+                      </span>
+                      <a
+                        href="https://www.google.com/maps/dir/?api=1&destination=6.9318718,79.8649674"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E51D24] hover:underline"
+                      >
+                        <span>Get Directions</span>
+                        <ExternalLink className="w-3 h-3" />
                       </a>
-                      <a href="https://wa.me/94761321950" target="_blank" rel="noopener noreferrer" className="text-gray-800 hover:underline block">
-                        +94 76 132 1950 (Official WhatsApp Support)
+                    </div>
+                    <h3 className="text-xs sm:text-sm font-bold text-gray-900 pt-0.5">
+                      Panchikawatta Main Store
+                    </h3>
+                    <div className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed">
+                      <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                      <span>Federal Motors Building, 153 1/4, 1st Floor, No. 155 Panchikawatta Road, Colombo 01000</span>
+                    </div>
+                  </div>
+
+                  {/* Branch 2 */}
+                  <div className="p-4 rounded-xl bg-gray-50/80 border border-gray-200/80 hover:border-gray-300 transition-colors space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-md bg-gray-900 text-white text-[10px] font-black uppercase tracking-wider">
+                        Branch 2
+                      </span>
+                      <a
+                        href="https://www.google.com/maps/dir/?api=1&destination=6.9325814,79.8624211"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#E51D24] hover:underline"
+                      >
+                        <span>Get Directions</span>
+                        <ExternalLink className="w-3 h-3" />
                       </a>
+                    </div>
+                    <h3 className="text-xs sm:text-sm font-bold text-gray-900 pt-0.5">
+                      Mohideen Masjid Branch
+                    </h3>
+                    <div className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed">
+                      <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                      <span>No. 225, 25 Mohideen Masjid Road, Colombo 01000</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-gray-900 mb-0.5">Business Hours:</strong>
-                    <span>Monday – Saturday: 8:30 AM – 6:00 PM</span>
-                    <span className="block text-gray-500 text-xs">Sunday & Poya Days: Closed</span>
+                {/* Contact & Hours Info Tiles */}
+                <div className="space-y-3 pt-3 border-t border-gray-100 text-xs text-gray-700">
+                  {/* Phone Hotlines */}
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-red-50 text-[#E51D24] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <PhoneCall className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <strong className="block text-gray-900 font-bold mb-0.5">Direct Hotline:</strong>
+                      <a href="tel:+94713190234" className="text-[#E51D24] font-semibold hover:underline text-xs sm:text-sm">
+                        +94 71 319 0234 (071 319 0234)
+                      </a>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-gray-900 mb-0.5">Email Inquiries:</strong>
-                    <span className="text-gray-800">sales@janathamotors.lk</span>
+                  {/* WhatsApp Support */}
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#25D366] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <WhatsAppIcon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <strong className="block text-gray-900 font-bold mb-0.5">Official WhatsApp:</strong>
+                      <a
+                        href="https://wa.me/94761321950"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-gray-800 font-semibold hover:text-emerald-600 hover:underline text-xs sm:text-sm"
+                      >
+                        +94 76 132 1950 (076 132 1950)
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Hours */}
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Clock className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <strong className="block text-gray-900 font-bold mb-0.5">Counter Operating Hours:</strong>
+                      <span className="text-gray-600">Monday – Saturday: 8:30 AM – 6:00 PM</span>
+                      <span className="block text-gray-400 text-[11px]">Closed on Sunday &amp; Poya Days</span>
+                    </div>
+                  </div>
+
+                  {/* Email */}
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <strong className="block text-gray-900 font-bold mb-0.5">Email Inquiries:</strong>
+                      <span className="text-gray-700 font-mono">sales@janathamotors.lk</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* WhatsApp Quick CTA */}
-              <div className="pt-4 border-t border-gray-100">
+              {/* Bottom WhatsApp Button */}
+              <div className="pt-6 mt-5 border-t border-gray-100">
                 <a
                   href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20have%20an%20inquiry%20regarding%20genuine%20spare%20parts."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm active:scale-98"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md shadow-emerald-900/20 active:scale-98"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Chat with Technician on WhatsApp</span>
                 </a>
               </div>
             </div>
-
-            {/* Guarantee info */}
-            <div className="p-5 rounded-2xl bg-gray-900 text-white space-y-3">
-              <div className="flex items-center gap-2 text-red-400 font-bold text-xs uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Our 100% Genuine Commitment</span>
-              </div>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                Janatha Motors guarantees that every Perodua and Proton component sold across our counter or delivered by courier is 100% factory original with full manufacturer warranty.
-              </p>
-            </div>
           </div>
 
           {/* Right Column: Part Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-6 sm:p-8 shadow-xs">
               <div className="mb-6 pb-4 border-b border-gray-100">
-                <h2 className="text-xl font-bold text-gray-900">
-                  Direct Spare Part Inquiry & Price Quote
+                <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+                  Direct Spare Part Inquiry &amp; Price Quote
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-500 mt-1">
                   Fill in your vehicle details below and our parts specialists will verify warehouse stock and pricing for you.
@@ -207,7 +250,7 @@ export default function ContactPage() {
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="mt-4 px-6 py-2.5 rounded-lg bg-[#E51D24] text-white text-xs font-bold uppercase tracking-wider"
+                    className="mt-4 px-6 py-2.5 rounded-xl bg-[#E51D24] text-white text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#C8141A] transition-colors"
                   >
                     Submit Another Inquiry
                   </button>
@@ -215,15 +258,15 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {error && (
-                    <div className="p-3 rounded-lg bg-red-50 text-red-700 text-xs flex items-center gap-2 border border-red-200">
-                      <AlertCircle className="w-4 h-4" />
+                    <div className="p-3.5 rounded-xl bg-red-50 text-red-700 text-xs flex items-center gap-2 border border-red-200">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
                       <span>{error}</span>
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1">
+                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
                         Your Full Name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -232,34 +275,34 @@ export default function ContactPage() {
                         placeholder="e.g. Priyantha Silva"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1">
+                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
                         Phone / WhatsApp Number <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="tel"
                         required
-                        placeholder="071 319 0234"
+                        placeholder="e.g. 077 123 4567"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1">
+                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
                         Vehicle Make <span className="text-red-500">*</span>
                       </label>
                       <select
                         value={formData.vehicleMake}
                         onChange={(e) => setFormData({ ...formData, vehicleMake: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-xs bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none font-medium"
+                        className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs bg-white text-gray-900 focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none font-medium transition-all"
                       >
                         <option value="Perodua">Perodua</option>
                         <option value="Proton">Proton</option>
@@ -270,7 +313,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1">
+                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
                         Vehicle Model <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -279,27 +322,27 @@ export default function ContactPage() {
                         placeholder="e.g. Axia / Bezza / Wira"
                         value={formData.vehicleModel}
                         onChange={(e) => setFormData({ ...formData, vehicleModel: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1">
+                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
                         Manufacture Year
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. 2017"
+                        placeholder="e.g. 2020"
                         value={formData.year}
                         onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-800 mb-1">
-                      Part Required & Details <span className="text-red-500">*</span>
+                    <label className="block text-xs font-bold text-gray-800 mb-1.5">
+                      Part Required &amp; Details <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -307,25 +350,25 @@ export default function ContactPage() {
                       placeholder="e.g. Front shock absorbers (pair), Timing belt kit, Water pump"
                       value={formData.partRequired}
                       onChange={(e) => setFormData({ ...formData, partRequired: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-800 mb-1">
+                    <label className="block text-xs font-bold text-gray-800 mb-1.5">
                       Chassis / Frame Number (Recommended)
                     </label>
                     <input
                       type="text"
                       placeholder="e.g. B201R-123456 (Found on vehicle revenue license / under hood)"
                       value={formData.chassisNumber}
-                      onChange={(e) => setFormData({ ...formData, chassisNumber: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs font-mono uppercase focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                      onChange={(e) => setFormData({ ...formData, chassisNumber: e.target.value.toUpperCase() })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 font-mono focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-800 mb-1">
+                    <label className="block text-xs font-bold text-gray-800 mb-1.5">
                       Additional Notes / Garage Address
                     </label>
                     <textarea
@@ -333,7 +376,7 @@ export default function ContactPage() {
                       placeholder="Any specific engine code (e.g., 1KR-VE, CamPro), questions or delivery notes..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:border-[#E51D24] focus:ring-2 focus:ring-red-500/10 focus:outline-none transition-all"
                     />
                   </div>
 
@@ -351,27 +394,29 @@ export default function ContactPage() {
         </div>
 
         {/* Google Maps Embedded Store Location Section with Branch Tabs */}
-        <div className="mt-12 bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
+        <div className="mt-12 bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-xs">
           {/* Branch Switcher Tab Bar */}
-          <div className="p-4 sm:p-5 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">Select Location:</span>
+          <div className="p-4 sm:p-5 bg-gray-50/90 border-b border-gray-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">
+                Store Location:
+              </span>
               <div className="inline-flex rounded-xl bg-gray-200/80 p-1">
                 <button
                   type="button"
                   onClick={() => setActiveMapBranch('branch1')}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                  className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                     activeMapBranch === 'branch1'
                       ? 'bg-[#E51D24] text-white shadow-sm'
                       : 'text-gray-700 hover:text-gray-900'
                   }`}
                 >
-                  Branch 1: Panchikawatta Main Store
+                  Branch 1: Panchikawatta
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveMapBranch('branch2')}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                  className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                     activeMapBranch === 'branch2'
                       ? 'bg-[#E51D24] text-white shadow-sm'
                       : 'text-gray-700 hover:text-gray-900'
@@ -385,12 +430,12 @@ export default function ContactPage() {
             <a
               href={
                 activeMapBranch === 'branch1'
-                  ? 'https://www.google.com/maps/place/Janatha+Motors/@6.9318718,79.8649674,17z'
-                  : 'https://www.google.com/maps/place/Janatha+Motors+(Pvt)+Ltd/@6.9325814,79.8624211,17z'
+                  ? 'https://www.google.com/maps/dir/?api=1&destination=6.9318718,79.8649674'
+                  : 'https://www.google.com/maps/dir/?api=1&destination=6.9325814,79.8624211'
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition-all shadow-sm active:scale-95 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition-all shadow-sm active:scale-95 whitespace-nowrap self-stretch sm:self-auto justify-center"
             >
               <Navigation className="w-3.5 h-3.5 text-[#E51D24]" />
               <span>Get Driving Directions</span>
@@ -404,7 +449,7 @@ export default function ContactPage() {
               <MapPin className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-gray-900">
+              <h3 className="text-sm sm:text-base font-bold text-gray-900">
                 {activeMapBranch === 'branch1'
                   ? 'Janatha Motors — Panchikawatta Main Store (Branch 1)'
                   : 'Janatha Motors (Pvt) Ltd — Mohideen Masjid Branch (Branch 2)'}
