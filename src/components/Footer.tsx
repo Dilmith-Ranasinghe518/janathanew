@@ -137,15 +137,15 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom: Minimal Copyright & Attribution */}
-        <div className="pt-6 border-t border-gray-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-500 text-center sm:text-left sm:pr-20 lg:pr-24">
+        <div className="pt-6 pb-2 border-t border-gray-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-gray-500 text-center sm:text-left sm:pr-24 lg:pr-28 relative z-20">
           <p>© {new Date().getFullYear()} Janatha Motors (Pvt) Ltd. All rights reserved.</p>
-          <div className="flex items-center gap-1.5 text-gray-400">
+          <div className="flex items-center gap-1.5 text-gray-400 relative z-30 pointer-events-auto">
             <span>Developed by</span>
             <a
               href="https://calcify-int.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-300 hover:text-white font-semibold underline decoration-gray-600 hover:decoration-white transition-colors"
+              className="text-gray-300 hover:text-[#E51D24] font-semibold underline decoration-gray-600 hover:decoration-[#E51D24] transition-colors inline-block py-1 px-1 cursor-pointer"
             >
               Calcify Int
             </a>

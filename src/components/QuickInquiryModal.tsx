@@ -221,15 +221,15 @@ export const QuickInquiryModal: React.FC<{
 
 export const FloatingWhatsApp: React.FC = () => {
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2 group">
-      <div className="hidden md:block opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center pointer-events-none group">
+      <div className="hidden md:block opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none absolute right-16 bg-gray-900/95 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-xl shadow-xl border border-gray-800 whitespace-nowrap">
         Need help finding parts? Chat on WhatsApp
       </div>
       <a
         href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all"
+        className="pointer-events-auto flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all cursor-pointer"
         aria-label="WhatsApp Us"
       >
         <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 fill-white" />
