@@ -26,7 +26,8 @@ const brandList: BrandItem[] = [
   {
     name: 'TOYOTA',
     slug: 'toyota',
-    logoSrc: '/logos/toyota.svg',
+    logoSrc: '/logos/toyota.png',
+    imgClass: 'scale-[1.28] sm:scale-[1.35]',
   },
   {
     name: 'DAIHATSU',
@@ -46,32 +47,47 @@ const brandList: BrandItem[] = [
   {
     name: 'NISSAN',
     slug: 'nissan',
-    logoSrc: '/logos/nissan.svg',
+    logoSrc: '/logos/nissan.png',
+    imgClass: 'scale-[1.25] sm:scale-[1.32]',
   },
   {
     name: 'MAZDA',
     slug: 'mazda',
-    logoSrc: '/logos/mazda.svg',
+    logoSrc: '/logos/mazda.png',
+    imgClass: 'scale-[1.25] sm:scale-[1.32]',
   },
   {
     name: 'HONDA',
     slug: 'honda',
-    logoSrc: '/logos/honda.svg',
+    logoSrc: '/logos/honda.png',
+    imgClass: 'scale-[1.12] sm:scale-[1.18]',
   },
   {
     name: 'MITSUBISHI',
     slug: 'mitsubishi',
-    logoSrc: '/logos/mitsubishi.svg',
+    logoSrc: '/logos/mitsubishi.png',
+    imgClass: 'scale-[1.12] sm:scale-[1.18]',
   },
   {
     name: 'SUZUKI',
     slug: 'suzuki',
-    logoSrc: '/logos/suzuki.svg',
+    logoSrc: '/logos/suzuki.png',
+    imgClass: 'scale-[1.12] sm:scale-[1.18]',
   },
   {
     name: 'BOSCH',
     slug: 'bosch',
     logoSrc: '/logos/bosch.png',
+  },
+  {
+    name: 'DENSO',
+    slug: 'denso',
+    logoSrc: '/logos/denso.png',
+  },
+  {
+    name: 'APM',
+    slug: 'apm',
+    logoSrc: '/logos/apm.png',
   },
 ];
 
