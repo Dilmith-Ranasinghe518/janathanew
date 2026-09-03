@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
       <h1 className="text-3xl font-black mb-6 text-gray-900">Privacy Policy</h1>
       <div className="space-y-4 text-sm text-gray-700 leading-relaxed bg-white p-8 rounded-2xl border border-gray-200 shadow-xs">
         <p>
-          At <strong>Janatha Motors</strong> (Panchikawatta, Colombo 10), we are committed to protecting the privacy of our customers and website visitors.
+          At <strong>Janatha Motors</strong> (Federal Motors Building, Panchikawatta, Colombo 01000), we are committed to protecting the privacy of our customers and website visitors.
         </p>
         <h2 className="text-base font-bold text-gray-900 pt-2">1. Information We Collect</h2>
         <p>

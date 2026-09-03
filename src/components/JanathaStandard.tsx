@@ -132,7 +132,7 @@ export const JanathaStandard: React.FC = () => {
                       Colombo Central Hub
                     </h3>
                     <p className="text-[10px] text-gray-400 font-mono">
-                      PANCHIKAWATTA ROAD, COLOMBO 10
+                      FEDERAL MOTORS BLDG, PANCHIKAWATTA RD, COLOMBO 01000
                     </p>
                   </div>
                 </div>
@@ -162,7 +162,7 @@ export const JanathaStandard: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
                   <div className="flex items-center gap-1.5 text-gray-300">
                     <MapPin className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
-                    <span className="truncate">No. 123, Panchikawatta</span>
+                    <span className="truncate">Federal Motors Bldg, No. 155</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-gray-300">
                     <Clock className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
@@ -224,19 +224,19 @@ export const JanathaStandard: React.FC = () => {
 
               {/* Bottom Direct CTA Buttons */}
               <div className="relative z-10 pt-4 mt-4 border-t border-gray-800 flex items-center gap-2">
-                {/* Chassis Finder Modal Trigger */}
+                {/* Part Finder Modal Trigger */}
                 <button
                   onClick={() => setInquiryModalOpen(true)}
-                  className="flex-1 py-2.5 px-3 rounded-xl border border-gray-700 bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
-                  title="Check Part for My Chassis"
+                  className="flex-1 py-2.5 px-3 rounded-xl border border-gray-700 bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 shadow-sm whitespace-nowrap"
+                  title="Check Part Availability"
                 >
                   <Search className="w-3.5 h-3.5 text-[#E51D24]" />
-                  <span>Check Chassis</span>
+                  <span>Check Parts</span>
                 </button>
 
                 {/* WhatsApp Direct Contact Button */}
                 <a
-                  href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20spare%20parts%20availability%20at%20your%20Panchikawatta%20counter."
+                  href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20spare%20parts%20availability%20at%20your%20Panchikawatta%20counter."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"

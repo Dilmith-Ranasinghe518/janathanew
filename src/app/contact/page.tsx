@@ -14,6 +14,8 @@ import {
   Building,
   Car,
   HelpCircle,
+  Navigation,
+  ExternalLink,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
@@ -32,6 +34,7 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [activeMapBranch, setActiveMapBranch] = useState<'branch1' | 'branch2'>('branch1');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,30 +90,50 @@ export default function ContactPage() {
                   <Building className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900">Panchikawatta Main Store</h2>
-                  <p className="text-xs text-gray-500">Colombo Automotive Hub</p>
+                  <h2 className="text-lg font-bold text-gray-900">Colombo Store Branches</h2>
+                  <p className="text-xs text-gray-500">2 Convenient Central Locations</p>
                 </div>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm text-gray-700">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="block text-gray-900 mb-0.5">Physical Address:</strong>
-                    <span>No. 128, Panchikawatta Road, Colombo 10, Western Province, Sri Lanka</span>
+                {/* Branch 1 */}
+                <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200/70 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded bg-[#E51D24] text-white text-[10px] font-bold uppercase">
+                      Branch 1 (Main)
+                    </span>
+                    <strong className="text-gray-900 text-xs sm:text-sm">Panchikawatta Main Store</strong>
+                  </div>
+                  <div className="flex items-start gap-2 pt-1 text-xs text-gray-600">
+                    <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                    <span>Federal Motors Building, 153 1/4, 1st Floor, No. 155 Panchikawatta Road, Colombo 01000</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
+                {/* Branch 2 */}
+                <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200/70 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded bg-gray-900 text-white text-[10px] font-bold uppercase">
+                      Branch 2
+                    </span>
+                    <strong className="text-gray-900 text-xs sm:text-sm">Mohideen Masjid Branch</strong>
+                  </div>
+                  <div className="flex items-start gap-2 pt-1 text-xs text-gray-600">
+                    <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                    <span>No. 225, 25 Mohideen Masjid Road, Colombo 01000</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 pt-2">
                   <Phone className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-gray-900 mb-0.5">Direct Hotlines:</strong>
+                    <strong className="block text-gray-900 mb-0.5">Direct Hotlines & WhatsApp:</strong>
                     <div className="space-y-0.5">
-                      <a href="tel:+94112345678" className="text-[#E51D24] hover:underline font-semibold block">
-                        +94 11 234 5678 (Counter Sales)
+                      <a href="tel:+94713190234" className="text-[#E51D24] hover:underline font-semibold block">
+                        +94 71 319 0234 (Counter Sales & Hotline)
                       </a>
-                      <a href="tel:+94771234567" className="text-gray-800 hover:underline block">
-                        +94 77 123 4567 (Mobile & Technical)
+                      <a href="https://wa.me/94761321950" target="_blank" rel="noopener noreferrer" className="text-gray-800 hover:underline block">
+                        +94 76 132 1950 (Official WhatsApp Support)
                       </a>
                     </div>
                   </div>
@@ -137,7 +160,7 @@ export default function ContactPage() {
               {/* WhatsApp Quick CTA */}
               <div className="pt-4 border-t border-gray-100">
                 <a
-                  href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20have%20an%20inquiry%20regarding%20genuine%20spare%20parts."
+                  href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20have%20an%20inquiry%20regarding%20genuine%20spare%20parts."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm active:scale-98"
@@ -220,7 +243,7 @@ export default function ContactPage() {
                       <input
                         type="tel"
                         required
-                        placeholder="077 123 4567"
+                        placeholder="071 319 0234"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
@@ -324,6 +347,103 @@ export default function ContactPage() {
                 </form>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Google Maps Embedded Store Location Section with Branch Tabs */}
+        <div className="mt-12 bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
+          {/* Branch Switcher Tab Bar */}
+          <div className="p-4 sm:p-5 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">Select Location:</span>
+              <div className="inline-flex rounded-xl bg-gray-200/80 p-1">
+                <button
+                  type="button"
+                  onClick={() => setActiveMapBranch('branch1')}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                    activeMapBranch === 'branch1'
+                      ? 'bg-[#E51D24] text-white shadow-sm'
+                      : 'text-gray-700 hover:text-gray-900'
+                  }`}
+                >
+                  Branch 1: Panchikawatta Main Store
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveMapBranch('branch2')}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                    activeMapBranch === 'branch2'
+                      ? 'bg-[#E51D24] text-white shadow-sm'
+                      : 'text-gray-700 hover:text-gray-900'
+                  }`}
+                >
+                  Branch 2: Mohideen Masjid Rd
+                </button>
+              </div>
+            </div>
+
+            <a
+              href={
+                activeMapBranch === 'branch1'
+                  ? 'https://www.google.com/maps/place/Janatha+Motors/@6.9318718,79.8649674,17z'
+                  : 'https://www.google.com/maps/place/Janatha+Motors+(Pvt)+Ltd/@6.9325814,79.8624211,17z'
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition-all shadow-sm active:scale-95 whitespace-nowrap"
+            >
+              <Navigation className="w-3.5 h-3.5 text-[#E51D24]" />
+              <span>Get Driving Directions</span>
+              <ExternalLink className="w-3 h-3 text-gray-400" />
+            </a>
+          </div>
+
+          {/* Active Branch Info Strip */}
+          <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-red-50 text-[#E51D24] flex-shrink-0">
+              <MapPin className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-gray-900">
+                {activeMapBranch === 'branch1'
+                  ? 'Janatha Motors — Panchikawatta Main Store (Branch 1)'
+                  : 'Janatha Motors (Pvt) Ltd — Mohideen Masjid Branch (Branch 2)'}
+              </h3>
+              <p className="text-xs text-gray-600 mt-0.5">
+                {activeMapBranch === 'branch1'
+                  ? 'Federal Motors Building, 153 1/4, 1st Floor, No. 155 Panchikawatta Road, Colombo 01000'
+                  : 'No. 225, 25 Mohideen Masjid Road, Colombo 01000'}
+              </p>
+            </div>
+          </div>
+
+          {/* Responsive Map Embed Container */}
+          <div className="w-full h-[380px] sm:h-[480px] relative bg-gray-100">
+            {activeMapBranch === 'branch1' ? (
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.6541850577846!2d79.8649674!3d6.9318718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2591ad9ed6441%3A0x9fe9a6959d578a40!2sJanatha%20Motors!5e0!3m2!1sen!2slk!4v1788445552142!5m2!1sen!2slk"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="Janatha Motors Branch 1 Google Maps Location"
+                className="w-full h-full"
+              />
+            ) : (
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.6482209524993!2d79.86242107462604!3d6.932581418275132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25900156b2279%3A0x5dddda90594afc98!2sJanatha%20Motors%20(Pvt)%20Ltd!5e0!3m2!1sen!2slk!4v1788445730350!5m2!1sen!2slk"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="Janatha Motors Branch 2 Google Maps Location"
+                className="w-full h-full"
+              />
+            )}
           </div>
         </div>
       </div>

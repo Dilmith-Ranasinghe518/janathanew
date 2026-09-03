@@ -49,23 +49,23 @@ export const Navbar: React.FC = () => {
           {/* Left on mobile: Quick phone number */}
           <div className="flex sm:hidden items-center gap-1 text-[11px] text-gray-300">
             <Phone className="w-3 h-3 text-[#E51D24]" />
-            <a href="tel:+94112345678" className="font-mono hover:text-white">
-              +94 11 234 5678
+            <a href="tel:+94713190234" className="font-mono hover:text-white">
+              071 319 0234
             </a>
           </div>
 
           {/* Right side contact links */}
           <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0 ml-auto">
             <a
-              href="tel:+94112345678"
+              href="tel:+94713190234"
               className="hidden sm:flex items-center gap-1 text-xs text-gray-300 hover:text-white transition-colors"
             >
               <Phone className="w-3 h-3 text-[#E51D24]" />
               <span className="hidden md:inline">Call Us:</span>
-              <span className="font-mono">+94 11 234 5678</span>
+              <span className="font-mono">+94 71 319 0234</span>
             </a>
             <a
-              href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20need%20assistance%20with%20spare%20parts"
+              href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20need%20assistance%20with%20spare%20parts"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#25D366] hover:text-emerald-400 transition-colors flex items-center gap-1 text-[11px] sm:text-xs font-semibold"
@@ -120,7 +120,7 @@ export const Navbar: React.FC = () => {
             {/* Right: Actions */}
             <div className="flex items-center space-x-2 sm:space-x-3">
               <a
-                href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
+                href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden xs:inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
@@ -172,21 +172,21 @@ export const Navbar: React.FC = () => {
             })}
             <div className="pt-3 border-t border-gray-100 flex flex-col gap-2">
               <a
-                href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
+                href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20parts"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#25D366] text-white text-xs font-bold shadow-sm"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                <span>Chat on WhatsApp (+94 77 123 4567)</span>
+                <span>Chat on WhatsApp (+94 76 132 1950)</span>
               </a>
               <a
-                href="tel:+94112345678"
+                href="tel:+94713190234"
                 className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gray-100 text-gray-800 text-xs font-bold"
               >
                 <Phone className="w-3.5 h-3.5 text-[#E51D24]" />
-                <span>Call Hotline (+94 11 234 5678)</span>
+                <span>Call Hotline (+94 71 319 0234)</span>
               </a>
             </div>
           </div>

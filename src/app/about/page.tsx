@@ -113,7 +113,7 @@ export default function AboutPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20learn%20more%20about%20your%20genuine%20spare%20parts%20availability"
+                href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20learn%20more%20about%20your%20genuine%20spare%20parts%20availability"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md active:scale-98"
@@ -201,9 +201,10 @@ export default function AboutPage() {
                 <div className="space-y-4 text-xs">
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="block text-white text-sm">Store Address:</strong>
-                      <span className="text-gray-300">123 Panchikawatta Road, Colombo 10, Sri Lanka</span>
+                    <div className="space-y-1">
+                      <strong className="block text-white text-sm">Store Locations:</strong>
+                      <span className="text-gray-300 block"><strong>Branch 1 (Main):</strong> Federal Motors Bldg, 153 1/4, 1st Floor, No. 155 Panchikawatta Rd, Colombo 01000</span>
+                      <span className="text-gray-300 block"><strong>Branch 2:</strong> No. 225, 25 Mohideen Masjid Rd, Colombo 01000</span>
                     </div>
                   </div>
 
@@ -220,7 +221,7 @@ export default function AboutPage() {
                     <Phone className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
                     <div>
                       <strong className="block text-white text-sm">Customer Hotline:</strong>
-                      <span className="text-gray-300">+94 11 234 5678 / +94 77 123 4567</span>
+                      <span className="text-gray-300">+94 71 319 0234 / WhatsApp: +94 76 132 1950</span>
                     </div>
                   </div>
                 </div>
@@ -396,7 +397,7 @@ export default function AboutPage() {
               Explore Parts Catalog
             </Link>
             <a
-              href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20a%20genuine%20part%20for%20my%20vehicle"
+              href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20a%20genuine%20part%20for%20my%20vehicle"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md active:scale-98 flex items-center gap-2"

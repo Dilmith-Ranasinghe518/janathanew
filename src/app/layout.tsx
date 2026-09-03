@@ -7,7 +7,7 @@ import { FloatingWhatsApp } from '@/components/QuickInquiryModal';
 export const metadata: Metadata = {
   title: "Janatha Motors | Sri Lanka's #1 Perodua & Proton Genuine Spare Parts Dealer",
   description:
-    'Janatha Motors Sri Lanka - Specializing in precision-engineered genuine OEM components for Perodua (Axia, Bezza, Myvi, Viva, Kelisa, Kenari, Ativa) and Proton (Wira, Gen 2, Saga, Persona). Panchikawatta, Colombo 10.',
+    'Janatha Motors Sri Lanka - Specializing in precision-engineered genuine OEM components for Perodua (Axia, Bezza, Myvi, Viva, Kelisa, Kenari, Ativa) and Proton (Wira, Gen 2, Saga, Persona). Panchikawatta, Colombo 01000.',
   keywords: [
     'Janatha Motors',
     'Perodua spare parts Sri Lanka',

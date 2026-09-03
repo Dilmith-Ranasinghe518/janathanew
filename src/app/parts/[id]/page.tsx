@@ -224,7 +224,7 @@ export default function PartDetailPage({
               <div className="pt-2 flex flex-col sm:flex-row items-stretch gap-3">
                 {/* Primary: Direct WhatsApp Inquiry */}
                 <a
-                  href={`https://wa.me/94771234567?text=${encodeURIComponent(
+                  href={`https://wa.me/94761321950?text=${encodeURIComponent(
                     `Hi Janatha Motors, I would like to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand}). Is this available for delivery?`
                   )}`}
                   target="_blank"
@@ -236,25 +236,25 @@ export default function PartDetailPage({
                   <span>Inquire via WhatsApp</span>
                 </a>
 
-                {/* Secondary: Check Chassis Fitment */}
+                {/* Secondary: Quick Part Inquiry */}
                 <button
                   onClick={() => setInquiryModalOpen(true)}
-                  className="py-3.5 px-6 rounded-xl border border-gray-300 bg-[#111418] hover:bg-black text-white transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider active:scale-98 shadow-sm"
-                  title="Verify Chassis Fitment"
+                  className="py-3.5 px-6 rounded-xl border border-gray-300 bg-[#111418] hover:bg-black text-white transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider active:scale-98 shadow-sm whitespace-nowrap"
+                  title="Check Part Availability"
                 >
                   <Wrench className="w-4 h-4 text-[#E51D24]" />
-                  <span>Inquire with Chassis #</span>
+                  <span>Quick Part Inquiry</span>
                 </button>
               </div>
 
               {/* Need Help link */}
               <div className="pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
-                <span>Not sure if this fits your year?</span>
+                <span>Not sure if this fits your vehicle?</span>
                 <button
                   onClick={() => setInquiryModalOpen(true)}
                   className="text-[#E51D24] font-bold hover:underline"
                 >
-                  Verify Fitment with Chassis #
+                  Request Technical Fitment Check
                 </button>
               </div>
             </div>

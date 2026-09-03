@@ -27,16 +27,24 @@ export const Footer: React.FC = () => {
           {/* Column 2: Panchikawatta Counter & Workshop Contact */}
           <div className="md:col-span-4 space-y-3">
             <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-              Colombo Store & Counter
+              Colombo Store Branches
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                <span>123 Panchikawatta Road, Colombo 10, Sri Lanka</span>
+                <div>
+                  <span className="font-semibold text-gray-900">Branch 1:</span> Federal Motors Bldg, 153 1/4, 1st Floor, No. 155 Panchikawatta Rd, Colombo 01000
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#E51D24] flex-shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold text-gray-900">Branch 2:</span> No. 225, 25 Mohideen Masjid Rd, Colombo 01000
+                </div>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#E51D24] flex-shrink-0" />
-                <span>Hotline: +94 11 234 5678 / +94 77 123 4567</span>
+                <span>Hotline: +94 71 319 0234 / WhatsApp: +94 76 132 1950</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#E51D24] flex-shrink-0" />
@@ -72,7 +80,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
+                  href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#25D366] hover:text-emerald-700 font-semibold"

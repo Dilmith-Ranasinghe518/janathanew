@@ -124,7 +124,7 @@ export const QuickInquiryModal: React.FC<{
                 <input
                   type="tel"
                   required
-                  placeholder="077 123 4567"
+                  placeholder="071 319 0234"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-xs focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
@@ -226,7 +226,7 @@ export const FloatingWhatsApp: React.FC = () => {
         Need help finding parts? Chat on WhatsApp
       </div>
       <a
-        href="https://wa.me/94771234567?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
+        href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all"

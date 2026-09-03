@@ -403,7 +403,7 @@ function PartsCatalogContent() {
                   </button>
 
                   <a
-                    href={`https://wa.me/94771234567?text=${encodeURIComponent(
+                    href={`https://wa.me/94761321950?text=${encodeURIComponent(
                       `Hi Janatha Motors, I want to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand})`
                     )}`}
                     target="_blank"
