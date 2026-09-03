@@ -15,61 +15,58 @@ const brandList: BrandItem[] = [
     name: 'PERODUA',
     slug: 'perodua',
     logoSrc: '/logos/perodua.svg',
-    imgClass: 'h-8 sm:h-10 max-w-[130px] sm:max-w-[150px]',
+    imgClass: 'scale-[1.38] sm:scale-[1.42]',
   },
   {
     name: 'PROTON',
     slug: 'proton',
     logoSrc: '/logos/proton.svg',
-    imgClass: 'h-8 sm:h-10 max-w-[130px] sm:max-w-[150px]',
+    imgClass: 'scale-[1.38] sm:scale-[1.42]',
   },
   {
     name: 'TOYOTA',
     slug: 'toyota',
     logoSrc: '/logos/toyota.svg',
-    imgClass: 'h-7 sm:h-9 max-w-[110px]',
   },
   {
     name: 'DAIHATSU',
     slug: 'daihatsu',
     logoSrc: '/logos/daihatsu.png',
-    imgClass: 'h-7 sm:h-9 max-w-[120px]',
   },
   {
     name: 'AISIN',
     slug: 'aisin',
     logoSrc: '/logos/aisin.png',
-    imgClass: 'h-6 sm:h-8 max-w-[120px]',
+  },
+  {
+    name: 'KYB',
+    slug: 'kyb',
+    logoSrc: '/logos/kyb.png',
   },
   {
     name: 'NISSAN',
     slug: 'nissan',
     logoSrc: '/logos/nissan.svg',
-    imgClass: 'h-7 sm:h-9 max-w-[110px]',
   },
   {
     name: 'MAZDA',
     slug: 'mazda',
     logoSrc: '/logos/mazda.svg',
-    imgClass: 'h-7 sm:h-9 max-w-[110px]',
   },
   {
     name: 'HONDA',
     slug: 'honda',
     logoSrc: '/logos/honda.svg',
-    imgClass: 'h-7 sm:h-9 max-w-[110px]',
   },
   {
     name: 'MITSUBISHI',
     slug: 'mitsubishi',
     logoSrc: '/logos/mitsubishi.svg',
-    imgClass: 'h-7 sm:h-9 max-w-[110px]',
   },
   {
     name: 'SUZUKI',
     slug: 'suzuki',
     logoSrc: '/logos/suzuki.svg',
-    imgClass: 'h-7 sm:h-9 max-w-[110px]',
   },
 ];
 
@@ -98,7 +95,7 @@ export const BrandTicker: React.FC = () => {
                 <img
                   src={brand.logoSrc}
                   alt={`${brand.name} genuine spare parts`}
-                  className={`${brand.imgClass || 'h-7 sm:h-8 max-w-[110px]'} w-auto object-contain`}
+                  className={`max-h-7 sm:max-h-8 max-w-[110px] w-auto object-contain ${brand.imgClass || ''}`}
                   loading="lazy"
                 />
               </div>
