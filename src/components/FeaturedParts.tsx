@@ -113,26 +113,18 @@ export const FeaturedParts: React.FC = () => {
               >
                 <div>
                   {/* Image Container with Badges */}
-                  <div className="relative w-full h-48 bg-gray-50 overflow-hidden">
+                  <div className="relative w-full h-48 sm:h-52 bg-white border-b border-gray-100 overflow-hidden flex items-center justify-center p-3 sm:p-4">
                     <img
                       src={part.image}
                       alt={part.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                     />
-
-                    {/* Top OEM Tag */}
-                    <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-white/95 backdrop-blur-sm text-[11px] font-bold text-gray-900 shadow-sm border border-gray-200">
-                        <ShieldCheck className="w-3 h-3 text-[#E51D24]" />
-                        OEM Genuine
-                      </span>
-                    </div>
 
                     {/* Stock Status Badge */}
                     <div className="absolute top-2.5 right-2.5">
                       <span
-                        className={`px-2.5 py-0.5 rounded backdrop-blur-sm text-[10px] font-bold shadow-sm ${
+                        className={`px-2.5 py-0.5 rounded backdrop-blur-sm text-[10px] font-bold shadow-xs ${
                           part.stock > 0
                             ? 'bg-emerald-600/90 text-white'
                             : 'bg-rose-600/90 text-white'

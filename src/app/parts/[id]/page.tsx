@@ -108,18 +108,12 @@ export default function PartDetailPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Left: Image Box */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-square w-full rounded-2xl bg-gray-100 border border-gray-200 overflow-hidden shadow-inner">
+              <div className="relative aspect-square w-full rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-xs flex items-center justify-center p-6 sm:p-8">
                 <img
                   src={part.image}
                   alt={part.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
-                <div className="absolute top-3 left-3">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-xs font-bold text-gray-900 shadow-md border border-gray-200">
-                    <ShieldCheck className="w-4 h-4 text-[#E51D24]" />
-                    100% Genuine OEM
-                  </span>
-                </div>
                 <div className="absolute bottom-3 right-3">
                   <span className="px-3 py-1 rounded-md bg-black/80 text-white text-xs font-bold uppercase tracking-wider">
                     {part.brand} Original
