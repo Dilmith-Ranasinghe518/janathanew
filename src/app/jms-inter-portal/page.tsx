@@ -31,6 +31,9 @@ import {
   LogOut,
   KeyRound,
   ShieldAlert,
+  Upload,
+  Loader2,
+  ImageIcon,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { CustomConfirmDialog } from '@/components/CustomConfirmDialog';
@@ -175,9 +178,73 @@ export default function ManagementPortalPage() {
     }
   }, []);
 
+  const [uploadingImage, setUploadingImage] = useState<'model' | 'part' | null>(null);
+
   const showNotification = (type: 'success' | 'error', message: string) => {
     setNotification({ type, message });
     setTimeout(() => setNotification(null), 4000);
+  };
+
+  const handleFileUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    target: 'model' | 'part'
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+      showNotification('error', 'Image size must be less than 10MB');
+      return;
+    }
+
+    try {
+      setUploadingImage(target);
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (data.success && data.url) {
+        if (target === 'model') {
+          setModelFormData((prev) => ({ ...prev, image: data.url }));
+        } else {
+          setPartFormData((prev) => ({ ...prev, image: data.url }));
+        }
+        showNotification('success', 'Image uploaded successfully!');
+      } else {
+        // Fallback to FileReader Base64
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64String = reader.result as string;
+          if (target === 'model') {
+            setModelFormData((prev) => ({ ...prev, image: base64String }));
+          } else {
+            setPartFormData((prev) => ({ ...prev, image: base64String }));
+          }
+          showNotification('success', 'Image loaded successfully!');
+        };
+        reader.readAsDataURL(file);
+      }
+    } catch {
+      // Fallback to FileReader Base64
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result as string;
+        if (target === 'model') {
+          setModelFormData((prev) => ({ ...prev, image: base64String }));
+        } else {
+          setPartFormData((prev) => ({ ...prev, image: base64String }));
+        }
+        showNotification('success', 'Image loaded successfully!');
+      };
+      reader.readAsDataURL(file);
+    } finally {
+      setUploadingImage(null);
+    }
   };
 
   // --- LOGIN ACTION ---
@@ -1517,18 +1584,69 @@ export default function ManagementPortalPage() {
                 />
               </div>
 
-              <div>
-                <label className="block text-gray-300 font-bold mb-1">Image URL *</label>
-                <input
-                  type="url"
-                  required
-                  placeholder="https://..."
-                  value={partFormData.image}
-                  onChange={(e) =>
-                    setPartFormData({ ...partFormData, image: e.target.value })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
-                />
+              <div className="space-y-2">
+                <label className="block text-gray-300 font-bold mb-1">
+                  Component Image *
+                </label>
+
+                {/* Live Preview if image exists */}
+                {partFormData.image && (
+                  <div className="relative w-full h-32 rounded-xl overflow-hidden bg-gray-900 border border-gray-700 flex items-center justify-center group">
+                    <img
+                      src={partFormData.image}
+                      alt={partFormData.name || 'Component Preview'}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPartFormData({ ...partFormData, image: '' })}
+                        className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-1 shadow-lg"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Remove Image
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* File Upload Button */}
+                <div className="flex items-center gap-2">
+                  <label className="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-dashed border-gray-600 hover:border-gray-500 text-white font-medium cursor-pointer transition-all">
+                    {uploadingImage === 'part' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-[#E51D24]" />
+                        <span className="text-gray-300">Uploading Image...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4 text-[#E51D24]" />
+                        <span>Upload from Device</span>
+                      </>
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => handleFileUpload(e, 'part')}
+                      disabled={uploadingImage === 'part'}
+                    />
+                  </label>
+                </div>
+
+                {/* Direct URL input fallback */}
+                <div>
+                  <div className="text-[11px] text-gray-400 mb-1">Or paste Image URL:</div>
+                  <input
+                    type="text"
+                    required
+                    placeholder="https://... or uploaded image path"
+                    value={partFormData.image}
+                    onChange={(e) =>
+                      setPartFormData({ ...partFormData, image: e.target.value })
+                    }
+                    className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white text-xs focus:outline-none focus:border-[#E51D24]"
+                  />
+                </div>
               </div>
 
               <div>
@@ -1662,17 +1780,68 @@ export default function ManagementPortalPage() {
                 />
               </div>
 
-              <div>
-                <label className="block text-gray-300 font-bold mb-1">Image URL</label>
-                <input
-                  type="url"
-                  placeholder="https://..."
-                  value={modelFormData.image}
-                  onChange={(e) =>
-                    setModelFormData({ ...modelFormData, image: e.target.value })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24]"
-                />
+              <div className="space-y-2">
+                <label className="block text-gray-300 font-bold mb-1">
+                  Vehicle Model Image
+                </label>
+
+                {/* Live Preview if image exists */}
+                {modelFormData.image && (
+                  <div className="relative w-full h-36 rounded-xl overflow-hidden bg-gray-900 border border-gray-700 flex items-center justify-center group">
+                    <img
+                      src={modelFormData.image}
+                      alt={modelFormData.name || 'Model Preview'}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setModelFormData({ ...modelFormData, image: '' })}
+                        className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-1 shadow-lg"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Remove Image
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* File Upload Button */}
+                <div className="flex items-center gap-2">
+                  <label className="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-dashed border-gray-600 hover:border-gray-500 text-white font-medium cursor-pointer transition-all">
+                    {uploadingImage === 'model' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-[#E51D24]" />
+                        <span className="text-gray-300">Uploading Image...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4 text-[#E51D24]" />
+                        <span>Upload from Device</span>
+                      </>
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => handleFileUpload(e, 'model')}
+                      disabled={uploadingImage === 'model'}
+                    />
+                  </label>
+                </div>
+
+                {/* Direct URL input fallback */}
+                <div>
+                  <div className="text-[11px] text-gray-400 mb-1">Or enter Image URL:</div>
+                  <input
+                    type="text"
+                    placeholder="https://images.unsplash.com/... or uploaded image path"
+                    value={modelFormData.image}
+                    onChange={(e) =>
+                      setModelFormData({ ...modelFormData, image: e.target.value })
+                    }
+                    className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white text-xs focus:outline-none focus:border-[#E51D24]"
+                  />
+                </div>
               </div>
 
               <div className="pt-3 flex items-center justify-end gap-2 border-t border-gray-800">
