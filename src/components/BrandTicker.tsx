@@ -28,7 +28,7 @@ const brandList: BrandItem[] = [
   {
     name: 'DAIHATSU',
     slug: 'daihatsu',
-    logoSrc: '/logos/daihatsu.svg',
+    logoSrc: '/logos/daihatsu.png',
   },
   {
     name: 'NISSAN',
