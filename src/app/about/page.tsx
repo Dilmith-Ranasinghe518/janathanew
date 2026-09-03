@@ -17,6 +17,7 @@ import {
   Clock,
   MapPin,
 } from 'lucide-react';
+import { Logo } from '@/components/Logo';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 
@@ -85,49 +86,75 @@ export default function AboutPage() {
         <div className="absolute -right-40 -top-40 w-96 h-96 bg-[#E51D24]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            {/* Tagline Badge without star emoji */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-xs font-semibold backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#E51D24]" />
-              <span className="text-red-400 font-bold uppercase tracking-wider text-[11px]">
-                Established 2004
-              </span>
-              <span className="text-gray-600">•</span>
-              <span className="text-gray-300 text-[11px]">Colombo, Sri Lanka</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Content */}
+            <div className="lg:col-span-7 space-y-5 text-left">
+              {/* Tagline Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-xs font-semibold backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-[#E51D24]" />
+                <span className="text-red-400 font-bold uppercase tracking-wider text-[11px]">
+                  Established 2004
+                </span>
+                <span className="text-gray-600">•</span>
+                <span className="text-gray-300 text-[11px]">Colombo, Sri Lanka</span>
+              </div>
+
+              {/* Main Title */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
+                Sri Lanka&apos;s Trusted Specialist for{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E51D24] via-[#FF5555] to-amber-400">
+                  Genuine Perodua &amp; Proton
+                </span>{' '}
+                Parts
+              </h1>
+
+              {/* Subtitle */}
+              <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
+                For over two decades, Janatha Motors has been Sri Lanka&apos;s premier direct importer and stockist of 100% factory-original Malaysian automotive components. We bridge the gap between manufacturer precision and island-wide vehicle owners.
+              </p>
+
+              {/* Quick Action CTAs */}
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/parts"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E51D24] to-[#C8141A] hover:from-[#f02830] hover:to-[#db1b21] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-lg shadow-red-900/30 active:scale-98"
+                >
+                  <span>Browse Genuine Parts</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20learn%20more%20about%20your%20genuine%20spare%20parts%20availability"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md shadow-emerald-900/20 active:scale-98"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Chat with Specialist</span>
+                </a>
+              </div>
             </div>
 
-            {/* Main Title */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
-              Sri Lanka&apos;s Trusted Specialist for{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E51D24] via-[#FF5555] to-amber-400">
-                Genuine Perodua &amp; Proton
-              </span>{' '}
-              Parts
-            </h1>
+            {/* Right Column: Logo Showcase Card */}
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <div className="relative w-full max-w-sm rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col items-center justify-center text-center group">
+                {/* Background Ambient Spotlight Glow */}
+                <div className="absolute inset-0 bg-[#E51D24]/15 rounded-3xl blur-2xl pointer-events-none transition-all group-hover:bg-[#E51D24]/20" />
 
-            {/* Subtitle */}
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
-              For over two decades, Janatha Motors has been Sri Lanka&apos;s premier direct importer and stockist of 100% factory-original Malaysian automotive components. We bridge the gap between manufacturer precision and island-wide vehicle owners.
-            </p>
+                {/* Janatha Motors Logo Emblem */}
+                <div className="relative z-10 p-4 sm:p-5 rounded-2xl bg-white shadow-xl transform group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                  <Logo size="lg" className="pointer-events-none" />
+                </div>
 
-            {/* Quick Action CTAs */}
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <Link
-                href="/parts"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E51D24] to-[#C8141A] hover:from-[#f02830] hover:to-[#db1b21] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-lg shadow-red-900/30 active:scale-98"
-              >
-                <span>Browse Genuine Parts</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20learn%20more%20about%20your%20genuine%20spare%20parts%20availability"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md shadow-emerald-900/20 active:scale-98"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>Chat with Specialist</span>
-              </a>
+                {/* Subtitle Badge */}
+                <div className="relative z-10 pt-4 mt-3 border-t border-white/10 w-full space-y-1">
+                  <span className="text-xs font-bold text-white uppercase tracking-wider block">
+                    Janatha Motors (Pvt) Ltd
+                  </span>
+                  <span className="text-[11px] text-gray-400 block">
+                    Sri Lanka&apos;s Trusted Perodua &amp; Proton Importer
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

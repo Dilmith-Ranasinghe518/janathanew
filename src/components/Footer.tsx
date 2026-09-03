@@ -11,10 +11,8 @@ export const Footer: React.FC = () => {
         {/* Top Grid matching exact screenshot columns */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-gray-200">
           {/* Column 1: Brand Info */}
-          <div className="md:col-span-5 space-y-4">
-            <h3 className="text-base sm:text-lg font-bold text-gray-900 tracking-tight">
-              Janatha Motors
-            </h3>
+          <div className="md:col-span-5 space-y-3">
+            <Logo size="sm" className="mb-1" />
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-sm">
               Sri Lanka&apos;s premier direct importer and stockist of genuine OEM spare parts for Perodua and Proton motor vehicles. Over two decades of technical expertise and counter service.
             </p>
