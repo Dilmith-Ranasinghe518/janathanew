@@ -5,44 +5,15 @@ import {
   ShieldCheck,
   Users,
   Truck,
-  MapPin,
-  Clock,
-  CheckCircle2,
-  Phone,
-  Search,
   Building,
+  Phone,
   Zap,
-  Package,
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { QuickInquiryModal } from './QuickInquiryModal';
 
 export const JanathaStandard: React.FC = () => {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
-
-  const deliveryRegions = [
-    {
-      region: 'Western Province',
-      areas: 'Colombo, Gampaha, Kalutara',
-      time: 'Same-Day / 3–5h Express',
-      badge: 'Fastest',
-      highlight: true,
-    },
-    {
-      region: 'Central & Southern',
-      areas: 'Kandy, Galle, Matara, Kurunegala',
-      time: 'Next-Day 24h Courier',
-      badge: 'Daily Dispatch',
-      highlight: false,
-    },
-    {
-      region: 'Island-Wide Delivery',
-      areas: 'Jaffna, Anuradhapura, Badulla & island-wide',
-      time: '24–48h Doorstep Delivery',
-      badge: 'Island-Wide',
-      highlight: false,
-    },
-  ];
 
   return (
     <section className="w-full py-16 sm:py-20 bg-[#F9FAFB] bg-tech-grid border-t border-gray-200/80 relative overflow-hidden">
@@ -63,7 +34,7 @@ export const JanathaStandard: React.FC = () => {
 
             {/* Description */}
             <p className="text-sm sm:text-base text-gray-600 font-normal leading-relaxed max-w-xl">
-              We don&apos;t just sell parts; we provide peace of mind. Our rigorous verification process ensures that every component meets original equipment manufacturer (OEM) specifications.
+              We don&apos;t just sell parts; we provide peace of mind. Our rigorous verification process ensures that every component meets authentic factory specifications.
             </p>
 
             {/* 3 Feature Cards */}
@@ -78,7 +49,7 @@ export const JanathaStandard: React.FC = () => {
                     100% Genuine Parts
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 mt-0.5 leading-normal">
-                    Sourced directly from authorized manufacturers in Malaysia & Japan to ensure perfect compatibility and longevity.
+                    Sourced directly from authorized manufacturers in Malaysia &amp; Japan to ensure perfect compatibility and longevity.
                   </p>
                 </div>
               </div>
@@ -90,7 +61,7 @@ export const JanathaStandard: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-gray-900">
-                    Expert Support
+                    Expert Technical Support
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 mt-0.5 leading-normal">
                     Our master technical team cross-references your vehicle chassis number with official manufacturer EPC diagrams.
@@ -115,14 +86,14 @@ export const JanathaStandard: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Colombo Branches & Island-Wide Delivery Card */}
+          {/* Right Column: Redesigned Colombo Hub & Delivery Card */}
           <div className="lg:col-span-5">
-            <div className="relative bg-[#0F141C] rounded-2xl border border-gray-800 p-6 sm:p-7 shadow-2xl text-white overflow-hidden backdrop-blur-xl space-y-5">
+            <div className="relative bg-[#0F141C] rounded-2xl border border-gray-800 p-5 sm:p-6 shadow-2xl text-white overflow-hidden backdrop-blur-xl space-y-4">
               {/* Background ambient red glow */}
               <div className="absolute top-0 right-0 w-48 h-48 bg-[#E51D24]/15 rounded-full blur-3xl pointer-events-none" />
 
               {/* Top Header Strip */}
-              <div className="relative z-10 flex items-center justify-between pb-4 border-b border-gray-800/80">
+              <div className="relative z-10 flex items-center justify-between pb-3.5 border-b border-gray-800/80">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center text-[#FF6B6B]">
                     <Building className="w-5 h-5" />
@@ -139,14 +110,14 @@ export const JanathaStandard: React.FC = () => {
               </div>
 
               {/* 2 Colombo Store Branches */}
-              <div className="relative z-10 space-y-2.5">
+              <div className="relative z-10 space-y-2">
                 {/* Branch 1 */}
                 <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-gray-700 transition-colors">
                   <div className="flex items-center justify-between mb-1">
                     <span className="px-2 py-0.5 rounded bg-[#E51D24] text-white text-[9px] font-black uppercase tracking-wider">
-                      Branch 1 (Main)
+                      Branch 1 (Main Store)
                     </span>
-                    <span className="text-[11px] font-semibold text-gray-400">Panchikawatta</span>
+                    <span className="text-[10px] font-semibold text-gray-400">Panchikawatta</span>
                   </div>
                   <p className="text-xs text-gray-200 font-medium">
                     Federal Motors Bldg, No. 155 Panchikawatta Rd, Colombo 01000
@@ -159,7 +130,7 @@ export const JanathaStandard: React.FC = () => {
                     <span className="px-2 py-0.5 rounded bg-gray-800 text-white text-[9px] font-black uppercase tracking-wider">
                       Branch 2
                     </span>
-                    <span className="text-[11px] font-semibold text-gray-400">Mohideen Masjid</span>
+                    <span className="text-[10px] font-semibold text-gray-400">Mohideen Masjid</span>
                   </div>
                   <p className="text-xs text-gray-200 font-medium">
                     No. 225, 25 Mohideen Masjid Rd, Colombo 01000
@@ -167,58 +138,46 @@ export const JanathaStandard: React.FC = () => {
                 </div>
               </div>
 
-              {/* Island-Wide Delivery Matrix */}
-              <div className="relative z-10 space-y-2.5 pt-1">
+              {/* Island-Wide Delivery: Clean 2-Column Delivery Grid */}
+              <div className="relative z-10 space-y-2 pt-1">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
                     <Truck className="w-4 h-4 text-[#E51D24]" />
                     <span>Island-Wide Delivery</span>
                   </span>
-                  <span className="text-[11px] text-emerald-400 font-semibold">
-                    Doorstep Express
+                  <span className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">
+                    Daily Express
                   </span>
                 </div>
 
-                <div className="space-y-2">
-                  {deliveryRegions.map((reg, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-white/15 transition-all text-xs flex items-center justify-between gap-3"
-                    >
-                      <div className="space-y-0.5 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-gray-100 text-xs">
-                            {reg.region}
-                          </span>
-                          <span
-                            className={`text-[9px] font-semibold px-1.5 py-0.5 rounded ${
-                              reg.highlight
-                                ? 'bg-red-500/20 text-red-300 border border-red-500/30'
-                                : 'bg-white/10 text-gray-300'
-                            }`}
-                          >
-                            {reg.badge}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-gray-400 truncate">{reg.areas}</p>
-                      </div>
-
-                      <div className="text-right flex-shrink-0">
-                        <span className="font-bold text-white text-xs block">
-                          {reg.time}
-                        </span>
-                        <span className="text-[10px] text-gray-400">Direct Courier</span>
-                      </div>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  {/* Western Province */}
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-1">
+                    <div className="flex items-center gap-1 text-[#FF6B6B] font-bold text-[11px]">
+                      <Zap className="w-3 h-3 flex-shrink-0" />
+                      <span>Western Province</span>
                     </div>
-                  ))}
+                    <div className="font-extrabold text-white text-xs">3–5h Express</div>
+                    <p className="text-[10px] text-gray-400">Colombo, Gampaha &amp; Kalutara</p>
+                  </div>
+
+                  {/* All Other Districts */}
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-1">
+                    <div className="flex items-center gap-1 text-emerald-400 font-bold text-[11px]">
+                      <Truck className="w-3 h-3 flex-shrink-0" />
+                      <span>All Other Districts</span>
+                    </div>
+                    <div className="font-extrabold text-white text-xs">24h Doorstep</div>
+                    <p className="text-[10px] text-gray-400">Direct Express Courier</p>
+                  </div>
                 </div>
               </div>
 
               {/* Bottom Action CTAs */}
-              <div className="relative z-10 pt-2 flex flex-col sm:flex-row items-center gap-2.5">
+              <div className="relative z-10 pt-1 flex flex-col sm:flex-row items-center gap-2">
                 <a
                   href="tel:+94713190234"
-                  className="w-full sm:w-1/2 py-3 px-3 rounded-xl border border-gray-700 bg-white/5 hover:bg-white/10 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
+                  className="w-full sm:w-1/2 py-2.5 px-3 rounded-xl border border-gray-700 bg-white/5 hover:bg-white/10 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#E51D24]" />
                   <span>Call: 071 319 0234</span>
@@ -228,7 +187,7 @@ export const JanathaStandard: React.FC = () => {
                   href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20inquire%20about%20spare%20parts%20availability."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-1/2 py-3 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 shadow-md shadow-emerald-900/30 text-center"
+                  className="w-full sm:w-1/2 py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 shadow-md shadow-emerald-900/30 text-center"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5" />
                   <span>Chat on WhatsApp</span>
