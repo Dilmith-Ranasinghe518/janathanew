@@ -3,15 +3,25 @@ import { connectToDatabase } from '@/lib/mongodb';
 import VehicleModel from '@/models/VehicleModel';
 import Part from '@/models/Part';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(request: NextRequest) {
   try {
     await connectToDatabase();
     const { searchParams } = new URL(request.url);
     const brand = searchParams.get('brand');
+    const includeHidden = searchParams.get('includeHidden') === 'true' || searchParams.get('portal') === 'true';
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const filter: Record<string, any> = {};
-    if (brand) {
+
+    // Filter hidden models on public requests
+    if (!includeHidden) {
+      filter.isVisible = { $ne: false };
+    }
+
+    if (brand && brand !== 'all') {
       filter.brand = { $regex: new RegExp(`^${brand}$`, 'i') };
     }
 
@@ -31,10 +41,17 @@ export async function GET(request: NextRequest) {
       })
     );
 
-    return NextResponse.json({
-      success: true,
-      data: modelsWithCount,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: modelsWithCount,
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        },
+      }
+    );
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Failed to fetch vehicle models';
     return NextResponse.json({ success: false, error: message }, { status: 500 });

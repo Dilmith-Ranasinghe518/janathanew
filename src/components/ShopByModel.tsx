@@ -24,6 +24,7 @@ export interface VehicleModelItem {
   image: string;
   accentColor?: string;
   badge?: string;
+  isVisible?: boolean;
 }
 
 const modelBadges: Record<string, string> = {
@@ -59,7 +60,9 @@ export const ShopByModel: React.FC<ShopByModelProps> = ({
   useEffect(() => {
     async function loadModels() {
       try {
-        const res = await fetch('/api/models');
+        const res = await fetch(`/api/models?_t=${Date.now()}`, {
+          cache: 'no-store',
+        });
         const json = await res.json();
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
           setModels(
@@ -76,10 +79,11 @@ export const ShopByModel: React.FC<ShopByModelProps> = ({
     loadModels();
   }, []);
 
+  const visibleModels = models.filter((m) => m.isVisible !== false);
   const filteredModels =
     activeBrand === 'all'
-      ? models
-      : models.filter((m) => m.brand.toLowerCase() === activeBrand.toLowerCase());
+      ? visibleModels
+      : visibleModels.filter((m) => m.brand.toLowerCase() === activeBrand.toLowerCase());
 
   const checkScrollability = () => {
     if (!scrollRef.current) return;

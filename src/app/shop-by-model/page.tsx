@@ -14,6 +14,7 @@ interface VehicleModelData {
   description: string;
   image: string;
   accentColor: string;
+  isVisible?: boolean;
 }
 
 export default function ShopByModelPage() {
@@ -24,7 +25,9 @@ export default function ShopByModelPage() {
   useEffect(() => {
     async function loadModels() {
       try {
-        const res = await fetch('/api/models');
+        const res = await fetch(`/api/models?_t=${Date.now()}`, {
+          cache: 'no-store',
+        });
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
           setModels(json.data);
@@ -38,13 +41,14 @@ export default function ShopByModelPage() {
     loadModels();
   }, []);
 
+  const visibleModels = models.filter((m) => m.isVisible !== false);
   const filteredModels =
     selectedBrand === 'all'
-      ? models
-      : models.filter((m) => m.brand === selectedBrand);
+      ? visibleModels
+      : visibleModels.filter((m) => m.brand === selectedBrand);
 
-  const peroduaList = models.filter((m) => m.brand === 'Perodua');
-  const protonList = models.filter((m) => m.brand === 'Proton');
+  const peroduaList = visibleModels.filter((m) => m.brand === 'Perodua');
+  const protonList = visibleModels.filter((m) => m.brand === 'Proton');
 
   return (
     <div className="w-full bg-[#FAFAFA] min-h-screen py-10 sm:py-14">

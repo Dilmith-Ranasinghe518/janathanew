@@ -9,6 +9,7 @@ export interface IVehicleModel extends Document {
   description?: string;
   image?: string;
   accentColor?: string;
+  isVisible?: boolean;
 }
 
 const VehicleModelSchema: Schema<IVehicleModel> = new Schema(
@@ -21,6 +22,7 @@ const VehicleModelSchema: Schema<IVehicleModel> = new Schema(
     description: { type: String },
     image: { type: String },
     accentColor: { type: String },
+    isVisible: { type: Boolean, default: true },
   },
   {
     timestamps: true,

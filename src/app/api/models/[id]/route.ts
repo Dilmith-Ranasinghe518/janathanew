@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import VehicleModel from '@/models/VehicleModel';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -11,10 +14,15 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
 
-    const updated = await VehicleModel.findByIdAndUpdate(id, body, {
-      new: true,
-      runValidators: true,
-    });
+    const updated = await VehicleModel.findByIdAndUpdate(
+      id,
+      { $set: body },
+      {
+        new: true,
+        runValidators: false,
+        strict: false,
+      }
+    );
 
     if (!updated) {
       return NextResponse.json(
@@ -23,7 +31,14 @@ export async function PUT(
       );
     }
 
-    return NextResponse.json({ success: true, data: updated });
+    return NextResponse.json(
+      { success: true, data: updated },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        },
+      }
+    );
   } catch (error: unknown) {
     const message =
       error instanceof Error ? error.message : 'Failed to update vehicle model';

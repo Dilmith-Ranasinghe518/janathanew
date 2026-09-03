@@ -65,6 +65,7 @@ interface VehicleModelItem {
   description?: string;
   image?: string;
   accentColor?: string;
+  isVisible?: boolean;
 }
 
 interface InquiryItem {
@@ -132,12 +133,12 @@ export default function ManagementPortalPage() {
     name: '',
     partNumber: '',
     brand: 'Perodua' as 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu',
-    vehicleModels: 'Axia, Bezza',
+    vehicleModels: '',
     category: 'Engine',
     stock: 10,
-    image: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=800',
+    image: '',
     description: '',
-    warranty: '6 Months Genuine Warranty',
+    warranty: '',
     isGenuine: true,
     isFeatured: false,
     isVisible: true,
@@ -150,10 +151,11 @@ export default function ManagementPortalPage() {
   const [modelFormData, setModelFormData] = useState({
     name: '',
     brand: 'Perodua' as 'Perodua' | 'Proton',
-    generationYears: '2019 - Present',
-    description: '1.0L VVT-i Eco Engine',
-    image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=800',
+    generationYears: '',
+    description: '',
+    image: '',
     accentColor: '#E51D24',
+    isVisible: true,
   });
 
   // Custom Confirm Dialog State
@@ -301,7 +303,7 @@ export default function ManagementPortalPage() {
         fetch(`/api/parts?limit=300&includeHidden=true&_t=${Date.now()}`, {
           cache: 'no-store',
         }),
-        fetch(`/api/models?_t=${Date.now()}`, { cache: 'no-store' }),
+        fetch(`/api/models?includeHidden=true&_t=${Date.now()}`, { cache: 'no-store' }),
         fetch(`/api/inquiries?_t=${Date.now()}`, { cache: 'no-store' }),
       ]);
 
@@ -327,12 +329,12 @@ export default function ManagementPortalPage() {
       name: '',
       partNumber: '',
       brand: 'Perodua',
-      vehicleModels: 'Axia, Bezza',
+      vehicleModels: '',
       category: 'Engine',
       stock: 10,
       image: '',
-      description: 'Factory original genuine replacement component with manufacturer serial number.',
-      warranty: '6 Months Genuine Warranty',
+      description: '',
+      warranty: '',
       isGenuine: true,
       isFeatured: false,
       isVisible: true,
@@ -523,10 +525,11 @@ export default function ManagementPortalPage() {
     setModelFormData({
       name: '',
       brand: 'Perodua',
-      generationYears: '2019 - Present',
-      description: '1.0L / 1.3L VVT-i Engine',
+      generationYears: '',
+      description: '',
       image: '',
       accentColor: '#E51D24',
+      isVisible: true,
     });
     setModelModalOpen(true);
   };
@@ -540,8 +543,35 @@ export default function ManagementPortalPage() {
       description: model.description || '',
       image: model.image || '',
       accentColor: model.accentColor || '#E51D24',
+      isVisible: model.isVisible !== false,
     });
     setModelModalOpen(true);
+  };
+
+  const handleToggleModelVisibility = async (model: VehicleModelItem) => {
+    const newVisible = model.isVisible === false ? true : false;
+    try {
+      const res = await fetch(`/api/models/${model._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isVisible: newVisible }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setModels(
+          models.map((m) =>
+            m._id === model._id ? { ...m, isVisible: newVisible } : m
+          )
+        );
+        showNotification(
+          'success',
+          `"${model.name}" is now ${newVisible ? 'Visible on public website' : 'Hidden from public website'}.`
+        );
+      }
+    } catch (err) {
+      console.error(err);
+      showNotification('error', 'Failed to update vehicle model visibility.');
+    }
   };
 
   const handleSaveModel = async (e: React.FormEvent) => {
@@ -1342,6 +1372,35 @@ export default function ManagementPortalPage() {
                       >
                         {model.brand}
                       </span>
+
+                      {/* Visibility Quick Toggle Badge */}
+                      <div className="absolute top-2.5 right-2.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleToggleModelVisibility(model);
+                          }}
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold backdrop-blur-md shadow-md transition-all ${
+                            model.isVisible !== false
+                              ? 'bg-blue-950/95 text-blue-300 border border-blue-700 hover:bg-blue-900'
+                              : 'bg-gray-900/95 text-gray-400 border border-gray-700 hover:bg-gray-800'
+                          }`}
+                          title="Click to toggle Model Visible / Hidden on public website"
+                        >
+                          {model.isVisible !== false ? (
+                            <>
+                              <Eye className="w-3 h-3 text-blue-400" />
+                              <span>Visible</span>
+                            </>
+                          ) : (
+                            <>
+                              <EyeOff className="w-3 h-3 text-gray-400" />
+                              <span>Hidden</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
 
                     <div className="p-5 space-y-2">
@@ -1362,6 +1421,21 @@ export default function ManagementPortalPage() {
                       Slug: /{model.slug}
                     </span>
                     <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => handleToggleModelVisibility(model)}
+                        className={`p-1.5 rounded transition-colors ${
+                          model.isVisible !== false
+                            ? 'bg-blue-950/60 hover:bg-blue-900 text-blue-400'
+                            : 'bg-gray-800 hover:bg-gray-700 text-gray-400'
+                        }`}
+                        title={model.isVisible !== false ? 'Model is Visible' : 'Model is Hidden'}
+                      >
+                        {model.isVisible !== false ? (
+                          <Eye className="w-3.5 h-3.5" />
+                        ) : (
+                          <EyeOff className="w-3.5 h-3.5" />
+                        )}
+                      </button>
                       <button
                         onClick={() => handleOpenEditModel(model)}
                         className="p-1.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300"
@@ -1931,6 +2005,7 @@ export default function ManagementPortalPage() {
                 <label className="block text-gray-300 font-bold mb-1">Description</label>
                 <textarea
                   rows={2}
+                  placeholder="Optional component description, fitting notes, or specifications..."
                   value={partFormData.description}
                   onChange={(e) =>
                     setPartFormData({ ...partFormData, description: e.target.value })
@@ -2138,6 +2213,20 @@ export default function ManagementPortalPage() {
                     className="w-full p-2.5 rounded-lg bg-gray-900 border border-gray-700 text-white text-xs focus:outline-none focus:border-[#E51D24]"
                   />
                 </div>
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <label className="flex items-center gap-2 text-gray-300 font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={modelFormData.isVisible}
+                    onChange={(e) =>
+                      setModelFormData({ ...modelFormData, isVisible: e.target.checked })
+                    }
+                    className="w-4 h-4 rounded text-[#E51D24] bg-gray-900 border-gray-700"
+                  />
+                  <span>Visible on Public Website (Live on Home & Shop by Model)</span>
+                </label>
               </div>
 
               </div>
