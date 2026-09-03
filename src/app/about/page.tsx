@@ -25,16 +25,40 @@ export default function AboutPage() {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
 
   const stats = [
-    { label: 'Years of Counter Excellence', value: '20+' },
-    { label: 'OEM Parts in Colombo Stock', value: '10,000+' },
-    { label: 'Districts Delivered Island-Wide', value: '25/25' },
-    { label: 'Genuine Manufacturer Match', value: '100%' },
+    {
+      value: '20+',
+      title: 'Years of Excellence',
+      desc: 'Panchikawatta counter since 2004',
+      badge: 'Heritage',
+      icon: Award,
+    },
+    {
+      value: '10,000+',
+      title: 'Genuine Parts in Stock',
+      desc: 'Perodua & Proton imports',
+      badge: 'In-Stock',
+      icon: CheckCircle2,
+    },
+    {
+      value: '24 Hours',
+      title: 'Island-Wide Delivery',
+      desc: 'Daily express doorstep courier',
+      badge: 'Express',
+      icon: Truck,
+    },
+    {
+      value: '100%',
+      title: 'Genuine Fitment',
+      desc: 'Zero fake components guarantee',
+      badge: 'Verified',
+      icon: ShieldCheck,
+    },
   ];
 
   const pillars = [
     {
       icon: ShieldCheck,
-      title: '100% Genuine OEM Guarantee',
+      title: '100% Genuine Parts Guarantee',
       desc: 'Every single component sold across our counter is direct factory-imported from Malaysia and Japan with manufacturer serial verification. Zero counterfeit parts.',
     },
     {
@@ -80,15 +104,15 @@ export default function AboutPage() {
   return (
     <div className="w-full bg-[#FAFAFA] min-h-screen">
       {/* 1. Hero Section */}
-      <section className="relative bg-[#0B0E14] text-white py-16 sm:py-24 overflow-hidden border-b border-gray-800">
+      <section className="relative bg-[#0B0E14] text-white py-10 sm:py-18 overflow-hidden border-b border-gray-800">
         {/* Background Subtle Gradient & Ambient Glow */}
         <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
         <div className="absolute -right-40 -top-40 w-96 h-96 bg-[#E51D24]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Content */}
-            <div className="lg:col-span-7 space-y-5 text-left">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
               {/* Tagline Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-xs font-semibold backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-[#E51D24]" />
@@ -100,7 +124,7 @@ export default function AboutPage() {
               </div>
 
               {/* Main Title */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
+              <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.2]">
                 Sri Lanka&apos;s Trusted Specialist for{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E51D24] via-[#FF5555] to-amber-400">
                   Genuine Perodua &amp; Proton
@@ -109,39 +133,39 @@ export default function AboutPage() {
               </h1>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
+              <p className="text-xs sm:text-base text-gray-300 leading-relaxed max-w-2xl font-normal">
                 For over two decades, Janatha Motors has been Sri Lanka&apos;s premier direct importer and stockist of 100% factory-original Malaysian automotive components. We bridge the gap between manufacturer precision and island-wide vehicle owners.
               </p>
 
               {/* Quick Action CTAs */}
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5 pt-2">
                 <Link
                   href="/parts"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E51D24] to-[#C8141A] hover:from-[#f02830] hover:to-[#db1b21] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-lg shadow-red-900/30 active:scale-98"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-gradient-to-r from-[#E51D24] to-[#C8141A] hover:from-[#f02830] hover:to-[#db1b21] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-lg shadow-red-900/30 active:scale-98 text-center"
                 >
-                  <span>Browse Genuine Parts</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Browse Parts</span>
+                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
                 </Link>
                 <a
                   href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20learn%20more%20about%20your%20genuine%20spare%20parts%20availability"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md shadow-emerald-900/20 active:scale-98"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md shadow-emerald-900/20 active:scale-98 text-center"
                 >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  <span>Chat with Specialist</span>
+                  <WhatsAppIcon className="w-4 h-4 flex-shrink-0" />
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            {/* Right Column: Logo Showcase Card */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <div className="relative w-full max-w-sm rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col items-center justify-center text-center group">
+            {/* Right Column: Logo Showcase Card (Displayed elegantly on desktop) */}
+            <div className="hidden lg:flex lg:col-span-5 items-center justify-center">
+              <div className="relative w-full max-w-sm rounded-3xl bg-white/[0.04] border border-white/10 p-8 shadow-2xl backdrop-blur-xl flex flex-col items-center justify-center text-center group">
                 {/* Background Ambient Spotlight Glow */}
                 <div className="absolute inset-0 bg-[#E51D24]/15 rounded-3xl blur-2xl pointer-events-none transition-all group-hover:bg-[#E51D24]/20" />
 
                 {/* Janatha Motors Logo Emblem */}
-                <div className="relative z-10 p-4 sm:p-5 rounded-2xl bg-white shadow-xl transform group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                <div className="relative z-10 p-5 rounded-2xl bg-white shadow-xl transform group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <Logo size="lg" className="pointer-events-none" />
                 </div>
 
@@ -160,20 +184,40 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Stats Strip */}
-      <section className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {stats.map((s, idx) => (
-              <div key={idx} className="space-y-1">
-                <div className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
-                  {s.value}
+      {/* 2. Redesigned Stats Section */}
+      <section className="relative bg-[#F9FAFB] py-8 sm:py-12 border-b border-gray-200/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {stats.map((s, idx) => {
+              const IconComp = s.icon;
+              return (
+                <div
+                  key={idx}
+                  className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-sm hover:shadow-md hover:border-red-300 transition-all duration-200 flex flex-col justify-between group"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-red-500/10 border border-red-500/20 text-[#E51D24] flex items-center justify-center group-hover:bg-[#E51D24] group-hover:text-white transition-colors duration-200">
+                      <IconComp className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                    <span className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                      {s.badge}
+                    </span>
+                  </div>
+
+                  <div>
+                    <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 tracking-tight group-hover:text-[#E51D24] transition-colors duration-200">
+                      {s.value}
+                    </div>
+                    <div className="text-xs sm:text-sm font-bold text-gray-900 mt-1 leading-snug">
+                      {s.title}
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5 leading-normal">
+                      {s.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="text-xs sm:text-sm text-gray-500 font-medium">
-                  {s.label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

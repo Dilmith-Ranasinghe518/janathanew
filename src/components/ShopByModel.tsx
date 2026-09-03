@@ -118,13 +118,13 @@ export const ShopByModel: React.FC<ShopByModelProps> = ({
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E51D24] mb-1">
               <Car className="w-3.5 h-3.5" />
-              <span>Direct OEM Fitment Guaranteed</span>
+              <span>Direct Genuine Fitment Guaranteed</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
               Shop by Model
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-1 font-normal">
-              Select your vehicle model to explore guaranteed compatible OEM spare parts.
+              Select your vehicle model to explore guaranteed compatible genuine spare parts.
             </p>
           </div>
 
