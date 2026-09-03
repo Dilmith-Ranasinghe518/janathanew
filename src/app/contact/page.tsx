@@ -154,58 +154,89 @@ export default function ContactPage() {
                 </div>
 
                 {/* Contact & Hours Info Tiles */}
-                <div className="space-y-3 pt-3 border-t border-gray-100 text-xs text-gray-700">
-                  {/* Phone Hotlines */}
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-red-50 text-[#E51D24] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <PhoneCall className="w-4 h-4" />
+                <div className="space-y-2.5 pt-3 border-t border-gray-100 text-xs">
+                  {/* Phone Hotline Tile */}
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50/80 border border-gray-200/70 hover:border-red-200 transition-colors">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-red-50 text-[#E51D24] flex items-center justify-center flex-shrink-0">
+                        <PhoneCall className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500">
+                          Direct Hotline
+                        </span>
+                        <a
+                          href="tel:+94713190234"
+                          className="font-bold text-gray-900 hover:text-[#E51D24] text-sm tracking-wide"
+                        >
+                          071 319 0234
+                        </a>
+                      </div>
                     </div>
-                    <div>
-                      <strong className="block text-gray-900 font-bold mb-0.5">Direct Hotline:</strong>
-                      <a href="tel:+94713190234" className="text-[#E51D24] font-semibold hover:underline text-xs sm:text-sm">
-                        +94 71 319 0234 (071 319 0234)
-                      </a>
+                    <a
+                      href="tel:+94713190234"
+                      className="px-3 py-1.5 rounded-lg bg-white border border-gray-200 hover:border-[#E51D24] text-[#E51D24] text-xs font-bold transition-all shadow-2xs hover:bg-red-50"
+                    >
+                      Call
+                    </a>
+                  </div>
+
+                  {/* WhatsApp Support Tile */}
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50/80 border border-gray-200/70 hover:border-emerald-200 transition-colors">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#25D366] flex items-center justify-center flex-shrink-0">
+                        <WhatsAppIcon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500">
+                          Official WhatsApp
+                        </span>
+                        <a
+                          href="https://wa.me/94761321950"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-gray-900 hover:text-emerald-600 text-sm tracking-wide"
+                        >
+                          076 132 1950
+                        </a>
+                      </div>
+                    </div>
+                    <a
+                      href="https://wa.me/94761321950"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold transition-all shadow-2xs"
+                    >
+                      Chat
+                    </a>
+                  </div>
+
+                  {/* Operating Hours Tile */}
+                  <div className="p-3 rounded-xl bg-gray-50/80 border border-gray-200/70 space-y-1">
+                    <div className="flex items-center gap-2 text-gray-800 font-bold">
+                      <Clock className="w-3.5 h-3.5 text-gray-500" />
+                      <span>Counter Operating Hours</span>
+                    </div>
+                    <div className="pl-5 text-xs text-gray-600 space-y-0.5">
+                      <p>
+                        Monday – Saturday:{' '}
+                        <span className="font-semibold text-gray-900">8:30 AM – 6:00 PM</span>
+                      </p>
+                      <p className="text-gray-400 text-[11px]">Closed on Sunday &amp; Poya Days</p>
                     </div>
                   </div>
 
-                  {/* WhatsApp Support */}
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#25D366] flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <WhatsAppIcon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <strong className="block text-gray-900 font-bold mb-0.5">Official WhatsApp:</strong>
+                  {/* Email Tile */}
+                  <div className="p-3 rounded-xl bg-gray-50/80 border border-gray-200/70 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs">
+                      <Mail className="w-3.5 h-3.5 text-gray-500" />
+                      <span className="text-gray-500 font-medium">Email:</span>
                       <a
-                        href="https://wa.me/94761321950"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-800 font-semibold hover:text-emerald-600 hover:underline text-xs sm:text-sm"
+                        href="mailto:sales@janathamotors.lk"
+                        className="font-bold text-gray-900 hover:text-[#E51D24] transition-colors"
                       >
-                        +94 76 132 1950 (076 132 1950)
+                        sales@janathamotors.lk
                       </a>
-                    </div>
-                  </div>
-
-                  {/* Hours */}
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Clock className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <strong className="block text-gray-900 font-bold mb-0.5">Counter Operating Hours:</strong>
-                      <span className="text-gray-600">Monday – Saturday: 8:30 AM – 6:00 PM</span>
-                      <span className="block text-gray-400 text-[11px]">Closed on Sunday &amp; Poya Days</span>
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Mail className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <strong className="block text-gray-900 font-bold mb-0.5">Email Inquiries:</strong>
-                      <span className="text-gray-700 font-mono">sales@janathamotors.lk</span>
                     </div>
                   </div>
                 </div>
