@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
     <footer className="w-full bg-[#080A0F] border-t border-gray-800/80 text-gray-400 text-xs pt-10 sm:pt-14 pb-24 sm:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top: Clean Brand & Hotline Row */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-800/60">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 md:gap-4 pb-6 border-b border-gray-800/60">
           {/* Brand Info */}
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center flex-shrink-0 shadow-sm">
@@ -30,18 +30,38 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Social Links & Quick Contact */}
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          {/* Social Links & Quick Contact (Clean without backgrounds) */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-5 gap-y-2.5 text-xs w-full md:w-auto pt-1.5 sm:pt-0">
+            {/* Phone Hotline */}
+            <a
+              href="tel:+94713190234"
+              className="inline-flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors py-1"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
+              <span className="font-mono">071 319 0234</span>
+            </a>
+
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-gray-300 hover:text-[#25D366] transition-colors py-1"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>076 132 1950</span>
+            </a>
+
             {/* Facebook Link */}
             <a
               href="https://web.facebook.com/janathamotors/?_rdc=1&_rdr#"
               target="_blank"
               rel="noopener noreferrer"
               title="Janatha Motors Facebook Page"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1877F2]/15 hover:bg-[#1877F2]/25 border border-[#1877F2]/30 text-[#4b97f7] transition-colors font-medium"
+              className="inline-flex items-center gap-1.5 text-gray-300 hover:text-[#1877F2] transition-colors py-1"
             >
-              <svg className="w-3.5 h-3.5 fill-currentColor" viewBox="0 0 24 24">
-                <path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              <svg className="w-3.5 h-3.5 fill-current text-[#1877F2] flex-shrink-0" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
               <span>Facebook</span>
             </a>
@@ -52,34 +72,14 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               title="Janatha Motors on ikman.lk"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#009845]/15 hover:bg-[#009845]/25 border border-[#009845]/30 text-[#00c853] hover:text-emerald-300 transition-colors font-medium"
+              className="inline-flex items-center gap-1.5 text-gray-300 hover:text-[#00c853] transition-colors py-1"
             >
               <img
                 src="/logos/ikman.png"
                 alt="ikman.lk"
-                className="w-4 h-4 rounded-sm object-contain"
+                className="w-3.5 h-3.5 rounded-xs object-contain flex-shrink-0"
               />
               <span>ikman.lk</span>
-            </a>
-
-            {/* Phone Hotline */}
-            <a
-              href="tel:+94713190234"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-gray-200 transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#E51D24]" />
-              <span className="font-mono">071 319 0234</span>
-            </a>
-
-            {/* WhatsApp */}
-            <a
-              href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20am%20looking%20for%20genuine%20spare%20parts"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 text-emerald-400 transition-colors font-medium"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>076 132 1950</span>
             </a>
           </div>
         </div>
