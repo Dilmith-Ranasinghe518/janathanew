@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import Part from '@/models/Part';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(request: NextRequest) {
   try {
     await connectToDatabase();
@@ -12,11 +15,17 @@ export async function GET(request: NextRequest) {
     const model = searchParams.get('model');
     const category = searchParams.get('category');
     const featured = searchParams.get('featured');
+    const includeHidden = searchParams.get('includeHidden') === 'true' || searchParams.get('portal') === 'true';
     const sort = searchParams.get('sort') || 'newest';
     const limit = parseInt(searchParams.get('limit') || '50', 10);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const filter: Record<string, any> = {};
+
+    // Strictly filter out hidden parts on public site
+    if (!includeHidden) {
+      filter.isVisible = { $ne: false };
+    }
 
     if (brand && brand !== 'all') {
       filter.brand = { $regex: new RegExp(`^${brand}$`, 'i') };
@@ -51,11 +60,18 @@ export async function GET(request: NextRequest) {
 
     const parts = await Part.find(filter).sort(sortOption).limit(limit).lean();
 
-    return NextResponse.json({
-      success: true,
-      count: parts.length,
-      data: parts,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        count: parts.length,
+        data: parts,
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        },
+      }
+    );
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Failed to fetch parts';
     return NextResponse.json({ success: false, error: message }, { status: 500 });

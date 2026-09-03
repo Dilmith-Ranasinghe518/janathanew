@@ -17,15 +17,16 @@ export async function GET(request: NextRequest) {
 
     const models = await VehicleModel.find(filter).sort({ brand: 1, name: 1 }).lean();
 
-    // Dynamically calculate actual parts available for each model
+    // Dynamically calculate actual visible parts available for each model
     const modelsWithCount = await Promise.all(
       models.map(async (m) => {
         const count = await Part.countDocuments({
           vehicleModels: { $regex: new RegExp(m.name, 'i') },
+          isVisible: { $ne: false },
         });
         return {
           ...m,
-          actualPartsCount: count || m.popularPartsCount || 10,
+          actualPartsCount: count,
         };
       })
     );

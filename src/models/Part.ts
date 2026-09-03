@@ -16,6 +16,7 @@ export interface IPart extends Document {
   isGenuine: boolean;
   warranty: string;
   isFeatured: boolean;
+  isVisible?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -50,6 +51,7 @@ const PartSchema: Schema<IPart> = new Schema(
     isGenuine: { type: Boolean, default: true },
     warranty: { type: String, default: '6 Months Genuine Warranty' },
     isFeatured: { type: Boolean, default: false },
+    isVisible: { type: Boolean, default: true },
   },
   {
     timestamps: true,

@@ -21,6 +21,7 @@ export interface PartItem {
   isGenuine: boolean;
   warranty: string;
   isFeatured?: boolean;
+  isVisible?: boolean;
 }
 
 export const FeaturedParts: React.FC = () => {
@@ -33,7 +34,9 @@ export const FeaturedParts: React.FC = () => {
   useEffect(() => {
     async function fetchParts() {
       try {
-        const res = await fetch('/api/parts?limit=8');
+        const res = await fetch(`/api/parts?limit=8&_t=${Date.now()}`, {
+          cache: 'no-store',
+        });
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
           setParts(json.data);
@@ -47,10 +50,11 @@ export const FeaturedParts: React.FC = () => {
     fetchParts();
   }, []);
 
+  const visibleParts = parts.filter((p) => p.isVisible !== false);
   const filteredParts =
     activeTab === 'all'
-      ? parts
-      : parts.filter(
+      ? visibleParts
+      : visibleParts.filter(
           (p) => p.brand.toLowerCase() === activeTab.toLowerCase()
         );
 

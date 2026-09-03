@@ -52,6 +52,7 @@ interface PartItem {
   isGenuine: boolean;
   warranty: string;
   isFeatured?: boolean;
+  isVisible?: boolean;
 }
 
 interface VehicleModelItem {
@@ -139,6 +140,7 @@ export default function ManagementPortalPage() {
     warranty: '6 Months Genuine Warranty',
     isGenuine: true,
     isFeatured: false,
+    isVisible: true,
   });
 
   const [customModelInput, setCustomModelInput] = useState('');
@@ -296,9 +298,11 @@ export default function ManagementPortalPage() {
     setLoading(true);
     try {
       const [partsRes, modelsRes, inqRes] = await Promise.all([
-        fetch('/api/parts?limit=200'),
-        fetch('/api/models'),
-        fetch('/api/inquiries'),
+        fetch(`/api/parts?limit=300&includeHidden=true&_t=${Date.now()}`, {
+          cache: 'no-store',
+        }),
+        fetch(`/api/models?_t=${Date.now()}`, { cache: 'no-store' }),
+        fetch(`/api/inquiries?_t=${Date.now()}`, { cache: 'no-store' }),
       ]);
 
       const partsData = await partsRes.json();
@@ -326,11 +330,12 @@ export default function ManagementPortalPage() {
       vehicleModels: 'Axia, Bezza',
       category: 'Engine',
       stock: 10,
-      image: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=800',
+      image: '',
       description: 'Factory original genuine replacement component with manufacturer serial number.',
       warranty: '6 Months Genuine Warranty',
       isGenuine: true,
       isFeatured: false,
+      isVisible: true,
     });
     setPartModalOpen(true);
   };
@@ -349,6 +354,7 @@ export default function ManagementPortalPage() {
       warranty: part.warranty || '6 Months Genuine Warranty',
       isGenuine: part.isGenuine,
       isFeatured: !!part.isFeatured,
+      isVisible: part.isVisible !== false,
     });
     setPartModalOpen(true);
   };
@@ -460,6 +466,32 @@ export default function ManagementPortalPage() {
     }
   };
 
+  const handleToggleVisibility = async (part: PartItem) => {
+    const newVisible = part.isVisible === false ? true : false;
+    try {
+      const res = await fetch(`/api/parts/${part._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isVisible: newVisible }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setParts(
+          parts.map((p) =>
+            p._id === part._id ? { ...p, isVisible: newVisible } : p
+          )
+        );
+        showNotification(
+          'success',
+          `"${part.name}" is now ${newVisible ? 'Visible on public site' : 'Hidden from public site'}.`
+        );
+      }
+    } catch (err) {
+      console.error(err);
+      showNotification('error', 'Failed to update visibility.');
+    }
+  };
+
   const handleToggleFeatured = async (part: PartItem) => {
     const newFeatured = !part.isFeatured;
     try {
@@ -493,7 +525,7 @@ export default function ManagementPortalPage() {
       brand: 'Perodua',
       generationYears: '2019 - Present',
       description: '1.0L / 1.3L VVT-i Engine',
-      image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=800',
+      image: '',
       accentColor: '#E51D24',
     });
     setModelModalOpen(true);
@@ -1121,6 +1153,7 @@ export default function ManagementPortalPage() {
                       <th className="py-3.5 px-4">Component</th>
                       <th className="py-3.5 px-4">Brand / Models</th>
                       <th className="py-3.5 px-4">Category</th>
+                      <th className="py-3.5 px-4 text-center">Visibility</th>
                       <th className="py-3.5 px-4 text-center">Availability Status</th>
                       <th className="py-3.5 px-4 text-center">Featured</th>
                       <th className="py-3.5 px-4 text-right">Actions</th>
@@ -1173,6 +1206,31 @@ export default function ManagementPortalPage() {
 
                           {/* Category */}
                           <td className="py-3 px-4 text-gray-300">{part.category}</td>
+
+                          {/* Visibility Quick Toggle */}
+                          <td className="py-3 px-4 text-center">
+                            <button
+                              onClick={() => handleToggleVisibility(part)}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ${
+                                part.isVisible !== false
+                                  ? 'bg-blue-950 text-blue-300 border border-blue-800 hover:bg-blue-900'
+                                  : 'bg-gray-800 text-gray-400 border border-gray-700 hover:bg-gray-750'
+                              }`}
+                              title="Click to toggle Visible / Hidden on public website"
+                            >
+                              {part.isVisible !== false ? (
+                                <>
+                                  <Eye className="w-3 h-3 text-blue-400" />
+                                  <span>Visible</span>
+                                </>
+                              ) : (
+                                <>
+                                  <EyeOff className="w-3 h-3 text-gray-400" />
+                                  <span>Hidden</span>
+                                </>
+                              )}
+                            </button>
+                          </td>
 
                           {/* In Stock / Out of Stock Quick Toggle */}
                           <td className="py-3 px-4 text-center">
@@ -1468,26 +1526,29 @@ export default function ManagementPortalPage() {
 
       {/* --- MODAL: ADD / EDIT PART --- */}
       {partModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="relative w-full max-w-lg bg-[#161B22] border border-gray-800 rounded-2xl shadow-2xl p-6 space-y-5 animate-scaleUp">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-800">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden">
+          <div className="relative w-full max-w-xl bg-[#161B22] border border-gray-800 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-scaleUp">
+            {/* Sticky Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800 bg-[#161B22] shrink-0">
               <h3 className="text-base font-bold text-white">
                 {editingPart ? 'Edit Genuine Component' : 'Add New Genuine Component'}
               </h3>
               <button
                 onClick={() => setPartModalOpen(false)}
-                className="text-gray-400 hover:text-white"
+                className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSavePart} className="space-y-4 text-xs">
-              <div>
-                <label className="block text-gray-300 font-bold mb-1">
-                  Component Name *
-                </label>
-                <input
+            <form onSubmit={handleSavePart} className="flex flex-col flex-1 overflow-hidden min-h-0">
+              {/* Scrollable Form Body */}
+              <div className="p-6 space-y-4 text-xs overflow-y-auto flex-1">
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">
+                    Component Name *
+                  </label>
+                  <input
                   type="text"
                   required
                   placeholder="e.g. Engine Valve Cover Gasket"
@@ -1805,11 +1866,14 @@ export default function ManagementPortalPage() {
 
                 {/* Live Preview if image exists */}
                 {partFormData.image && (
-                  <div className="relative w-full h-32 rounded-xl overflow-hidden bg-gray-900 border border-gray-700 flex items-center justify-center group">
+                  <div className="relative w-full h-36 rounded-xl overflow-hidden bg-gray-950 border border-gray-700 flex items-center justify-center group p-2">
                     <img
                       src={partFormData.image}
                       alt={partFormData.name || 'Component Preview'}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
+                      onError={(e) => {
+                        (e.target as HTMLElement).style.display = 'none';
+                      }}
                     />
                     <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <button
@@ -1875,7 +1939,19 @@ export default function ManagementPortalPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-6 pt-1">
+                <label className="flex items-center gap-2 text-gray-300 font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={partFormData.isVisible}
+                    onChange={(e) =>
+                      setPartFormData({ ...partFormData, isVisible: e.target.checked })
+                    }
+                    className="w-4 h-4 rounded text-[#E51D24] bg-gray-900 border-gray-700"
+                  />
+                  <span>Visible on Public Website</span>
+                </label>
+
                 <label className="flex items-center gap-2 text-gray-300 font-bold cursor-pointer">
                   <input
                     type="checkbox"
@@ -1889,18 +1965,21 @@ export default function ManagementPortalPage() {
                 </label>
               </div>
 
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-gray-800">
+              </div>
+
+              {/* Sticky Footer */}
+              <div className="px-6 py-3.5 flex items-center justify-end gap-2 border-t border-gray-800 bg-[#161B22] shrink-0 rounded-b-2xl">
                 <button
                   type="button"
                   onClick={() => setPartModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300"
+                  className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold"
+                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold transition-colors shadow-md"
                 >
                   {actionLoading ? 'Saving...' : 'Save Component'}
                 </button>
@@ -1912,21 +1991,24 @@ export default function ManagementPortalPage() {
 
       {/* --- MODAL: ADD / EDIT VEHICLE MODEL --- */}
       {modelModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="relative w-full max-w-md bg-[#161B22] border border-gray-800 rounded-2xl shadow-2xl p-6 space-y-5 animate-scaleUp">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-800">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden">
+          <div className="relative w-full max-w-lg bg-[#161B22] border border-gray-800 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-scaleUp">
+            {/* Sticky Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800 bg-[#161B22] shrink-0">
               <h3 className="text-base font-bold text-white">
                 {editingModel ? 'Edit Vehicle Model' : 'Add Vehicle Model'}
               </h3>
               <button
                 onClick={() => setModelModalOpen(false)}
-                className="text-gray-400 hover:text-white"
+                className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveModel} className="space-y-4 text-xs">
+            <form onSubmit={handleSaveModel} className="flex flex-col flex-1 overflow-hidden min-h-0">
+              {/* Scrollable Form Body */}
+              <div className="p-6 space-y-4 text-xs overflow-y-auto flex-1">
               <div>
                 <label className="block text-gray-300 font-bold mb-1">
                   Model Name *
@@ -2058,18 +2140,21 @@ export default function ManagementPortalPage() {
                 </div>
               </div>
 
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-gray-800">
+              </div>
+
+              {/* Sticky Footer */}
+              <div className="px-6 py-3.5 flex items-center justify-end gap-2 border-t border-gray-800 bg-[#161B22] shrink-0 rounded-b-2xl">
                 <button
                   type="button"
                   onClick={() => setModelModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300"
+                  className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold"
+                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold transition-colors shadow-md"
                 >
                   {actionLoading ? 'Saving...' : 'Save Model'}
                 </button>

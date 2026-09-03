@@ -46,6 +46,7 @@ interface PartItem {
   description: string;
   isGenuine: boolean;
   warranty: string;
+  isVisible?: boolean;
 }
 
 function PartsCatalogContent() {
@@ -73,7 +74,9 @@ function PartsCatalogContent() {
     async function fetchCatalog() {
       setLoading(true);
       try {
-        const res = await fetch('/api/parts?limit=100');
+        const res = await fetch(`/api/parts?limit=100&_t=${Date.now()}`, {
+          cache: 'no-store',
+        });
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
           setParts(json.data);
@@ -89,6 +92,9 @@ function PartsCatalogContent() {
 
   const filteredParts = useMemo(() => {
     return parts.filter((part) => {
+      // Visibility filter
+      if (part.isVisible === false) return false;
+
       // Query filter
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
