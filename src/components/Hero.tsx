@@ -29,12 +29,8 @@ export const Hero: React.FC = () => {
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-16 pb-8 sm:pb-14 text-center">
-        {/* Live Top Badge */}
+        {/* Top Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-[11px] sm:text-xs font-semibold backdrop-blur-md shadow-inner mb-4 sm:mb-6">
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E51D24]" />
-          </span>
           <span className="text-red-400 font-bold uppercase tracking-wider">
             Sri Lanka&apos;s #1 Genuine Specialist
           </span>

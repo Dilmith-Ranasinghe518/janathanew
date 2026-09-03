@@ -115,7 +115,6 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
               {/* Tagline Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-xs font-semibold backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#E51D24]" />
                 <span className="text-red-400 font-bold uppercase tracking-wider text-[11px]">
                   Established 2004
                 </span>

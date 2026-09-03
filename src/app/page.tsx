@@ -7,7 +7,7 @@ import { ShopByModel } from '@/components/ShopByModel';
 import { JanathaStandard } from '@/components/JanathaStandard';
 import { FeaturedParts } from '@/components/FeaturedParts';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
-import { PhoneCall, ShieldCheck, Zap } from 'lucide-react';
+import { PhoneCall, ShieldCheck, Zap, MapPin } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export default function HomePage() {
@@ -43,7 +43,6 @@ export default function HomePage() {
               <div className="space-y-3 max-w-2xl text-left">
                 {/* Tagline Badge */}
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-[11px] font-semibold backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-[#E51D24]" />
                   <span className="text-red-400 font-bold uppercase tracking-wider">
                     Technical Support &amp; Counter Assistance
                   </span>
@@ -96,7 +95,7 @@ export default function HomePage() {
                 <span>Chassis Number &amp; EPC Verified</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                 <span>2 Physical Counters in Colombo 10</span>
               </div>
             </div>
