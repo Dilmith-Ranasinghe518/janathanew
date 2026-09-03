@@ -263,55 +263,102 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right Brand Badge Visual Showcase */}
+            {/* Right Column: Colombo Central Stores Showcase Card */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#111418] to-gray-900 text-white shadow-xl space-y-6 border border-gray-800">
-                <div className="flex items-center justify-between pb-4 border-b border-gray-800">
-                  <div>
-                    <span className="text-xs text-gray-400 block font-mono">Counter Location</span>
-                    <h4 className="text-sm font-bold text-white">Panchikawatta Central Store</h4>
+              <div className="relative bg-[#0F141C] rounded-2xl border border-gray-800 p-6 sm:p-7 shadow-2xl text-white overflow-hidden backdrop-blur-xl space-y-5">
+                {/* Background ambient red glow */}
+                <div className="absolute top-0 right-0 w-48 h-48 bg-[#E51D24]/15 rounded-full blur-3xl pointer-events-none" />
+
+                {/* Top Header Strip */}
+                <div className="relative z-10 flex items-center justify-between pb-4 border-b border-gray-800/80">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center text-[#FF6B6B]">
+                      <Building className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm sm:text-base font-bold text-white">
+                        Colombo Central Stores
+                      </h3>
+                      <p className="text-xs text-gray-400">
+                        2 Physical Counters in Colombo 10
+                      </p>
+                    </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded bg-[#E51D24] text-white text-[11px] font-bold uppercase tracking-wider">
-                    Open Mon–Sat
+                  <span className="px-2.5 py-1 rounded-md bg-[#E51D24] text-white text-[10px] font-bold uppercase tracking-wider">
+                    Mon–Sat
                   </span>
                 </div>
 
-                <div className="space-y-4 text-xs">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <strong className="block text-white text-sm">Store Locations:</strong>
-                      <span className="text-gray-300 block"><strong>Branch 1 (Main):</strong> Federal Motors Bldg, 153 1/4, 1st Floor, No. 155 Panchikawatta Rd, Colombo 01000</span>
-                      <span className="text-gray-300 block"><strong>Branch 2:</strong> No. 225, 25 Mohideen Masjid Rd, Colombo 01000</span>
+                {/* 2 Store Branch Cards */}
+                <div className="relative z-10 space-y-2.5">
+                  {/* Branch 1 */}
+                  <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-gray-700 transition-colors">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="px-2 py-0.5 rounded bg-[#E51D24] text-white text-[9px] font-black uppercase tracking-wider">
+                        Branch 1 (Main Store)
+                      </span>
+                      <span className="text-[11px] font-semibold text-gray-400">Panchikawatta</span>
                     </div>
+                    <p className="text-xs text-gray-200 font-medium leading-relaxed">
+                      Federal Motors Bldg, 153 1/4, 1st Floor, No. 155 Panchikawatta Rd, Colombo 01000
+                    </p>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="block text-white text-sm">Counter Operating Hours:</strong>
-                      <span className="text-gray-300">Monday – Saturday: 8:30 AM – 6:00 PM</span>
-                      <span className="block text-gray-400 text-[11px]">Closed on Sundays & Poya Days</span>
+                  {/* Branch 2 */}
+                  <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-gray-700 transition-colors">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="px-2 py-0.5 rounded bg-gray-800 text-white text-[9px] font-black uppercase tracking-wider">
+                        Branch 2
+                      </span>
+                      <span className="text-[11px] font-semibold text-gray-400">Mohideen Masjid</span>
                     </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-[#E51D24] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="block text-white text-sm">Customer Hotline:</strong>
-                      <span className="text-gray-300">+94 71 319 0234 / WhatsApp: +94 76 132 1950</span>
-                    </div>
+                    <p className="text-xs text-gray-200 font-medium leading-relaxed">
+                      No. 225, 25 Mohideen Masjid Rd, Colombo 01000
+                    </p>
                   </div>
                 </div>
 
-                <div className="pt-2">
+                {/* Hours & Hotlines Grid */}
+                <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-1 text-xs">
+                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
+                    <div className="flex items-center gap-1.5 text-gray-400 text-[11px] font-medium">
+                      <Clock className="w-3.5 h-3.5 text-[#E51D24]" />
+                      <span>Counter Hours</span>
+                    </div>
+                    <div className="text-xs font-bold text-gray-100">8:30 AM – 6:00 PM</div>
+                    <div className="text-[10px] text-gray-400">Closed Sun &amp; Poya</div>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
+                    <div className="flex items-center gap-1.5 text-gray-400 text-[11px] font-medium">
+                      <Phone className="w-3.5 h-3.5 text-[#E51D24]" />
+                      <span>Direct Hotline</span>
+                    </div>
+                    <a href="tel:+94713190234" className="text-xs font-bold text-[#FF6B6B] hover:underline block truncate">
+                      071 319 0234
+                    </a>
+                    <div className="text-[10px] text-gray-400 truncate">WA: 076 132 1950</div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="relative z-10 space-y-2 pt-1">
                   <button
                     onClick={() => setInquiryModalOpen(true)}
-                    className="w-full py-3 px-4 rounded-xl bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold uppercase tracking-wider transition-colors shadow-sm flex items-center justify-center gap-2"
+                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#E51D24] to-[#C8141A] hover:from-[#f02830] hover:to-[#db1b21] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg shadow-red-900/30 flex items-center justify-center gap-2 active:scale-98"
                   >
-                    <Search className="w-4 h-4 text-[#E51D24]" />
+                    <Search className="w-4 h-4" />
                     <span>Inquire Part Availability</span>
                   </button>
+                  <a
+                    href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20check%20spare%20parts%20availability"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                    <span>Quick WhatsApp Inquiry</span>
+                  </a>
                 </div>
               </div>
             </div>
