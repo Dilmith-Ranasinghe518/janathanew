@@ -31,6 +31,11 @@ const brandList: BrandItem[] = [
     logoSrc: '/logos/daihatsu.png',
   },
   {
+    name: 'AISIN',
+    slug: 'aisin',
+    logoSrc: '/logos/aisin.png',
+  },
+  {
     name: 'NISSAN',
     slug: 'nissan',
     logoSrc: '/logos/nissan.svg',
@@ -62,34 +67,30 @@ export const BrandTicker: React.FC = () => {
   const repeatingList = [...brandList, ...brandList, ...brandList];
 
   return (
-    <div className="relative w-full bg-[#F3F4F6] border-y border-gray-200 py-3 sm:py-4 overflow-hidden select-none">
+    <div className="relative w-full bg-[#F3F4F6] border-y border-gray-200 py-3.5 sm:py-4.5 overflow-hidden select-none">
       {/* Left and Right Edge Fade Gradients for clean transition */}
       <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[#F3F4F6] to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[#F3F4F6] to-transparent z-10 pointer-events-none" />
 
       {/* Infinite Scrolling Track */}
       <div className="flex overflow-hidden no-scrollbar">
-        <div className="animate-marquee flex items-center gap-10 sm:gap-14 pl-4">
+        <div className="animate-marquee flex items-center gap-12 sm:gap-16 pl-4">
           {repeatingList.map((brand, idx) => (
             <Link
               key={`${brand.name}-${idx}`}
               href={`/parts?brand=${brand.slug}`}
-              className="flex-shrink-0 flex items-center gap-2.5 sm:gap-3 px-3 py-1 text-gray-700 hover:text-black transition-all duration-200 group hover:scale-105"
+              title={`${brand.name} Genuine Spare Parts`}
+              className="flex-shrink-0 flex items-center justify-center px-3 py-1 transition-all duration-200 group hover:scale-110"
             >
-              {/* Real Official Brand Emblem Logo */}
-              <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center filter grayscale contrast-125 opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+              {/* Real Official Brand Emblem / Logo only */}
+              <div className="h-7 sm:h-9 min-w-[36px] flex items-center justify-center filter grayscale contrast-125 opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
                 <img
                   src={brand.logoSrc}
                   alt={`${brand.name} genuine spare parts`}
-                  className="max-h-7 sm:max-h-8 max-w-full object-contain"
+                  className="max-h-7 sm:max-h-8 max-w-[110px] w-auto object-contain"
                   loading="lazy"
                 />
               </div>
-
-              {/* Brand Name Text */}
-              <span className="text-xs sm:text-sm font-black tracking-wider text-gray-800 group-hover:text-[#E51D24] transition-colors uppercase whitespace-nowrap font-sans">
-                {brand.name}
-              </span>
             </Link>
           ))}
         </div>
