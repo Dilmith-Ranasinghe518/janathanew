@@ -13,7 +13,6 @@ import {
   Building,
   ArrowRight,
   Phone,
-  Sparkles,
   Search,
   Clock,
   MapPin,
@@ -80,22 +79,30 @@ export default function AboutPage() {
   return (
     <div className="w-full bg-[#FAFAFA] min-h-screen">
       {/* 1. Hero Section */}
-      <section className="relative bg-[#111418] text-white py-16 sm:py-24 overflow-hidden">
-        {/* Background Subtle Gradient & Grid Accent */}
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#E51D24_1px,transparent_1px)] [background-size:16px_16px]" />
+      <section className="relative bg-[#0B0E14] text-white py-16 sm:py-24 overflow-hidden border-b border-gray-800">
+        {/* Background Subtle Gradient & Ambient Glow */}
+        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
         <div className="absolute -right-40 -top-40 w-96 h-96 bg-[#E51D24]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-5">
-            {/* Tagline */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-800/60 text-[#FF4D4D] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Established 2004 • Colombo, Sri Lanka</span>
+            {/* Tagline Badge without star emoji */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-xs font-semibold backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#E51D24]" />
+              <span className="text-red-400 font-bold uppercase tracking-wider text-[11px]">
+                Established 2004
+              </span>
+              <span className="text-gray-600">•</span>
+              <span className="text-gray-300 text-[11px]">Colombo, Sri Lanka</span>
             </div>
 
             {/* Main Title */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
-              Sri Lanka&apos;s Trusted Specialist for <span className="text-[#E51D24]">Genuine Perodua & Proton</span> Parts
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
+              Sri Lanka&apos;s Trusted Specialist for{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E51D24] via-[#FF5555] to-amber-400">
+                Genuine Perodua &amp; Proton
+              </span>{' '}
+              Parts
             </h1>
 
             {/* Subtitle */}
@@ -104,10 +111,10 @@ export default function AboutPage() {
             </p>
 
             {/* Quick Action CTAs */}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/parts"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg shadow-red-900/30 active:scale-98"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#E51D24] to-[#C8141A] hover:from-[#f02830] hover:to-[#db1b21] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-lg shadow-red-900/30 active:scale-98"
               >
                 <span>Browse Genuine Parts</span>
                 <ArrowRight className="w-4 h-4" />
@@ -116,7 +123,7 @@ export default function AboutPage() {
                 href="https://wa.me/94761321950?text=Hi%20Janatha%20Motors,%20I%20would%20like%20to%20learn%20more%20about%20your%20genuine%20spare%20parts%20availability"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md active:scale-98"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md shadow-emerald-900/20 active:scale-98"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Chat with Specialist</span>
