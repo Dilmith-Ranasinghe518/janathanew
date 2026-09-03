@@ -68,6 +68,11 @@ const brandList: BrandItem[] = [
     slug: 'suzuki',
     logoSrc: '/logos/suzuki.svg',
   },
+  {
+    name: 'BOSCH',
+    slug: 'bosch',
+    logoSrc: '/logos/bosch.png',
+  },
 ];
 
 export const BrandTicker: React.FC = () => {
