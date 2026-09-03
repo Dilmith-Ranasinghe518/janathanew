@@ -136,10 +136,20 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom: Minimal Copyright */}
-        <div className="pt-6 border-t border-gray-800/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-gray-500 text-center sm:text-left">
+        {/* Bottom: Minimal Copyright & Attribution */}
+        <div className="pt-6 border-t border-gray-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-500 text-center sm:text-left sm:pr-20 lg:pr-24">
           <p>© {new Date().getFullYear()} Janatha Motors (Pvt) Ltd. All rights reserved.</p>
-          <p>Sri Lanka&apos;s Trusted Perodua &amp; Proton Parts Importer</p>
+          <div className="flex items-center gap-1.5 text-gray-400">
+            <span>Developed by</span>
+            <a
+              href="https://calcify-int.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-300 hover:text-white font-semibold underline decoration-gray-600 hover:decoration-white transition-colors"
+            >
+              Calcify Int
+            </a>
+          </div>
         </div>
       </div>
     </footer>
