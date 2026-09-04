@@ -19,18 +19,14 @@ const categories = [
   'Cooling System',
 ];
 
-const vehicleModelList = [
-  'All Models',
-  'Axia',
-  'Bezza',
-  'Myvi / Viva',
-  'Kelisa',
-  'Kenari',
-  'Ativa',
-  'Wira',
-  'Gen 2',
-  'Saga / Persona',
-];
+interface VehicleModelItem {
+  _id?: string;
+  name: string;
+  brand: 'Perodua' | 'Proton';
+  slug?: string;
+  generationYears?: string;
+  isVisible?: boolean;
+}
 
 interface PartItem {
   _id: string;
@@ -55,7 +51,9 @@ function PartsCatalogContent() {
   const initialBrand = searchParams.get('brand') || 'All Brands';
 
   const [parts, setParts] = useState<PartItem[]>([]);
+  const [dbModels, setDbModels] = useState<VehicleModelItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingModels, setLoadingModels] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [selectedModel, setSelectedModel] = useState(initialModel);
@@ -71,24 +69,90 @@ function PartsCatalogContent() {
   const [selectedPartForInquiry, setSelectedPartForInquiry] = useState<PartItem | null>(null);
 
   useEffect(() => {
-    async function fetchCatalog() {
+    const m = searchParams.get('model');
+    const b = searchParams.get('brand');
+    if (m) setSelectedModel(m);
+    if (b) {
+      if (b.toLowerCase() === 'perodua') setSelectedBrand('Perodua');
+      else if (b.toLowerCase() === 'proton') setSelectedBrand('Proton');
+      else setSelectedBrand('All Brands');
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    async function fetchCatalogAndModels() {
       setLoading(true);
       try {
-        const res = await fetch(`/api/parts?limit=100&_t=${Date.now()}`, {
-          cache: 'no-store',
-        });
-        const json = await res.json();
-        if (json.success && Array.isArray(json.data)) {
-          setParts(json.data);
+        const [partsRes, modelsRes] = await Promise.all([
+          fetch(`/api/parts?limit=100&_t=${Date.now()}`, { cache: 'no-store' }),
+          fetch(`/api/models?_t=${Date.now()}`, { cache: 'no-store' }),
+        ]);
+
+        const [partsJson, modelsJson] = await Promise.all([
+          partsRes.json(),
+          modelsRes.json(),
+        ]);
+
+        if (partsJson.success && Array.isArray(partsJson.data)) {
+          setParts(partsJson.data);
+        }
+        if (modelsJson.success && Array.isArray(modelsJson.data)) {
+          setDbModels(modelsJson.data);
         }
       } catch (e) {
-        console.error('Failed to fetch catalog', e);
+        console.error('Failed to fetch catalog or models', e);
       } finally {
         setLoading(false);
+        setLoadingModels(false);
       }
     }
-    fetchCatalog();
+    fetchCatalogAndModels();
   }, []);
+
+  const availableModels = useMemo(() => {
+    const brandFilter = selectedBrand.toLowerCase();
+    const namesSet = new Set<string>();
+    const list: { name: string; brand?: string }[] = [];
+
+    dbModels.forEach((m) => {
+      if (m.isVisible === false) return;
+      if (brandFilter !== 'all brands' && m.brand?.toLowerCase() !== brandFilter) {
+        return;
+      }
+      if (m.name && !namesSet.has(m.name.toLowerCase())) {
+        namesSet.add(m.name.toLowerCase());
+        list.push({ name: m.name, brand: m.brand });
+      }
+    });
+
+    parts.forEach((p) => {
+      if (p.isVisible === false) return;
+      if (brandFilter !== 'all brands' && p.brand?.toLowerCase() !== brandFilter) {
+        return;
+      }
+      p.vehicleModels?.forEach((vm) => {
+        const trimmed = vm?.trim();
+        if (trimmed && !namesSet.has(trimmed.toLowerCase())) {
+          namesSet.add(trimmed.toLowerCase());
+          list.push({ name: trimmed, brand: p.brand });
+        }
+      });
+    });
+
+    return list.sort((a, b) => a.name.localeCompare(b.name));
+  }, [dbModels, parts, selectedBrand]);
+
+  const handleBrandChange = (newBrand: string) => {
+    setSelectedBrand(newBrand);
+    if (selectedModel !== 'All Models' && newBrand !== 'All Brands') {
+      const match = dbModels.find(
+        (m) => m.name.toLowerCase() === selectedModel.toLowerCase()
+      );
+      if (match && match.brand?.toLowerCase() !== newBrand.toLowerCase()) {
+        setSelectedModel('All Models');
+      }
+    }
+  };
 
   const filteredParts = useMemo(() => {
     return parts.filter((part) => {
@@ -117,11 +181,19 @@ function PartsCatalogContent() {
         return false;
       }
 
-      // Model filter
+      // Model filter with flexible matching for DB models
       if (selectedModel !== 'All Models') {
-        const hasModel = part.vehicleModels.some((v) =>
-          v.toLowerCase().includes(selectedModel.toLowerCase())
-        );
+        const target = selectedModel.toLowerCase().trim();
+        const hasModel = part.vehicleModels?.some((v) => {
+          const vm = v.toLowerCase().trim();
+          if (vm === target) return true;
+          if (vm.includes(target) || target.includes(vm)) return true;
+          const vParts = vm.split(/[\/\&,]+/).map((s) => s.trim());
+          const tParts = target.split(/[\/\&,]+/).map((s) => s.trim());
+          return vParts.some((vp) =>
+            tParts.some((tp) => vp === tp || vp.includes(tp) || tp.includes(vp))
+          );
+        });
         if (!hasModel) return false;
       }
 
@@ -197,7 +269,7 @@ function PartsCatalogContent() {
               </label>
               <select
                 value={selectedBrand}
-                onChange={(e) => setSelectedBrand(e.target.value)}
+                onChange={(e) => handleBrandChange(e.target.value)}
                 className="w-full p-2.5 rounded-lg border border-gray-300 text-xs font-semibold bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
               >
                 <option value="All Brands">All Brands (Perodua & Proton)</option>
@@ -216,9 +288,18 @@ function PartsCatalogContent() {
                 onChange={(e) => setSelectedModel(e.target.value)}
                 className="w-full p-2.5 rounded-lg border border-gray-300 text-xs font-semibold bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
               >
-                {vehicleModelList.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
+                <option value="All Models">
+                  {loadingModels ? 'Loading models from DB...' : 'All Models'}
+                </option>
+                {selectedModel !== 'All Models' &&
+                  !availableModels.some(
+                    (m) => m.name.toLowerCase() === selectedModel.toLowerCase()
+                  ) && (
+                    <option value={selectedModel}>{selectedModel}</option>
+                  )}
+                {availableModels.map((m) => (
+                  <option key={m.name} value={m.name}>
+                    {m.name}
                   </option>
                 ))}
               </select>

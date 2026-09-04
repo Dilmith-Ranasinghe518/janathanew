@@ -31,6 +31,8 @@ const modelBadges: Record<string, string> = {
   Axia: 'Popular',
   Bezza: 'Top Seller',
   'Myvi / Viva': 'Most Popular',
+  Viva: 'Most Popular',
+  Aruz: '7-Seater SUV',
   Ativa: 'Turbo SUV',
   Wira: 'Classic Legend',
   'Saga / Persona': 'Top Seller',
