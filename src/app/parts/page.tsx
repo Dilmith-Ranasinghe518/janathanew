@@ -31,7 +31,7 @@ interface VehicleModelItem {
 interface PartItem {
   _id: string;
   name: string;
-  partNumber: string;
+  partNumber?: string;
   brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu';
   vehicleModels: string[];
   category: string;
@@ -163,7 +163,7 @@ function PartsCatalogContent() {
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchName = part.name.toLowerCase().includes(q);
-        const matchOEM = part.partNumber.toLowerCase().includes(q);
+        const matchOEM = part.partNumber ? part.partNumber.toLowerCase().includes(q) : false;
         const matchDesc = part.description?.toLowerCase().includes(q);
         const matchVehicles = part.vehicleModels?.some((v) =>
           v.toLowerCase().includes(q)
@@ -444,7 +444,7 @@ function PartsCatalogContent() {
                   {/* Body Content */}
                   <div className="p-4 sm:p-5">
                     <div className="flex items-center justify-between text-[11px] text-gray-500 font-mono mb-1.5">
-                      <span>OEM: {part.partNumber}</span>
+                      <span>{part.partNumber ? `OEM: ${part.partNumber}` : 'Genuine Component'}</span>
                       <span className="text-gray-400">{part.category}</span>
                     </div>
 
@@ -485,7 +485,7 @@ function PartsCatalogContent() {
 
                   <a
                     href={`https://wa.me/94761321950?text=${encodeURIComponent(
-                      `Hi Janatha Motors, I want to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand})`
+                      `Hi Janatha Motors, I want to inquire about ${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''} (Brand: ${part.brand})`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -507,7 +507,7 @@ function PartsCatalogContent() {
         onClose={() => setInquiryModalOpen(false)}
         initialPart={
           selectedPartForInquiry
-            ? `${selectedPartForInquiry.name} (OEM: ${selectedPartForInquiry.partNumber})`
+            ? `${selectedPartForInquiry.name}${selectedPartForInquiry.partNumber ? ` (OEM: ${selectedPartForInquiry.partNumber})` : ''}`
             : ''
         }
         initialMake={selectedPartForInquiry?.brand || 'Perodua'}

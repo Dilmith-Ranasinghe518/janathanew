@@ -42,7 +42,7 @@ import { CustomConfirmDialog } from '@/components/CustomConfirmDialog';
 interface PartItem {
   _id: string;
   name: string;
-  partNumber: string;
+  partNumber?: string;
   brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu' | 'Generic';
   vehicleModels: string[];
   category: string;
@@ -346,7 +346,7 @@ export default function ManagementPortalPage() {
     setEditingPart(part);
     setPartFormData({
       name: part.name,
-      partNumber: part.partNumber,
+      partNumber: part.partNumber || '',
       brand: part.brand as 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu',
       vehicleModels: part.vehicleModels.join(', '),
       category: part.category,
@@ -710,7 +710,7 @@ export default function ManagementPortalPage() {
     if (partsSearch.trim()) {
       const q = partsSearch.toLowerCase();
       const matchName = part.name.toLowerCase().includes(q);
-      const matchOEM = part.partNumber.toLowerCase().includes(q);
+      const matchOEM = part.partNumber ? part.partNumber.toLowerCase().includes(q) : false;
       const matchVehicles = part.vehicleModels?.some((v) => v.toLowerCase().includes(q));
       if (!matchName && !matchOEM && !matchVehicles) return false;
     }
@@ -1212,7 +1212,7 @@ export default function ManagementPortalPage() {
                                   {part.name}
                                 </div>
                                 <div className="text-[10px] font-mono text-[#E51D24]">
-                                  OEM: {part.partNumber}
+                                  {part.partNumber ? `OEM: ${part.partNumber}` : <span className="text-gray-500">No OEM #</span>}
                                 </div>
                               </div>
                             </div>
@@ -1637,12 +1637,11 @@ export default function ManagementPortalPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-gray-300 font-bold mb-1">
-                    OEM Part # *
+                    OEM Part # <span className="text-gray-500 font-normal text-xs">(Optional)</span>
                   </label>
                   <input
                     type="text"
-                    required
-                    placeholder="e.g. 11213-97202"
+                    placeholder="e.g. 11213-97202 (optional)"
                     value={partFormData.partNumber}
                     onChange={(e) =>
                       setPartFormData({ ...partFormData, partNumber: e.target.value })

@@ -9,7 +9,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 export interface PartItem {
   _id: string;
   name: string;
-  partNumber: string;
+  partNumber?: string;
   brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu';
   vehicleModels: string[];
   category: string;
@@ -150,7 +150,7 @@ export const FeaturedParts: React.FC = () => {
                   <div className="p-4 sm:p-5">
                     {/* OEM Part Number */}
                     <div className="flex items-center justify-between text-[11px] text-gray-500 font-mono mb-1.5">
-                      <span>OEM: {part.partNumber}</span>
+                      <span>{part.partNumber ? `OEM: ${part.partNumber}` : 'Genuine Component'}</span>
                       <span className="text-gray-400">{part.category}</span>
                     </div>
 
@@ -200,7 +200,7 @@ export const FeaturedParts: React.FC = () => {
                   {/* WhatsApp Button */}
                   <a
                     href={`https://wa.me/94761321950?text=${encodeURIComponent(
-                      `Hi Janatha Motors, I want to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand})`
+                      `Hi Janatha Motors, I want to inquire about ${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''} (Brand: ${part.brand})`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -233,7 +233,7 @@ export const FeaturedParts: React.FC = () => {
         onClose={() => setInquiryModalOpen(false)}
         initialPart={
           selectedPartForInquiry
-            ? `${selectedPartForInquiry.name} (OEM: ${selectedPartForInquiry.partNumber})`
+            ? `${selectedPartForInquiry.name}${selectedPartForInquiry.partNumber ? ` (OEM: ${selectedPartForInquiry.partNumber})` : ''}`
             : ''
         }
         initialMake={selectedPartForInquiry?.brand || 'Perodua'}

@@ -83,15 +83,16 @@ export async function POST(request: NextRequest) {
     await connectToDatabase();
     const body = await request.json();
 
-    if (!body.name || !body.partNumber || !body.brand) {
+    if (!body.name || !body.brand) {
       return NextResponse.json(
-        { success: false, error: 'Name, part number, and brand are required.' },
+        { success: false, error: 'Name and brand are required.' },
         { status: 400 }
       );
     }
 
     const newPart = await Part.create({
       ...body,
+      partNumber: body.partNumber ? body.partNumber.trim() : '',
       priceLKR: body.priceLKR || 0,
       stock: body.stock !== undefined ? body.stock : 10,
     });

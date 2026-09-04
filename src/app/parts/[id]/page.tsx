@@ -18,7 +18,7 @@ import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 interface PartDetail {
   _id: string;
   name: string;
-  partNumber: string;
+  partNumber?: string;
   brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu';
   vehicleModels: string[];
   category: string;
@@ -145,9 +145,11 @@ export default function PartDetailPage({
             <div className="lg:col-span-7 space-y-6">
               {/* OEM and Category Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold px-3 py-1 bg-red-50 text-[#E51D24] rounded-lg border border-red-200">
-                  OEM Part #: {part.partNumber}
-                </span>
+                {part.partNumber && (
+                  <span className="font-mono text-xs font-bold px-3 py-1 bg-red-50 text-[#E51D24] rounded-lg border border-red-200">
+                    OEM Part #: {part.partNumber}
+                  </span>
+                )}
                 <span className="text-xs font-semibold text-gray-500">
                   Category: <strong className="text-gray-800">{part.category}</strong>
                 </span>
@@ -219,7 +221,7 @@ export default function PartDetailPage({
                 {/* Primary: Direct WhatsApp Inquiry */}
                 <a
                   href={`https://wa.me/94761321950?text=${encodeURIComponent(
-                    `Hi Janatha Motors, I would like to inquire about ${part.name} (OEM: ${part.partNumber}, Brand: ${part.brand}). Is this available for delivery?`
+                    `Hi Janatha Motors, I would like to inquire about ${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''} (Brand: ${part.brand}). Is this available for delivery?`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -297,7 +299,11 @@ export default function PartDetailPage({
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-gray-400">OEM: {rel.partNumber}</span>
+                    {rel.partNumber ? (
+                      <span className="text-[10px] font-mono text-gray-400">OEM: {rel.partNumber}</span>
+                    ) : (
+                      <span className="text-[10px] font-mono text-gray-400">Genuine Part</span>
+                    )}
                     <h4 className="text-xs font-bold text-gray-900 group-hover:text-[#E51D24] line-clamp-2 mt-0.5">
                       {rel.name}
                     </h4>
@@ -316,7 +322,7 @@ export default function PartDetailPage({
       <QuickInquiryModal
         isOpen={inquiryModalOpen}
         onClose={() => setInquiryModalOpen(false)}
-        initialPart={`${part.name} (OEM: ${part.partNumber})`}
+        initialPart={`${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''}`}
         initialMake={part.brand}
         initialModel={part.vehicleModels[0] || 'Axia'}
       />
