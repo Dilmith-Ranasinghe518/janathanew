@@ -795,6 +795,7 @@ export default function ManagementPortalPage() {
                 type="text"
                 required
                 value={loginUsername}
+                autoComplete="username"
                 onChange={(e) => setLoginUsername(e.target.value)}
                 placeholder="admin"
                 className="w-full p-3 rounded-xl bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24] transition-colors"
@@ -811,6 +812,7 @@ export default function ManagementPortalPage() {
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={loginPassword}
+                  autoComplete="current-password"
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="••••••••••••"
                   className="w-full p-3 pr-10 rounded-xl bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-[#E51D24] transition-colors"
