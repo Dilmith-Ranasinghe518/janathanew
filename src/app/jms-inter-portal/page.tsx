@@ -174,15 +174,15 @@ export default function ManagementPortalPage() {
     onConfirm: () => {},
   });
 
-  // Check existing session
+  // Check existing session (HttpOnly cookie, verified on the server)
   useEffect(() => {
-    const sessionToken = localStorage.getItem('jms_portal_token');
-    if (sessionToken) {
-      setIsAuthenticated(true);
-      fetchData();
-    } else {
-      setIsAuthenticated(false);
-    }
+    fetch('/api/auth/session', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data: { authenticated: boolean }) => {
+        setIsAuthenticated(data.authenticated);
+        if (data.authenticated) fetchData();
+      })
+      .catch(() => setIsAuthenticated(false));
   }, []);
 
   const [uploadingImage, setUploadingImage] = useState<'model' | 'part' | null>(null);
@@ -271,8 +271,7 @@ export default function ManagementPortalPage() {
       });
 
       const data = await res.json();
-      if (data.success && data.token) {
-        localStorage.setItem('jms_portal_token', data.token);
+      if (data.success) {
         setIsAuthenticated(true);
         showNotification('success', 'Logged in to Janatha Motors Control Center.');
         fetchData();
@@ -288,8 +287,12 @@ export default function ManagementPortalPage() {
   };
 
   // --- LOGOUT ACTION ---
-  const handleLogout = () => {
-    localStorage.removeItem('jms_portal_token');
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch (err) {
+      console.error('Logout request failed', err);
+    }
     setIsAuthenticated(false);
     setLoginPassword('');
     showNotification('success', 'Logged out successfully.');
@@ -306,6 +309,13 @@ export default function ManagementPortalPage() {
         fetch(`/api/models?includeHidden=true&_t=${Date.now()}`, { cache: 'no-store' }),
         fetch(`/api/inquiries?_t=${Date.now()}`, { cache: 'no-store' }),
       ]);
+
+      // Session expired or missing: send the admin back to the login screen
+      if ([partsRes, modelsRes, inqRes].some((r) => r.status === 401)) {
+        setIsAuthenticated(false);
+        showNotification('error', 'Your session has expired. Please log in again.');
+        return;
+      }
 
       const partsData = await partsRes.json();
       const modelsData = await modelsRes.json();

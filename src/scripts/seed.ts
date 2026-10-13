@@ -3,9 +3,13 @@ import Part from '../models/Part';
 import VehicleModel from '../models/VehicleModel';
 import { initialParts, initialVehicleModels } from '../lib/seedData';
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://admin:Cj1fYopndjY6fCmz@cluster0.z3zgd.mongodb.net/janathanew?retryWrites=true&w=majority&appName=cluster0';
+// Connection string comes only from the environment (.env) – never hard-code credentials
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function seed() {
+  if (!MONGODB_URI) {
+    throw new Error('Please define the MONGODB_URI environment variable');
+  }
   console.log('Connecting to MongoDB...');
   await mongoose.connect(MONGODB_URI, { dbName: 'janathanew' });
   console.log('Connected!');

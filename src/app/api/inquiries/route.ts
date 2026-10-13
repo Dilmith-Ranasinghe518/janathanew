@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 import { connectToDatabase } from '@/lib/mongodb';
 import Inquiry from '@/models/Inquiry';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
     await connectToDatabase();
     const inquiries = await Inquiry.find({}).sort({ createdAt: -1 }).limit(100).lean();
     return NextResponse.json({ success: true, data: inquiries });

@@ -1,6 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Warranty Policy',
+  description: 'Warranty coverage and return conditions for genuine spare parts purchased from Janatha Motors.',
+  path: '/legal/warranty-policy',
+});
 
 export default function WarrantyPolicyPage() {
   return (

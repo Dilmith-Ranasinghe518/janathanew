@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { escapeRegex, isAdmin, requireAdmin } from '@/lib/auth';
 import { connectToDatabase } from '@/lib/mongodb';
 import Part from '@/models/Part';
 
@@ -15,7 +16,9 @@ export async function GET(request: NextRequest) {
     const model = searchParams.get('model');
     const category = searchParams.get('category');
     const featured = searchParams.get('featured');
-    const includeHidden = searchParams.get('includeHidden') === 'true' || searchParams.get('portal') === 'true';
+    // Hidden items are only returned to a logged-in admin
+    const includeHidden =
+      (searchParams.get('includeHidden') === 'true' || searchParams.get('portal') === 'true') && isAdmin(request);
     const sort = searchParams.get('sort') || 'newest';
     const limit = parseInt(searchParams.get('limit') || '50', 10);
 
@@ -28,11 +31,11 @@ export async function GET(request: NextRequest) {
     }
 
     if (brand && brand !== 'all') {
-      filter.brand = { $regex: new RegExp(`^${brand}$`, 'i') };
+      filter.brand = { $regex: new RegExp(`^${escapeRegex(brand)}$`, 'i') };
     }
 
     if (model && model !== 'all') {
-      filter.vehicleModels = { $regex: new RegExp(model, 'i') };
+      filter.vehicleModels = { $regex: new RegExp(escapeRegex(model), 'i') };
     }
 
     if (category && category !== 'all') {
@@ -44,11 +47,12 @@ export async function GET(request: NextRequest) {
     }
 
     if (query) {
+      const safeQuery = escapeRegex(query);
       filter.$or = [
-        { name: { $regex: query, $options: 'i' } },
-        { partNumber: { $regex: query, $options: 'i' } },
-        { description: { $regex: query, $options: 'i' } },
-        { vehicleModels: { $regex: query, $options: 'i' } },
+        { name: { $regex: safeQuery, $options: 'i' } },
+        { partNumber: { $regex: safeQuery, $options: 'i' } },
+        { description: { $regex: safeQuery, $options: 'i' } },
+        { vehicleModels: { $regex: safeQuery, $options: 'i' } },
       ];
     }
 
@@ -80,6 +84,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
     await connectToDatabase();
     const body = await request.json();
 

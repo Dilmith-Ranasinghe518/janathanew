@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isAdmin, requireAdmin } from '@/lib/auth';
 import { connectToDatabase } from '@/lib/mongodb';
 import Part from '@/models/Part';
 import mongoose from 'mongoose';
@@ -15,7 +16,8 @@ export async function GET(
     const { id } = await params;
 
     const { searchParams } = new URL(request.url);
-    const includeHidden = searchParams.get('includeHidden') === 'true' || searchParams.get('portal') === 'true';
+    const includeHidden =
+      (searchParams.get('includeHidden') === 'true' || searchParams.get('portal') === 'true') && isAdmin(request);
 
     let part = null;
     if (mongoose.Types.ObjectId.isValid(id)) {
@@ -65,6 +67,8 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
     await connectToDatabase();
     const { id } = await params;
     const body = await request.json();
@@ -97,6 +101,8 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
     await connectToDatabase();
     const { id } = await params;
 

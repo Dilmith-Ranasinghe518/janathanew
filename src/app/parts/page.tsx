@@ -55,7 +55,7 @@ function PartsCatalogContent() {
   const [dbModels, setDbModels] = useState<VehicleModelItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingModels, setLoadingModels] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [selectedModel, setSelectedModel] = useState(initialModel);
   const [selectedBrand, setSelectedBrand] = useState(

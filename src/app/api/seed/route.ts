@@ -1,11 +1,14 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 import { connectToDatabase } from '@/lib/mongodb';
 import Part from '@/models/Part';
 import VehicleModel from '@/models/VehicleModel';
 import { initialParts, initialVehicleModels } from '@/lib/seedData';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
     await connectToDatabase();
     const count = await Part.countDocuments();
     if (count === 0) {
@@ -20,8 +23,10 @@ export async function GET() {
   }
 }
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
     await connectToDatabase();
     await Part.deleteMany({});
     await VehicleModel.deleteMany({});

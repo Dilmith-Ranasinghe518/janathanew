@@ -1,5 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Terms of Service',
+  description: 'Terms for buying genuine spare parts from Janatha Motors, including fitment verification, delivery and payments.',
+  path: '/legal/terms-of-service',
+});
 
 export default function TermsOfServicePage() {
   return (
