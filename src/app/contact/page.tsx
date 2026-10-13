@@ -17,6 +17,7 @@ import {
   Search,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { WheelSpinner } from '@/components/Loader';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -219,10 +220,14 @@ export default function ContactPage() {
                     </div>
                     <div className="pl-5 text-xs text-gray-600 space-y-0.5">
                       <p>
-                        Monday – Saturday:{' '}
-                        <span className="font-semibold text-gray-900">8:30 AM – 6:00 PM</span>
+                        Monday – Friday:{' '}
+                        <span className="font-semibold text-gray-900">9:00 AM – 5:00 PM</span>
                       </p>
-                      <p className="text-gray-400 text-[11px]">Closed on Sunday &amp; Poya Days</p>
+                      <p>
+                        Saturday:{' '}
+                        <span className="font-semibold text-gray-900">9:00 AM – 2:30 PM</span>
+                      </p>
+                      <p className="text-gray-400 text-[11px]">Closed on Sunday</p>
                     </div>
                   </div>
 
@@ -442,8 +447,9 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 px-4 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md shadow-red-900/30 active:scale-98 disabled:opacity-50"
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md shadow-red-900/30 active:scale-98 disabled:opacity-50 flex items-center justify-center gap-2"
                   >
+                    {loading && <WheelSpinner size={18} className="text-white" />}
                     {loading ? 'Submitting...' : 'Submit Part Inquiry to Janatha Motors'}
                   </button>
                 </form>

@@ -16,7 +16,7 @@ export const Logo: React.FC<LogoProps> = ({
 }) => {
   const sizeClasses = {
     sm: 'h-8 sm:h-9 w-auto',
-    md: 'h-10 sm:h-13 w-auto',
+    md: 'h-13 sm:h-18 w-auto',
     lg: 'h-18 sm:h-24 w-auto',
     xl: 'h-28 sm:h-36 w-auto',
   };

@@ -2,7 +2,7 @@ import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface IPart extends Document {
   name: string;
-  partNumber?: string; // OEM Part number e.g. 17801-BZ010 (Optional)
+  partNumber?: string; // Part number e.g. 17801-BZ010 (Optional)
   brand: 'Perodua' | 'Proton' | 'Toyota' | 'Daihatsu' | 'Generic';
   vehicleModels: string[]; // e.g. ['Axia', 'Bezza', 'Myvi']
   category: 'Engine' | 'Braking' | 'Suspension & Steering' | 'Transmission' | 'Electrical' | 'Filters & Fluids' | 'Body & Lighting' | 'Cooling System';

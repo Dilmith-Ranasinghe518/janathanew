@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
         </p>
         <h2 className="text-base font-bold text-gray-900 pt-2">1. Information We Collect</h2>
         <p>
-          When you place an order or submit a spare part inquiry on our website, we collect your name, phone number, delivery address, and vehicle details (including optional chassis numbers) to verify OEM fitment and complete courier dispatch.
+          When you place an order or submit a spare part inquiry on our website, we collect your name, phone number, delivery address, and vehicle details (including optional chassis numbers) to verify part fitment and complete courier dispatch.
         </p>
         <h2 className="text-base font-bold text-gray-900 pt-2">2. How We Use Your Information</h2>
         <p>

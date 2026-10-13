@@ -32,12 +32,12 @@ import {
   KeyRound,
   ShieldAlert,
   Upload,
-  Loader2,
   ImageIcon,
   Check,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { CustomConfirmDialog } from '@/components/CustomConfirmDialog';
+import { PageLoader, WheelSpinner } from '@/components/Loader';
 
 interface PartItem {
   _id: string;
@@ -728,12 +728,15 @@ export default function ManagementPortalPage() {
   const inStockCount = parts.filter((p) => p.stock > 0).length;
   const outOfStockCount = parts.filter((p) => p.stock <= 0).length;
   const newInquiriesCount = inquiries.filter((i) => i.status === 'new').length;
+  // First load: nothing fetched yet, so show the loader instead of empty tables
+  const isInitialDataLoading =
+    loading && parts.length === 0 && models.length === 0 && inquiries.length === 0;
 
   // 1. Initial Loading Screen
   if (isAuthenticated === null) {
     return (
-      <div className="min-h-screen bg-[#0E1116] flex items-center justify-center">
-        <RefreshCw className="w-6 h-6 text-[#E51D24] animate-spin" />
+      <div className="min-h-screen bg-[#0E1116]">
+        <PageLoader dark label="Loading portal" className="min-h-screen" />
       </div>
     );
   }
@@ -822,7 +825,7 @@ export default function ManagementPortalPage() {
             >
               {loginLoading ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <WheelSpinner size={18} className="text-white" />
                   <span>Verifying Credentials...</span>
                 </>
               ) : (
@@ -960,8 +963,12 @@ export default function ManagementPortalPage() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8">
+        {isInitialDataLoading && (
+          <PageLoader dark label="Loading portal data" className="min-h-[60vh]" />
+        )}
+
         {/* ================= TAB 1: OVERVIEW ================= */}
-        {activeTab === 'overview' && (
+        {!isInitialDataLoading && activeTab === 'overview' && (
           <div className="space-y-8 animate-fadeIn">
             {/* KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -1088,7 +1095,7 @@ export default function ManagementPortalPage() {
                       <div className="flex items-center gap-2">
                         <a
                           href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-                            `Hi ${inq.name}, this is Janatha Motors regarding your inquiry for ${inq.partRequired} (${inq.vehicleMake} ${inq.vehicleModel}). We have genuine OEM stock available.`
+                            `Hi ${inq.name}, this is Janatha Motors regarding your inquiry for ${inq.partRequired} (${inq.vehicleMake} ${inq.vehicleModel}). We have genuine stock available.`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -1107,7 +1114,7 @@ export default function ManagementPortalPage() {
         )}
 
         {/* ================= TAB 2: PARTS & INVENTORY ================= */}
-        {activeTab === 'parts' && (
+        {!isInitialDataLoading && activeTab === 'parts' && (
           <div className="space-y-6 animate-fadeIn">
             {/* Header & Controls */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -1116,7 +1123,7 @@ export default function ManagementPortalPage() {
                   Genuine Spare Parts Inventory
                 </h2>
                 <p className="text-xs text-gray-400">
-                  Manage components, stock availability, OEM codes, and featured status.
+                  Manage components, stock availability, part numbers, and featured status.
                 </p>
               </div>
 
@@ -1137,7 +1144,7 @@ export default function ManagementPortalPage() {
                 <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
                 <input
                   type="text"
-                  placeholder="Search name, OEM #, or model..."
+                  placeholder="Search name, part #, or model..."
                   value={partsSearch}
                   onChange={(e) => setPartsSearch(e.target.value)}
                   className="w-full pl-9 pr-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-xs text-white focus:outline-none focus:border-[#E51D24]"
@@ -1199,7 +1206,7 @@ export default function ManagementPortalPage() {
                     ) : (
                       filteredParts.map((part) => (
                         <tr key={part._id} className="hover:bg-gray-900/40 transition-colors">
-                          {/* Part Name & OEM */}
+                          {/* Part Name & Part Number */}
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-3">
                               <img
@@ -1212,7 +1219,7 @@ export default function ManagementPortalPage() {
                                   {part.name}
                                 </div>
                                 <div className="text-[10px] font-mono text-[#E51D24]">
-                                  {part.partNumber ? `OEM: ${part.partNumber}` : <span className="text-gray-500">No OEM #</span>}
+                                  {part.partNumber ? `Part #: ${part.partNumber}` : <span className="text-gray-500">No part #</span>}
                                 </div>
                               </div>
                             </div>
@@ -1322,7 +1329,7 @@ export default function ManagementPortalPage() {
         )}
 
         {/* ================= TAB 3: VEHICLE MODELS ================= */}
-        {activeTab === 'models' && (
+        {!isInitialDataLoading && activeTab === 'models' && (
           <div className="space-y-6 animate-fadeIn">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -1459,7 +1466,7 @@ export default function ManagementPortalPage() {
         )}
 
         {/* ================= TAB 4: CUSTOMER INQUIRIES ================= */}
-        {activeTab === 'inquiries' && (
+        {!isInitialDataLoading && activeTab === 'inquiries' && (
           <div className="space-y-6 animate-fadeIn">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -1637,7 +1644,7 @@ export default function ManagementPortalPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-gray-300 font-bold mb-1">
-                    OEM Part # <span className="text-gray-500 font-normal text-xs">(Optional)</span>
+                    Part Number <span className="text-gray-500 font-normal text-xs">(Optional)</span>
                   </label>
                   <input
                     type="text"
@@ -1965,7 +1972,7 @@ export default function ManagementPortalPage() {
                   <label className="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-dashed border-gray-600 hover:border-gray-500 text-white font-medium cursor-pointer transition-all">
                     {uploadingImage === 'part' ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-[#E51D24]" />
+                        <WheelSpinner size={18} className="text-gray-200" />
                         <span className="text-gray-300">Uploading Image...</span>
                       </>
                     ) : (
@@ -2053,8 +2060,9 @@ export default function ManagementPortalPage() {
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold transition-colors shadow-md"
+                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold transition-colors shadow-md inline-flex items-center gap-2 disabled:opacity-70"
                 >
+                  {actionLoading && <WheelSpinner size={16} className="text-white" />}
                   {actionLoading ? 'Saving...' : 'Save Component'}
                 </button>
               </div>
@@ -2180,7 +2188,7 @@ export default function ManagementPortalPage() {
                   <label className="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-dashed border-gray-600 hover:border-gray-500 text-white font-medium cursor-pointer transition-all">
                     {uploadingImage === 'model' ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-[#E51D24]" />
+                        <WheelSpinner size={18} className="text-gray-200" />
                         <span className="text-gray-300">Uploading Image...</span>
                       </>
                     ) : (
@@ -2242,8 +2250,9 @@ export default function ManagementPortalPage() {
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold transition-colors shadow-md"
+                  className="px-5 py-2 rounded-lg bg-[#E51D24] hover:bg-[#C8141A] text-white font-bold transition-colors shadow-md inline-flex items-center gap-2 disabled:opacity-70"
                 >
+                  {actionLoading && <WheelSpinner size={16} className="text-white" />}
                   {actionLoading ? 'Saving...' : 'Save Model'}
                 </button>
               </div>

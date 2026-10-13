@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ShieldCheck, ArrowRight, Sparkles, Search } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Search } from 'lucide-react';
 import { QuickInquiryModal } from './QuickInquiryModal';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { PageLoader } from './Loader';
 
 export interface PartItem {
   _id: string;
@@ -65,14 +66,13 @@ export const FeaturedParts: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E51D24] mb-1">
-              <Sparkles className="w-3.5 h-3.5" />
               <span>Certified Stock Available in Colombo</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
               Featured Genuine Components
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-1">
-              Guaranteed OEM fitment with manufacturer serial verification.
+              Guaranteed fitment with manufacturer serial verification.
             </p>
           </div>
 
@@ -96,14 +96,10 @@ export const FeaturedParts: React.FC = () => {
 
         {/* Product Cards Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[1, 2, 3, 4].map((n) => (
-              <div
-                key={n}
-                className="h-80 bg-gray-100 animate-pulse rounded-xl border border-gray-200"
-              />
-            ))}
-          </div>
+          <PageLoader
+            label="Loading genuine parts"
+            className="min-h-[360px] bg-gray-50 rounded-2xl border border-gray-200"
+          />
         ) : filteredParts.length === 0 ? (
           <div className="text-center py-12 bg-gray-50 rounded-xl border border-dashed border-gray-300">
             <p className="text-sm text-gray-500">No parts found matching this filter.</p>
@@ -148,10 +144,9 @@ export const FeaturedParts: React.FC = () => {
 
                   {/* Body Info */}
                   <div className="p-4 sm:p-5">
-                    {/* OEM Part Number */}
-                    <div className="flex items-center justify-between text-[11px] text-gray-500 font-mono mb-1.5">
-                      <span>{part.partNumber ? `OEM: ${part.partNumber}` : 'Genuine Component'}</span>
-                      <span className="text-gray-400">{part.category}</span>
+                    {/* Category */}
+                    <div className="text-[11px] font-medium text-gray-500 mb-1.5">
+                      {part.category}
                     </div>
 
                     {/* Product Name */}
@@ -200,7 +195,7 @@ export const FeaturedParts: React.FC = () => {
                   {/* WhatsApp Button */}
                   <a
                     href={`https://wa.me/94761321950?text=${encodeURIComponent(
-                      `Hi Janatha Motors, I want to inquire about ${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''} (Brand: ${part.brand})`
+                      `Hi Janatha Motors, I want to inquire about ${part.name} (Brand: ${part.brand})`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -231,11 +226,7 @@ export const FeaturedParts: React.FC = () => {
       <QuickInquiryModal
         isOpen={inquiryModalOpen}
         onClose={() => setInquiryModalOpen(false)}
-        initialPart={
-          selectedPartForInquiry
-            ? `${selectedPartForInquiry.name}${selectedPartForInquiry.partNumber ? ` (OEM: ${selectedPartForInquiry.partNumber})` : ''}`
-            : ''
-        }
+        initialPart={selectedPartForInquiry ? selectedPartForInquiry.name : ''}
         initialMake={selectedPartForInquiry?.brand || 'Perodua'}
         initialModel={selectedPartForInquiry?.vehicleModels[0] || 'Axia'}
       />

@@ -11,7 +11,7 @@ export default function TermsOfServicePage() {
       <div className="space-y-4 text-sm text-gray-700 leading-relaxed bg-white p-8 rounded-2xl border border-gray-200 shadow-xs">
         <h2 className="text-base font-bold text-gray-900">1. Authenticity of Components</h2>
         <p>
-          Janatha Motors guarantees that all genuine spare parts cataloged with OEM numbers are 100% factory original components imported directly from authorized manufacturer channels in Malaysia and Japan.
+          Janatha Motors guarantees that all genuine spare parts cataloged with part numbers are 100% factory original components imported directly from authorized manufacturer channels in Malaysia and Japan.
         </p>
         <h2 className="text-base font-bold text-gray-900 pt-2">2. Pricing and Payment</h2>
         <p>
@@ -19,7 +19,7 @@ export default function TermsOfServicePage() {
         </p>
         <h2 className="text-base font-bold text-gray-900 pt-2">3. Fitment Responsibility</h2>
         <p>
-          While our technical team assists in verifying vehicle compatibility, customers and mechanics are encouraged to provide their vehicle chassis/frame number for 100% accurate OEM fitment.
+          While our technical team assists in verifying vehicle compatibility, customers and mechanics are encouraged to provide their vehicle chassis/frame number for 100% accurate fitment.
         </p>
       </div>
     </div>

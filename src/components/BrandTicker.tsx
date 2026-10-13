@@ -45,18 +45,6 @@ const brandList: BrandItem[] = [
     logoSrc: '/logos/kyb.png',
   },
   {
-    name: 'NISSAN',
-    slug: 'nissan',
-    logoSrc: '/logos/nissan.png',
-    imgClass: 'scale-[1.25] sm:scale-[1.32]',
-  },
-  {
-    name: 'MAZDA',
-    slug: 'mazda',
-    logoSrc: '/logos/mazda.png',
-    imgClass: 'scale-[1.25] sm:scale-[1.32]',
-  },
-  {
     name: 'HONDA',
     slug: 'honda',
     logoSrc: '/logos/honda.png',
@@ -66,12 +54,6 @@ const brandList: BrandItem[] = [
     name: 'MITSUBISHI',
     slug: 'mitsubishi',
     logoSrc: '/logos/mitsubishi.png',
-    imgClass: 'scale-[1.12] sm:scale-[1.18]',
-  },
-  {
-    name: 'SUZUKI',
-    slug: 'suzuki',
-    logoSrc: '/logos/suzuki.png',
     imgClass: 'scale-[1.12] sm:scale-[1.18]',
   },
   {
@@ -88,6 +70,37 @@ const brandList: BrandItem[] = [
     name: 'APM',
     slug: 'apm',
     logoSrc: '/logos/apm.png',
+  },
+  {
+    name: 'LUCAS',
+    slug: 'lucas',
+    logoSrc: '/logos/lucas.png',
+  },
+  {
+    name: 'NGK',
+    slug: 'ngk',
+    logoSrc: '/logos/ngk.svg',
+    imgClass: 'scale-[1.3] sm:scale-[1.38]',
+  },
+  {
+    name: 'NTN',
+    slug: 'ntn',
+    logoSrc: '/logos/ntn.svg',
+  },
+  {
+    name: 'NSK',
+    slug: 'nsk',
+    logoSrc: '/logos/nsk.svg',
+  },
+  {
+    name: 'J PLUS',
+    slug: 'jplus',
+    logoSrc: '/logos/jplus.png',
+  },
+  {
+    name: 'GAB',
+    slug: 'gab',
+    logoSrc: '/logos/gab.png',
   },
 ];
 

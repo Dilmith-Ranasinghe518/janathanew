@@ -246,13 +246,6 @@ export const ShopByModel: React.FC<ShopByModelProps> = ({
                           </span>
                         )}
                       </div>
-
-                      {/* Parts Available Badge */}
-                      <div className="absolute bottom-3 right-3">
-                        <span className="px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-bold text-white shadow-sm">
-                          {model.actualPartsCount || model.popularPartsCount || 30}+ Genuine Parts
-                        </span>
-                      </div>
                     </div>
 
                     {/* Card Content */}

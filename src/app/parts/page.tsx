@@ -7,6 +7,7 @@ import { Search, Filter, ShieldCheck, X, ChevronDown, SlidersHorizontal, ArrowRi
 import { Suspense } from 'react';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { PageLoader, WheelSpinner } from '@/components/Loader';
 
 const categories = [
   'All Categories',
@@ -234,7 +235,7 @@ function PartsCatalogContent() {
               Genuine Spare Parts Catalog
             </h1>
             <p className="text-xs sm:text-sm text-gray-600 mt-1">
-              Showing {filteredParts.length} certified OEM components with instant island-wide dispatch.
+              Showing {filteredParts.length} certified genuine components with instant island-wide dispatch.
             </p>
           </div>
 
@@ -242,7 +243,7 @@ function PartsCatalogContent() {
           <div className="relative w-full md:w-80">
             <input
               type="text"
-              placeholder="Search part name, OEM #, chassis..."
+              placeholder="Search part name, category, model..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#E51D24] shadow-xs"
@@ -280,8 +281,9 @@ function PartsCatalogContent() {
 
             {/* Model Filter */}
             <div>
-              <label className="block text-[11px] font-bold text-gray-700 mb-1">
+              <label className="flex items-center gap-1.5 text-[11px] font-bold text-gray-700 mb-1">
                 Vehicle Model
+                {loadingModels && <WheelSpinner size={13} className="text-gray-700" />}
               </label>
               <select
                 value={selectedModel}
@@ -289,7 +291,7 @@ function PartsCatalogContent() {
                 className="w-full p-2.5 rounded-lg border border-gray-300 text-xs font-semibold bg-white focus:ring-2 focus:ring-[#E51D24] focus:outline-none"
               >
                 <option value="All Models">
-                  {loadingModels ? 'Loading models from DB...' : 'All Models'}
+                  {loadingModels ? 'Loading models...' : 'All Models'}
                 </option>
                 {selectedModel !== 'All Models' &&
                   !availableModels.some(
@@ -389,11 +391,10 @@ function PartsCatalogContent() {
 
         {/* Parts Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <div key={i} className="h-80 bg-gray-200 animate-pulse rounded-2xl" />
-            ))}
-          </div>
+          <PageLoader
+            label="Loading genuine parts"
+            className="min-h-[420px] bg-white rounded-2xl border border-gray-200"
+          />
         ) : filteredParts.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300">
             <p className="text-base font-bold text-gray-700">No genuine components found</p>
@@ -443,9 +444,9 @@ function PartsCatalogContent() {
 
                   {/* Body Content */}
                   <div className="p-4 sm:p-5">
-                    <div className="flex items-center justify-between text-[11px] text-gray-500 font-mono mb-1.5">
-                      <span>{part.partNumber ? `OEM: ${part.partNumber}` : 'Genuine Component'}</span>
-                      <span className="text-gray-400">{part.category}</span>
+                    {/* Category */}
+                    <div className="text-[11px] font-medium text-gray-500 mb-1.5">
+                      {part.category}
                     </div>
 
                     <Link
@@ -485,7 +486,7 @@ function PartsCatalogContent() {
 
                   <a
                     href={`https://wa.me/94761321950?text=${encodeURIComponent(
-                      `Hi Janatha Motors, I want to inquire about ${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''} (Brand: ${part.brand})`
+                      `Hi Janatha Motors, I want to inquire about ${part.name} (Brand: ${part.brand})`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -505,11 +506,7 @@ function PartsCatalogContent() {
       <QuickInquiryModal
         isOpen={inquiryModalOpen}
         onClose={() => setInquiryModalOpen(false)}
-        initialPart={
-          selectedPartForInquiry
-            ? `${selectedPartForInquiry.name}${selectedPartForInquiry.partNumber ? ` (OEM: ${selectedPartForInquiry.partNumber})` : ''}`
-            : ''
-        }
+        initialPart={selectedPartForInquiry ? selectedPartForInquiry.name : ''}
         initialMake={selectedPartForInquiry?.brand || 'Perodua'}
         initialModel={selectedPartForInquiry?.vehicleModels[0] || 'Axia'}
       />
@@ -521,9 +518,7 @@ export default function PartsPage() {
   return (
     <Suspense
       fallback={
-        <div className="w-full min-h-screen flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#E51D24]" />
-        </div>
+        <PageLoader label="Loading catalog" className="min-h-screen" />
       }
     >
       <PartsCatalogContent />

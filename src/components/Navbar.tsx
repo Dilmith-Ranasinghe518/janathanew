@@ -66,7 +66,7 @@ export const Navbar: React.FC = () => {
           <div className="hidden sm:flex items-center gap-2 truncate">
             <ShieldCheck className="w-3.5 h-3.5 text-[#E51D24] flex-shrink-0" />
             <span className="text-xs text-gray-300 truncate">
-              Official Genuine Perodua &amp; Proton Specialist in Sri Lanka
+              Your trusted spare parts partner
             </span>
           </div>
 
@@ -108,7 +108,7 @@ export const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-18">
+          <div className="flex items-center justify-between h-16 sm:h-22">
             {/* Left: Brand Logo */}
             <div className="flex-shrink-0 flex items-center">
               <Logo size="md" />

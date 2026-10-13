@@ -21,29 +21,32 @@ import { Logo } from '@/components/Logo';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 
+const FOUNDED_YEAR = 1978;
+
 export default function AboutPage() {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
+  const yearsInBusiness = new Date().getFullYear() - FOUNDED_YEAR;
 
   const stats = [
     {
-      value: '20+',
+      value: `${yearsInBusiness}+`,
       title: 'Years of Excellence',
-      desc: 'Panchikawatta counter since 2004',
+      desc: `Panchikawatta counter since ${FOUNDED_YEAR}`,
       badge: 'Heritage',
       icon: Award,
     },
     {
-      value: '10,000+',
-      title: 'Genuine Parts in Stock',
-      desc: 'Perodua & Proton imports',
-      badge: 'In-Stock',
-      icon: CheckCircle2,
+      value: '100,000+',
+      title: 'Happy Customers',
+      desc: 'Served across Sri Lanka',
+      badge: 'Trusted',
+      icon: Users,
     },
     {
-      value: '24 Hours',
-      title: 'Island-Wide Delivery',
-      desc: 'Daily express doorstep courier',
-      badge: 'Express',
+      value: 'Island-Wide',
+      title: 'Delivery Available',
+      desc: 'Doorstep courier to every district',
+      badge: 'Delivery',
       icon: Truck,
     },
     {
@@ -80,14 +83,14 @@ export default function AboutPage() {
 
   const milestones = [
     {
-      year: '2004',
-      title: 'Panchikawatta Counter Established',
-      desc: 'Founded in the heart of Colombo 10 with a focused mission: bringing authentic, factory-direct Perodua and Proton components to Sri Lankan drivers.',
+      year: String(FOUNDED_YEAR),
+      title: 'Janatha Motors Founded',
+      desc: 'The late Mr. Nelson Perera opens Janatha Motors on Panchikawatta Road, Colombo 10, the heart of Sri Lanka\'s motor spare parts trade.',
     },
     {
       year: '2012',
       title: 'Dedicated Perodua & Proton Import Lines',
-      desc: 'Expanded direct partnership with certified OEM suppliers in Malaysia, securing complete inventory access for Kelisa, Kenari, Viva, Wira, and Gen 2.',
+      desc: 'Expanded direct partnership with certified genuine parts suppliers in Malaysia, securing complete inventory access for Kelisa, Kenari, Viva, Wira, and Gen 2.',
     },
     {
       year: '2018',
@@ -97,7 +100,7 @@ export default function AboutPage() {
     {
       year: 'Present',
       title: 'Digital Ordering & Island-Wide Logistics',
-      desc: 'Empowering customers nationwide with instant WhatsApp parts lookup, online chassis fitment verification, and rapid courier delivery.',
+      desc: 'Led by Managing Director Mr. Thushara Perera, serving customers nationwide with instant WhatsApp parts lookup, chassis fitment verification, and rapid courier delivery.',
     },
   ];
 
@@ -116,7 +119,7 @@ export default function AboutPage() {
               {/* Tagline Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200 text-xs font-semibold backdrop-blur-md">
                 <span className="text-red-400 font-bold uppercase tracking-wider text-[11px]">
-                  Established 2004
+                  Established {FOUNDED_YEAR}
                 </span>
                 <span className="text-gray-600">•</span>
                 <span className="text-gray-300 text-[11px]">Colombo, Sri Lanka</span>
@@ -124,16 +127,16 @@ export default function AboutPage() {
 
               {/* Main Title */}
               <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.2]">
-                Sri Lanka&apos;s Trusted Specialist for{' '}
+                Sri Lanka&apos;s Trusted{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E51D24] via-[#FF5555] to-amber-400">
-                  Genuine Perodua &amp; Proton
+                  Spare Parts Partner
                 </span>{' '}
-                Parts
+                Since {FOUNDED_YEAR}
               </h1>
 
               {/* Subtitle */}
               <p className="text-xs sm:text-base text-gray-300 leading-relaxed max-w-2xl font-normal">
-                For over two decades, Janatha Motors has been Sri Lanka&apos;s premier direct importer and stockist of 100% factory-original Malaysian automotive components. We bridge the gap between manufacturer precision and island-wide vehicle owners.
+                Since {FOUNDED_YEAR}, Janatha Motors has served Sri Lankan motorists from Panchikawatta, growing into a leading direct importer and stockist of 100% factory-original Malaysian automotive components. We bridge the gap between manufacturer precision and island-wide vehicle owners.
               </p>
 
               {/* Quick Action CTAs */}
@@ -174,7 +177,7 @@ export default function AboutPage() {
                     Janatha Motors (Pvt) Ltd
                   </span>
                   <span className="text-[11px] text-gray-400 block">
-                    Sri Lanka&apos;s Trusted Perodua &amp; Proton Importer
+                    Sri Lanka&apos;s Trusted Spare Parts Importer
                   </span>
                 </div>
               </div>
@@ -236,10 +239,13 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
                 <p>
-                  Panchikawatta Road in Colombo 10 has always been the heart of Sri Lanka&apos;s motor spare parts industry. In 2004, <strong>Janatha Motors</strong> was founded with a straightforward standard: eliminate the uncertainty of duplicate or substandard replacement parts for Malaysian vehicles.
+                  Panchikawatta Road in Colombo 10 has always been the heart of Sri Lanka&apos;s motor spare parts industry. In {FOUNDED_YEAR}, the late <strong>Mr. Nelson Perera</strong> opened <strong>Janatha Motors</strong> here with a straightforward standard: genuine parts, fair prices, and honest advice for every customer.
                 </p>
                 <p>
-                  As Perodua and Proton models became Sri Lanka&apos;s most reliable daily drivers — from economical <em>Kelisa</em> and <em>Viva</em> to modern <em>Axia</em>, <em>Bezza</em>, and <em>Proton Saga</em> — the need for verified OEM components became critical. Substandard timing belts, counterfeit brake pads, and inferior suspension arms cause premature mechanical failures.
+                  Over the decades the shop grew into a dedicated specialist for Malaysian vehicles. Today, under Managing Director <strong>Mr. Thushara Perera</strong>, Janatha Motors carries that same founding standard forward for a new generation of Perodua and Proton owners.
+                </p>
+                <p>
+                  As Perodua and Proton models became Sri Lanka&apos;s most reliable daily drivers — from economical <em>Kelisa</em> and <em>Viva</em> to modern <em>Axia</em>, <em>Bezza</em>, and <em>Proton Saga</em> — the need for verified genuine components became critical. Substandard timing belts, counterfeit brake pads, and inferior suspension arms cause premature mechanical failures.
                 </p>
                 <p>
                   At Janatha Motors, every part on our shelf is sourced directly from certified original equipment manufacturers. When you purchase from us, you receive the exact component designed for your vehicle&apos;s factory specifications.
@@ -257,6 +263,40 @@ export default function AboutPage() {
                   <div key={i} className="flex items-center gap-2 text-xs font-bold text-gray-800">
                     <CheckCircle2 className="w-4 h-4 text-[#E51D24] flex-shrink-0" />
                     <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Leadership */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
+                {[
+                  {
+                    role: 'Founder',
+                    name: 'Late Mr. Nelson Perera',
+                    note: `Founded Janatha Motors in ${FOUNDED_YEAR}`,
+                    initials: 'NP',
+                  },
+                  {
+                    role: 'Managing Director',
+                    name: 'Mr. Thushara Perera',
+                    note: 'Leading Janatha Motors today',
+                    initials: 'TP',
+                  },
+                ].map((person) => (
+                  <div
+                    key={person.role}
+                    className="flex items-center gap-3.5 p-4 rounded-2xl bg-gray-50 border border-gray-200"
+                  >
+                    <span className="w-12 h-12 rounded-full bg-gradient-to-br from-[#E51D24] to-[#B3141A] text-white text-sm font-black flex items-center justify-center flex-shrink-0 shadow-md shadow-red-900/20">
+                      {person.initials}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#E51D24]">
+                        {person.role}
+                      </div>
+                      <div className="text-sm font-bold text-gray-900">{person.name}</div>
+                      <div className="text-[11px] text-gray-500">{person.note}</div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -324,8 +364,9 @@ export default function AboutPage() {
                       <Clock className="w-3.5 h-3.5 text-[#E51D24]" />
                       <span>Counter Hours</span>
                     </div>
-                    <div className="text-xs font-bold text-gray-100">8:30 AM – 6:00 PM</div>
-                    <div className="text-[10px] text-gray-400">Closed Sun &amp; Poya</div>
+                    <div className="text-xs font-bold text-gray-100">Mon–Fri 9 AM – 5 PM</div>
+                    <div className="text-[11px] font-semibold text-gray-200">Sat 9 AM – 2:30 PM</div>
+                    <div className="text-[10px] text-gray-400">Closed Sunday</div>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
@@ -424,7 +465,6 @@ export default function AboutPage() {
                 <span className="px-3 py-1 rounded-md bg-[#E51D24] text-white text-xs font-bold uppercase tracking-wider">
                   PERODUA GENUINE
                 </span>
-                <span className="text-xs font-bold text-gray-500">Daihatsu / Toyota Platform</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-gray-900">
                 Complete Perodua Model Range
@@ -449,7 +489,6 @@ export default function AboutPage() {
                 <span className="px-3 py-1 rounded-md bg-[#111418] text-white text-xs font-bold uppercase tracking-wider">
                   PROTON GENUINE
                 </span>
-                <span className="text-xs font-bold text-gray-500">CamPro / Geely Platform</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-gray-900">
                 Complete Proton Model Range
@@ -476,7 +515,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-wider text-[#E51D24]">
-              20 Years of Milestones
+              Since {FOUNDED_YEAR}
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight mt-1">
               Our Journey in Sri Lanka

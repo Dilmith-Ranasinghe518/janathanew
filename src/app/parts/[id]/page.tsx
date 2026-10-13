@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { PageLoader } from '@/components/Loader';
 
 interface PartDetail {
   _id: string;
@@ -64,8 +65,8 @@ export default function PartDetailPage({
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 flex items-center justify-center min-h-[50vh]">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#E51D24]" />
+      <div className="max-w-7xl mx-auto px-4 py-16">
+        <PageLoader label="Loading part details" />
       </div>
     );
   }
@@ -130,7 +131,7 @@ export default function PartDetailPage({
                 </div>
                 <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200">
                   <ShieldCheck className="w-4 h-4 mx-auto text-[#E51D24] mb-1" />
-                  <span className="font-semibold block">OEM Certified</span>
+                  <span className="font-semibold block">Genuine Certified</span>
                   <span className="text-gray-400 text-[10px]">{part.warranty}</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200">
@@ -143,13 +144,8 @@ export default function PartDetailPage({
 
             {/* Right: Info & Actions */}
             <div className="lg:col-span-7 space-y-6">
-              {/* OEM and Category Bar */}
+              {/* Category Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                {part.partNumber && (
-                  <span className="font-mono text-xs font-bold px-3 py-1 bg-red-50 text-[#E51D24] rounded-lg border border-red-200">
-                    OEM Part #: {part.partNumber}
-                  </span>
-                )}
                 <span className="text-xs font-semibold text-gray-500">
                   Category: <strong className="text-gray-800">{part.category}</strong>
                 </span>
@@ -166,7 +162,7 @@ export default function PartDetailPage({
                   <span className="text-xs text-gray-500 block">Stock & Verification</span>
                   <span className="text-sm font-bold text-gray-900 flex items-center gap-1.5 mt-0.5">
                     <ShieldCheck className="w-4 h-4 text-[#E51D24]" />
-                    Factory Verified OEM Part
+                    Factory Verified Genuine Part
                   </span>
                 </div>
 
@@ -221,7 +217,7 @@ export default function PartDetailPage({
                 {/* Primary: Direct WhatsApp Inquiry */}
                 <a
                   href={`https://wa.me/94761321950?text=${encodeURIComponent(
-                    `Hi Janatha Motors, I would like to inquire about ${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''} (Brand: ${part.brand}). Is this available for delivery?`
+                    `Hi Janatha Motors, I would like to inquire about ${part.name} (Brand: ${part.brand}). Is this available for delivery?`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -264,15 +260,22 @@ export default function PartDetailPage({
                 Technical Specifications & Fitment
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {Object.entries(specs).map(([key, value]) => (
-                  <div
-                    key={key}
-                    className="flex justify-between p-3 rounded-lg bg-gray-50 border border-gray-200 text-xs"
-                  >
-                    <span className="font-semibold text-gray-600">{key}</span>
-                    <span className="font-mono font-bold text-gray-900">{value}</span>
-                  </div>
-                ))}
+                {Object.entries(specs)
+                  .filter(
+                    ([key]) =>
+                      !key.toLowerCase().includes('oem') &&
+                      !key.toLowerCase().includes('part code') &&
+                      !key.toLowerCase().includes('part number')
+                  )
+                  .map(([key, value]) => (
+                    <div
+                      key={key}
+                      className="flex justify-between p-3 rounded-lg bg-gray-50 border border-gray-200 text-xs"
+                    >
+                      <span className="font-semibold text-gray-600">{key}</span>
+                      <span className="font-mono font-bold text-gray-900">{value}</span>
+                    </div>
+                  ))}
               </div>
             </div>
           )}
@@ -299,17 +302,13 @@ export default function PartDetailPage({
                     />
                   </div>
                   <div>
-                    {rel.partNumber ? (
-                      <span className="text-[10px] font-mono text-gray-400">OEM: {rel.partNumber}</span>
-                    ) : (
-                      <span className="text-[10px] font-mono text-gray-400">Genuine Part</span>
-                    )}
+                    <span className="text-[10px] font-medium text-gray-400">{rel.category}</span>
                     <h4 className="text-xs font-bold text-gray-900 group-hover:text-[#E51D24] line-clamp-2 mt-0.5">
                       {rel.name}
                     </h4>
                   </div>
                   <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-gray-600">OEM Genuine</span>
+                    <span className="text-xs font-semibold text-gray-600">100% Genuine</span>
                     <span className="text-[11px] font-bold text-[#E51D24]">View & Inquire →</span>
                   </div>
                 </Link>
@@ -322,7 +321,7 @@ export default function PartDetailPage({
       <QuickInquiryModal
         isOpen={inquiryModalOpen}
         onClose={() => setInquiryModalOpen(false)}
-        initialPart={`${part.name}${part.partNumber ? ` (OEM: ${part.partNumber})` : ''}`}
+        initialPart={part.name}
         initialMake={part.brand}
         initialModel={part.vehicleModels[0] || 'Axia'}
       />

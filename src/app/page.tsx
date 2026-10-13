@@ -6,6 +6,7 @@ import { BrandTicker } from '@/components/BrandTicker';
 import { ShopByModel } from '@/components/ShopByModel';
 import { JanathaStandard } from '@/components/JanathaStandard';
 import { FeaturedParts } from '@/components/FeaturedParts';
+import { Testimonials } from '@/components/Testimonials';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 import { PhoneCall, ShieldCheck, Zap, MapPin } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
@@ -102,6 +103,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 7. Customer Testimonials */}
+      <Testimonials />
 
       {/* Quick Inquiry Modal */}
       <QuickInquiryModal

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { MessageSquare, X, CheckCircle2, Phone, Search, Car, HelpCircle } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { WheelSpinner } from './Loader';
 
 export const QuickInquiryModal: React.FC<{
   isOpen: boolean;
@@ -67,9 +68,9 @@ export const QuickInquiryModal: React.FC<{
           <div className="flex items-center gap-2">
             <Search className="w-5 h-5 text-[#E51D24] flex-shrink-0" />
             <div>
-              <h3 className="text-sm font-bold">OEM Part & Chassis Finder</h3>
+              <h3 className="text-sm font-bold">Part & Chassis Finder</h3>
               <p className="text-[10px] sm:text-[11px] text-gray-400">
-                Can&apos;t find your part? Let our master technicians check the OEM catalogue.
+                Can&apos;t find your part? Let our master technicians check the parts catalogue.
               </p>
             </div>
           </div>
@@ -208,8 +209,9 @@ export const QuickInquiryModal: React.FC<{
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 shadow-md active:scale-98"
+              className="w-full py-3.5 rounded-xl bg-[#E51D24] hover:bg-[#C8141A] text-white text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 shadow-md active:scale-98 flex items-center justify-center gap-2"
             >
+              {loading && <WheelSpinner size={16} className="text-white" />}
               {loading ? 'Submitting...' : 'Send Inquiry to Janatha Motors'}
             </button>
           </form>

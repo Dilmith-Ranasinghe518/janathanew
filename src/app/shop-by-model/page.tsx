@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { PageLoader } from '@/components/Loader';
 import { Car, ChevronRight, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
 
 interface VehicleModelData {
@@ -67,7 +68,7 @@ export default function ShopByModelPage() {
                 Select Your Vehicle Model
               </h1>
               <p className="text-sm text-gray-600 mt-1 max-w-2xl">
-                Browse precision-engineered genuine OEM spare parts guaranteed to fit your exact vehicle generation and chassis.
+                Genuine spare parts matched to your exact vehicle.
               </p>
             </div>
 
@@ -91,11 +92,10 @@ export default function ShopByModelPage() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-64 bg-gray-200 animate-pulse rounded-2xl" />
-            ))}
-          </div>
+          <PageLoader
+            label="Loading vehicle models"
+            className="min-h-[420px] bg-white rounded-2xl border border-gray-200"
+          />
         ) : (
           <div className="space-y-12">
             {/* PERODUA SECTION */}
@@ -106,9 +106,6 @@ export default function ShopByModelPage() {
                   <h2 className="text-xl sm:text-2xl font-black text-gray-900">
                     Perodua Vehicles
                   </h2>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-red-50 text-[#E51D24] font-bold border border-red-200">
-                    100% Genuine Daihatsu / Perodua OEM
-                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -128,11 +125,6 @@ export default function ShopByModelPage() {
                           <div className="absolute top-2 left-2">
                             <span className="px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-[10px] font-bold text-white uppercase">
                               {model.brand}
-                            </span>
-                          </div>
-                          <div className="absolute bottom-2 right-2">
-                            <span className="px-2.5 py-1 rounded bg-[#E51D24] text-white text-[11px] font-bold shadow-sm">
-                              {model.actualPartsCount}+ Parts
                             </span>
                           </div>
                         </div>
@@ -166,9 +158,6 @@ export default function ShopByModelPage() {
                   <h2 className="text-xl sm:text-2xl font-black text-gray-900">
                     Proton Vehicles
                   </h2>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0F2C59] font-bold border border-blue-200">
-                    CamPro & Mitsubishi Platforms
-                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -188,11 +177,6 @@ export default function ShopByModelPage() {
                           <div className="absolute top-2 left-2">
                             <span className="px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-[10px] font-bold text-white uppercase">
                               {model.brand}
-                            </span>
-                          </div>
-                          <div className="absolute bottom-2 right-2">
-                            <span className="px-2.5 py-1 rounded bg-[#0F2C59] text-white text-[11px] font-bold shadow-sm">
-                              {model.actualPartsCount}+ Parts
                             </span>
                           </div>
                         </div>
