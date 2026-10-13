@@ -38,6 +38,8 @@ import {
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { CustomConfirmDialog } from '@/components/CustomConfirmDialog';
 import { PageLoader, WheelSpinner } from '@/components/Loader';
+import { RecaptchaNotice } from '@/components/Recaptcha';
+import { getRecaptchaToken } from '@/lib/recaptchaClient';
 
 interface PartItem {
   _id: string;
@@ -261,12 +263,14 @@ export default function ManagementPortalPage() {
     setLoginError('');
 
     try {
+      const recaptchaToken = await getRecaptchaToken('portal_login');
       const res = await fetch('/api/auth/portal-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           username: loginUsername,
           password: loginPassword,
+          recaptchaToken,
         }),
       });
 
@@ -845,6 +849,7 @@ export default function ManagementPortalPage() {
                 </>
               )}
             </button>
+            <RecaptchaNotice className="text-center !text-gray-500" />
           </form>
 
           {/* Footer Back Link */}

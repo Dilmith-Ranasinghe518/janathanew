@@ -32,6 +32,20 @@ export default function PrivacyPolicyPage() {
         <p>
           All order records are securely stored within our encrypted database with access restricted to authorized Janatha Motors sales and fulfillment personnel.
         </p>
+        <h2 className="text-base font-bold text-gray-900 pt-2">4. Analytics &amp; Spam Protection</h2>
+        <p>
+          We use Google Analytics to understand how visitors use our website, and Google reCAPTCHA to protect our inquiry
+          and login forms from spam and abuse. These services may collect device and usage information and are subject
+          to the Google{' '}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#E51D24] underline">
+            Privacy Policy
+          </a>{' '}
+          and{' '}
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="text-[#E51D24] underline">
+            Terms of Service
+          </a>
+          .
+        </p>
       </div>
     </div>
   );

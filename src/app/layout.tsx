@@ -4,6 +4,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { FloatingWhatsApp } from '@/components/QuickInquiryModal';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import { RecaptchaScript } from '@/components/Recaptcha';
 import {
   DEFAULT_DESCRIPTION,
   LEGAL_NAME,
@@ -84,6 +85,7 @@ export default function RootLayout({
         <Footer />
         <FloatingWhatsApp />
         <GoogleAnalytics />
+        <RecaptchaScript />
       </body>
     </html>
   );

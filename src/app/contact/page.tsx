@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { WheelSpinner } from '@/components/Loader';
+import { RecaptchaNotice } from '@/components/Recaptcha';
+import { getRecaptchaToken } from '@/lib/recaptchaClient';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -42,10 +44,11 @@ export default function ContactPage() {
     setError('');
 
     try {
+      const recaptchaToken = await getRecaptchaToken('inquiry');
       const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptchaToken }),
       });
       const data = await res.json();
       if (data.success) {
@@ -452,6 +455,7 @@ export default function ContactPage() {
                     {loading && <WheelSpinner size={18} className="text-white" />}
                     {loading ? 'Submitting...' : 'Submit Part Inquiry to Janatha Motors'}
                   </button>
+                  <RecaptchaNotice className="text-center" />
                 </form>
               )}
             </div>

@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { MessageSquare, X, CheckCircle2, Phone, Search, Car, HelpCircle } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WheelSpinner } from './Loader';
+import { RecaptchaNotice } from './Recaptcha';
+import { getRecaptchaToken } from '@/lib/recaptchaClient';
 
 export const QuickInquiryModal: React.FC<{
   isOpen: boolean;
@@ -36,25 +38,31 @@ export const QuickInquiryModal: React.FC<{
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
 
     try {
+      const recaptchaToken = await getRecaptchaToken('inquiry');
       const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptchaToken }),
       });
       const data = await res.json();
       if (data.success) {
         setSubmitted(true);
+      } else {
+        setError(data.error || 'Failed to send inquiry. Please try again or contact us on WhatsApp.');
       }
     } catch (err) {
       console.error('Inquiry submission error', err);
+      setError('Something went wrong. Please try again or contact us on WhatsApp.');
     } finally {
       setLoading(false);
     }
@@ -214,6 +222,12 @@ export const QuickInquiryModal: React.FC<{
               {loading && <WheelSpinner size={16} className="text-white" />}
               {loading ? 'Submitting...' : 'Send Inquiry to Janatha Motors'}
             </button>
+            {error && (
+              <p role="alert" className="text-xs font-semibold text-[#E51D24] text-center">
+                {error}
+              </p>
+            )}
+            <RecaptchaNotice className="text-center" />
           </form>
         )}
       </div>

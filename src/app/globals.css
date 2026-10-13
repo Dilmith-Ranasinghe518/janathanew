@@ -146,3 +146,9 @@
     animation-duration: 2.5s;
   }
 }
+
+/* reCAPTCHA v3: hide the floating badge (it overlaps the WhatsApp button).
+   Allowed by Google because each protected form shows the reCAPTCHA notice text. */
+.grecaptcha-badge {
+  visibility: hidden !important;
+}
