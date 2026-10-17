@@ -276,6 +276,7 @@ export default function AboutPage() {
                     name: 'Late Mr. Nelson Perera',
                     note: `Founded Janatha Motors in ${FOUNDED_YEAR}`,
                     initials: 'NP',
+                    image: '/images/leadership/nelson-perera.jpg',
                   },
                   {
                     role: 'Managing Director',
