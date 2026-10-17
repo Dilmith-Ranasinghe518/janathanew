@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ShieldCheck,
   Award,
@@ -281,15 +282,28 @@ export default function AboutPage() {
                     name: 'Mr. Thushara Perera',
                     note: 'Leading Janatha Motors today',
                     initials: 'TP',
+                    image: '/images/leadership/thushara-perera.jpg',
                   },
                 ].map((person) => (
                   <div
                     key={person.role}
                     className="flex items-center gap-3.5 p-4 rounded-2xl bg-gray-50 border border-gray-200"
                   >
-                    <span className="w-12 h-12 rounded-full bg-gradient-to-br from-[#E51D24] to-[#B3141A] text-white text-sm font-black flex items-center justify-center flex-shrink-0 shadow-md shadow-red-900/20">
-                      {person.initials}
-                    </span>
+                    {person.image ? (
+                      <div className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-[#E51D24]/20 shadow-md shadow-red-900/10">
+                        <Image
+                          src={person.image}
+                          alt={person.name}
+                          fill
+                          className="object-cover object-top"
+                          sizes="48px"
+                        />
+                      </div>
+                    ) : (
+                      <span className="w-12 h-12 rounded-full bg-gradient-to-br from-[#E51D24] to-[#B3141A] text-white text-sm font-black flex items-center justify-center flex-shrink-0 shadow-md shadow-red-900/20">
+                        {person.initials}
+                      </span>
+                    )}
                     <div className="min-w-0">
                       <div className="text-[10px] font-bold uppercase tracking-wider text-[#E51D24]">
                         {person.role}

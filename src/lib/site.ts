@@ -94,7 +94,7 @@ export function organizationJsonLd() {
         logo: absoluteUrl('/logo.png'),
         foundingDate: String(FOUNDED_YEAR),
         founder: { '@type': 'Person', name: 'Nelson Perera' },
-        employee: { '@type': 'Person', name: 'Thushara Perera', jobTitle: 'Managing Director' },
+        employee: { '@type': 'Person', name: 'Thushara Perera', jobTitle: 'Managing Director', image: absoluteUrl('/images/leadership/thushara-perera.jpg') },
         telephone: PHONE,
         sameAs: SOCIAL_PROFILES,
         contactPoint: [
