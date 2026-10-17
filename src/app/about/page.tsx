@@ -269,7 +269,7 @@ export default function AboutPage() {
               </div>
 
               {/* Leadership */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 pt-6">
                 {[
                   {
                     role: 'Founder',
@@ -287,29 +287,33 @@ export default function AboutPage() {
                 ].map((person) => (
                   <div
                     key={person.role}
-                    className="flex items-center gap-3.5 p-4 rounded-2xl bg-gray-50 border border-gray-200"
+                    className="flex items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-gray-50/90 border border-gray-200/90 shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-200"
                   >
                     {person.image ? (
-                      <div className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-[#E51D24]/20 shadow-md shadow-red-900/10">
+                      <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-[#E51D24]/20 shadow-md shadow-red-900/10">
                         <Image
                           src={person.image}
                           alt={person.name}
                           fill
-                          className="object-cover object-top"
-                          sizes="48px"
+                          className="object-cover object-top scale-105"
+                          sizes="(max-width: 640px) 64px, 80px"
                         />
                       </div>
                     ) : (
-                      <span className="w-12 h-12 rounded-full bg-gradient-to-br from-[#E51D24] to-[#B3141A] text-white text-sm font-black flex items-center justify-center flex-shrink-0 shadow-md shadow-red-900/20">
+                      <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#E51D24] to-[#B3141A] text-white text-lg sm:text-xl font-black flex items-center justify-center flex-shrink-0 shadow-md shadow-red-900/20">
                         {person.initials}
                       </span>
                     )}
                     <div className="min-w-0">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#E51D24]">
+                      <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#E51D24]">
                         {person.role}
                       </div>
-                      <div className="text-sm font-bold text-gray-900">{person.name}</div>
-                      <div className="text-[11px] text-gray-500">{person.note}</div>
+                      <div className="text-base sm:text-lg font-bold text-gray-900 tracking-tight leading-snug">
+                        {person.name}
+                      </div>
+                      <div className="text-xs sm:text-[13px] text-gray-500 mt-0.5 leading-snug">
+                        {person.note}
+                      </div>
                     </div>
                   </div>
                 ))}
