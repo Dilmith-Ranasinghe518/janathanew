@@ -40,6 +40,7 @@ import { CustomConfirmDialog } from '@/components/CustomConfirmDialog';
 import { PageLoader, WheelSpinner } from '@/components/Loader';
 import { RecaptchaNotice } from '@/components/Recaptcha';
 import { getRecaptchaToken } from '@/lib/recaptchaClient';
+import { formatLkDateTime } from '@/lib/datetime';
 
 interface PartItem {
   _id: string;
@@ -1082,7 +1083,7 @@ export default function ManagementPortalPage() {
                           <strong className="text-white font-bold">{inq.name}</strong>
                           <span className="text-gray-400 font-mono">📱 {inq.phone}</span>
                           <span className="text-gray-500 font-mono text-[10px]">
-                            {new Date(inq.createdAt).toLocaleDateString()}
+                            {formatLkDateTime(inq.createdAt)}
                           </span>
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${
@@ -1529,7 +1530,7 @@ export default function ManagementPortalPage() {
                         <strong className="text-sm font-bold text-white">{inq.name}</strong>
                         <span className="text-gray-400 font-mono">📱 {inq.phone}</span>
                         <span className="text-gray-500 font-mono text-[10px]">
-                          {new Date(inq.createdAt).toLocaleDateString()}
+                          {formatLkDateTime(inq.createdAt)}
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${

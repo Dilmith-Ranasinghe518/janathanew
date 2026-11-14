@@ -10,6 +10,7 @@ const quickLinks = [
   { href: '/about', label: 'About Us' },
   { href: '/shop-by-model', label: 'Shop by Model' },
   { href: '/parts', label: 'Parts Catalog' },
+  { href: '/tracking', label: 'Track Your Order' },
   { href: '/contact', label: 'Contact Stores' },
 ];
 

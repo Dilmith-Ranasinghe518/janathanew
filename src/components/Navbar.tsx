@@ -16,6 +16,7 @@ import {
   MapPin,
   Clock,
   ChevronRight,
+  PackageSearch,
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -80,6 +81,14 @@ export const Navbar: React.FC = () => {
 
           {/* Right side contact links */}
           <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0 ml-auto">
+            <Link
+              href="/tracking"
+              className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-gray-200 hover:text-white transition-colors"
+            >
+              <PackageSearch className="w-3.5 h-3.5 text-[#E51D24]" />
+              <span>Track Order</span>
+            </Link>
+
             <a
               href="tel:+94713190234"
               className="hidden sm:flex items-center gap-1 hover:text-white transition-colors"
