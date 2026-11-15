@@ -174,7 +174,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-1.5 text-gray-400 relative z-30 pointer-events-auto">
             <span>Developed by</span>
             <a
-              href="https://calcify-int.vercel.app/"
+              href="https://calcifyint.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-300 hover:text-[#E51D24] font-semibold underline decoration-gray-600 hover:decoration-[#E51D24] transition-colors inline-block py-1 px-1 cursor-pointer"
