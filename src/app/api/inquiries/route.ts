@@ -84,19 +84,21 @@ export async function POST(request: NextRequest) {
     await connectToDatabase();
     const created = await Inquiry.create({ ...clean, status: 'new' });
 
-    after(async () => {
-      await sendInquiryNotification({
-        id: String(created._id),
-        name: clean.name!,
-        phone: clean.phone!,
-        vehicleMake: clean.vehicleMake!,
-        vehicleModel: clean.vehicleModel!,
-        year: clean.year,
-        partRequired: clean.partRequired!,
-        chassisNumber: clean.chassisNumber,
-        message: clean.message,
+    if (process.env.INQUIRY_EMAIL_ENABLED === 'true') {
+      after(async () => {
+        await sendInquiryNotification({
+          id: String(created._id),
+          name: clean.name!,
+          phone: clean.phone!,
+          vehicleMake: clean.vehicleMake!,
+          vehicleModel: clean.vehicleModel!,
+          year: clean.year,
+          partRequired: clean.partRequired!,
+          chassisNumber: clean.chassisNumber,
+          message: clean.message,
+        });
       });
-    });
+    }
 
     return NextResponse.json(
       { success: true, message: 'Inquiry received. Our technical team will reach out shortly.' },

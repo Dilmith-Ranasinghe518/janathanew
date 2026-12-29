@@ -62,6 +62,10 @@ async function sendWithRetry(
  * and can be overridden with SMTP_HOST / SMTP_PORT / SMTP_SECURE / SMTP_FROM_EMAIL.
  */
 export async function sendInquiryNotification(payload: InquiryEmailPayload): Promise<boolean> {
+  if (process.env.INQUIRY_EMAIL_ENABLED !== 'true') {
+    return false;
+  }
+
   const smtpPass = process.env.SMTP_PASS?.trim();
   const smtpUser = process.env.SMTP_USER?.trim() || DEFAULT_RECIPIENT;
   const smtpHost = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com';
