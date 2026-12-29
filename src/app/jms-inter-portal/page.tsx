@@ -828,13 +828,6 @@ export default function ManagementPortalPage() {
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-gray-900/80 border border-gray-800 text-[11px] text-gray-400 flex items-center justify-between">
-              <span className="font-mono">Default Credentials:</span>
-              <span className="font-mono text-gray-200 bg-gray-800 px-2 py-0.5 rounded">
-                admin / janatha2024
-              </span>
-            </div>
-
             <button
               type="submit"
               disabled={loginLoading}
