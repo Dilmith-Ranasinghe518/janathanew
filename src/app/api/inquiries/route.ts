@@ -1,9 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/auth';
+import { sendInquiryNotification } from '@/lib/email';
 import { rateLimit } from '@/lib/rateLimit';
 import { RECAPTCHA_FAILED_MESSAGE, getClientIp, verifyRecaptcha } from '@/lib/recaptcha';
 import { connectToDatabase } from '@/lib/mongodb';
 import Inquiry from '@/models/Inquiry';
+
+export const maxDuration = 60;
 
 export async function GET(request: NextRequest) {
   try {
@@ -79,7 +82,21 @@ export async function POST(request: NextRequest) {
     }
 
     await connectToDatabase();
-    await Inquiry.create({ ...clean, status: 'new' });
+    const created = await Inquiry.create({ ...clean, status: 'new' });
+
+    after(async () => {
+      await sendInquiryNotification({
+        id: String(created._id),
+        name: clean.name!,
+        phone: clean.phone!,
+        vehicleMake: clean.vehicleMake!,
+        vehicleModel: clean.vehicleModel!,
+        year: clean.year,
+        partRequired: clean.partRequired!,
+        chassisNumber: clean.chassisNumber,
+        message: clean.message,
+      });
+    });
 
     return NextResponse.json(
       { success: true, message: 'Inquiry received. Our technical team will reach out shortly.' },
