@@ -25,9 +25,11 @@ export interface PartItem {
   isVisible?: boolean;
 }
 
-export const FeaturedParts: React.FC = () => {
-  const [parts, setParts] = useState<PartItem[]>([]);
-  const [loading, setLoading] = useState(true);
+export const FeaturedParts: React.FC<{ initialParts?: PartItem[] }> = ({
+  initialParts,
+}) => {
+  const [parts, setParts] = useState<PartItem[]>(initialParts ?? []);
+  const [loading, setLoading] = useState(!initialParts);
   const [activeTab, setActiveTab] = useState<'all' | 'Perodua' | 'Proton'>('all');
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [selectedPartForInquiry, setSelectedPartForInquiry] = useState<PartItem | null>(null);

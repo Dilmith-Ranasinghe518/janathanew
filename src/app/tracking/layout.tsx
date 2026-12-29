@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/site';
+import { breadcrumbSchema, jsonLdString, pageMetadata } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Track Your Order',
@@ -8,6 +8,16 @@ export const metadata: Metadata = pageMetadata({
   path: '/tracking',
 });
 
+const breadcrumbs = breadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Track Your Order', path: '/tracking' },
+]);
+
 export default function TrackingLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
+      {children}
+    </>
+  );
 }

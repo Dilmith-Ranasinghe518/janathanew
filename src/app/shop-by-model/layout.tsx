@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/site';
+import { breadcrumbSchema, jsonLdString, pageMetadata } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Shop Spare Parts by Vehicle Model',
@@ -8,6 +8,16 @@ export const metadata: Metadata = pageMetadata({
   path: '/shop-by-model',
 });
 
+const breadcrumbs = breadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Shop by Model', path: '/shop-by-model' },
+]);
+
 export default function ShopByModelLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
+      {children}
+    </>
+  );
 }

@@ -1,7 +1,7 @@
 // Central business details used for SEO metadata, structured data, sitemap and robots.
 
-// Set NEXT_PUBLIC_SITE_URL to the live domain (e.g. https://www.example.lk) in production.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+// Set NEXT_PUBLIC_SITE_URL to override the canonical origin in preview/staging.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.janathamotors.com').replace(/\/$/, '');
 
 export const SITE_NAME = 'Janatha Motors';
 export const LEGAL_NAME = 'Janatha Motors (Pvt) Ltd';
@@ -24,11 +24,36 @@ export const BRANCHES = [
     id: 'panchikawatta',
     name: 'Janatha Motors – Panchikawatta (Main Store)',
     streetAddress: 'Federal Motors Bldg, 153 1/4, 1st Floor, No. 155 Panchikawatta Road',
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=Janatha+Motors+155+Panchikawatta+Road+Colombo+10',
   },
   {
     id: 'mohideen-masjid',
     name: 'Janatha Motors – Mohideen Masjid Road',
     streetAddress: 'No. 225, 25 Mohideen Masjid Road',
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=225+Mohideen+Masjid+Road+Colombo+10',
+  },
+];
+
+export const HOME_FAQS = [
+  {
+    question: 'Which vehicle brands and models does Janatha Motors supply spare parts for?',
+    answer:
+      'Janatha Motors specializes in genuine spare parts for Perodua (Axia, Bezza, Viva, Viva Elite, Kelisa, Kenari, Myvi, Ativa, Aruz), Proton (Saga, Wira, Gen 2, Persona), and Daihatsu models in Sri Lanka.',
+  },
+  {
+    question: 'Where are Janatha Motors branches located and what are your opening hours?',
+    answer:
+      'We operate two physical stores in Colombo 10: Federal Motors Bldg, 153 1/4, 1st Floor, No. 155 Panchikawatta Road (Main Store) and No. 225, 25 Mohideen Masjid Road. Open Monday–Friday 9:00 AM–5:00 PM and Saturday 9:00 AM–2:30 PM.',
+  },
+  {
+    question: 'How do you verify that a spare part fits my exact car?',
+    answer:
+      'Share your vehicle model, year, or chassis number via WhatsApp (+94 76 132 1950) or our online Part Inquiry form. Our Panchikawatta counter specialists cross-verify compatibility with official EPC diagrams before dispatch.',
+  },
+  {
+    question: 'Do you deliver genuine spare parts outside Colombo?',
+    answer:
+      'Yes. We offer island-wide door-to-door courier delivery across all 25 districts in Sri Lanka via Prompt Xpress, with order tracking available online at /tracking.',
   },
 ];
 
@@ -97,6 +122,13 @@ export function organizationJsonLd() {
         employee: { '@type': 'Person', name: 'Thushara Perera', jobTitle: 'Managing Director', image: absoluteUrl('/images/leadership/thushara-perera.jpg') },
         telephone: PHONE,
         sameAs: SOCIAL_PROFILES,
+        knowsAbout: [
+          'Perodua Spare Parts',
+          'Proton Spare Parts',
+          'Daihatsu Spare Parts',
+          'Genuine Automotive Spare Parts Sri Lanka',
+          'Island-Wide Auto Parts Courier Delivery',
+        ],
         contactPoint: [
           { '@type': 'ContactPoint', telephone: PHONE, contactType: 'sales', areaServed: 'LK', availableLanguage: ['en', 'si', 'ta'] },
           { '@type': 'ContactPoint', telephone: WHATSAPP, contactType: 'customer support', areaServed: 'LK' },
@@ -110,8 +142,14 @@ export function organizationJsonLd() {
         url: SITE_URL,
         image: absoluteUrl('/logo.png'),
         telephone: PHONE,
+        priceRange: '$$',
+        hasMap: branch.hasMap,
         address: address(branch.streetAddress),
-        areaServed: { '@type': 'Country', name: 'Sri Lanka' },
+        areaServed: [
+          { '@type': 'City', name: 'Colombo' },
+          { '@type': 'AdministrativeArea', name: 'Western Province' },
+          { '@type': 'Country', name: 'Sri Lanka' },
+        ],
         openingHoursSpecification,
       })),
       {
@@ -148,6 +186,34 @@ interface PageMetaInput {
  * Per-page metadata with its own canonical URL and social preview text.
  * Every route sets this so pages never inherit the home page's canonical URL.
  */
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function faqSchema(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  };
+}
+
 export function pageMetadata({ title, description, path }: PageMetaInput) {
   return {
     title,

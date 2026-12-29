@@ -55,7 +55,16 @@ export default async function PartLayout({ params, children }: Props) {
             category: part.category,
             brand: { '@type': 'Brand', name: part.brand },
             url: absoluteUrl(`/parts/${part.id}`),
-            seller: { '@type': 'Organization', name: SITE_NAME },
+            itemCondition: 'https://schema.org/NewCondition',
+            offers: {
+              '@type': 'Offer',
+              url: absoluteUrl(`/parts/${part.id}`),
+              availability:
+                part.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+              itemCondition: 'https://schema.org/NewCondition',
+              areaServed: { '@type': 'Country', name: 'Sri Lanka' },
+              seller: { '@type': 'Organization', name: SITE_NAME },
+            },
             isAccessoryOrSparePartFor: part.vehicleModels.map((model) => ({
               '@type': 'Vehicle',
               name: `${part.brand} ${model}`,

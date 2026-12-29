@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/site';
+import { breadcrumbSchema, jsonLdString, pageMetadata } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Contact Our Colombo 10 Stores',
@@ -8,6 +8,16 @@ export const metadata: Metadata = pageMetadata({
   path: '/contact',
 });
 
+const breadcrumbs = breadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Contact Our Colombo 10 Stores', path: '/contact' },
+]);
+
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
+      {children}
+    </>
+  );
 }
