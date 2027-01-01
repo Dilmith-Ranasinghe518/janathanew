@@ -1,8 +1,6 @@
-'use client';
-
 // Browser helper: gets a reCAPTCHA v3 token for an action. Returns '' when reCAPTCHA isn't configured.
 
-const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+import { RECAPTCHA_SITE_KEY as SITE_KEY } from '@/lib/config';
 
 interface GreCaptcha {
   ready: (cb: () => void) => void;

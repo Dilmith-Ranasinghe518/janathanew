@@ -1,8 +1,6 @@
-'use client';
-
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from '@/components/Link';
+import Image from '@/components/Image';
 import { ArrowRight, Car } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -53,7 +51,7 @@ export const Hero: React.FC = () => {
               <Image
                 src={slide.src}
                 alt=""
-                fill
+                widths={[828, 1920]}
                 sizes="100vw"
                 loading={index === 0 ? 'eager' : 'lazy'}
                 className={`object-cover transition-transform duration-[6500ms] ease-linear ${

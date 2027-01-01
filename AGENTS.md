@@ -1,9 +1,10 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Janatha Motors website
 
-## This is NOT the Next.js you know
+Laravel 13 + MySQL, with React pages built by Vite. See README.md for the layout and deployment.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- The server runs PHP 8.3 with `proc_open` disabled and no Node.js. Don't use newer PHP features, and commit `public/build` and `resources/prerendered` after `npm run build`.
+- Record IDs are 24-character strings carried over from MongoDB, and public links use them. Keep them.
+- Migrations must only add to the live database; never drop or rewrite data.
+- Some image columns hold embedded `data:` images. Lists must use `withoutImageData()`, and the API exposes them as `/media/...` URLs.
+- Read settings through `config()`, not `env()`: the live site caches its config.
+- Run `php artisan test` before finishing.

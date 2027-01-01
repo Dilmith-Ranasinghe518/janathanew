@@ -1,8 +1,6 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from '@/components/Link';
+import { getPathname } from '@/lib/navigation';
 import { Logo } from './Logo';
 import {
   Menu,
@@ -21,7 +19,7 @@ import {
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Navbar: React.FC = () => {
-  const pathname = usePathname();
+  const pathname = getPathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 

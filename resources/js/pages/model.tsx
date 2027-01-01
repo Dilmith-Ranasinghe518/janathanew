@@ -1,110 +1,24 @@
 import React from 'react';
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import Link from '@/components/Link';
 import { ArrowRight, Car, PhoneCall, ShieldCheck, Truck } from 'lucide-react';
-import { HomeFaq } from '@/components/HomeFaq';
+import { HomeFaq, type FaqEntry } from '@/components/HomeFaq';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { getPublicModelBySlug, getPublicModels } from '@/lib/seoParts';
-import {
-  DEFAULT_OG_IMAGE,
-  SITE_NAME,
-  absoluteUrl,
-  breadcrumbSchema,
-  faqSchema,
-  jsonLdString,
-  pageMetadata,
-} from '@/lib/site';
+import { SITE_NAME } from '@/lib/site';
+import type { PublicModelItem, PublicPartCard } from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
-
-type Props = { params: Promise<{ slug: string }> };
-
-function buildModelFaqs(brand: string, name: string, years: string) {
-  return [
-    {
-      question: `Are ${brand} ${name} spare parts at Janatha Motors 100% genuine?`,
-      answer: `Yes. Janatha Motors supplies genuine factory-imported ${brand} ${name} (${years}) components with manufacturer serial verification from our Colombo 10 counters.`,
-    },
-    {
-      question: `How can I verify a part fits my ${brand} ${name} before ordering?`,
-      answer: `Send your ${brand} ${name} chassis number or year via WhatsApp (+94 76 132 1950) or call 071 319 0234. Our Panchikawatta specialists cross-check official EPC diagrams before dispatch.`,
-    },
-    {
-      question: `Do you deliver ${brand} ${name} spare parts outside Colombo?`,
-      answer: `Yes. We dispatch genuine ${brand} ${name} parts island-wide across all 25 districts in Sri Lanka via Prompt Xpress courier with online order tracking.`,
-    },
-  ];
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const result = await getPublicModelBySlug(slug);
-  if (!result) {
-    return { title: 'Model Not Found', robots: { index: false, follow: true } };
-  }
-
-  const { model, parts } = result;
-  const title = `${model.brand} ${model.name} Spare Parts in Sri Lanka`;
-  const description = `Shop genuine ${model.brand} ${model.name} (${model.generationYears}) spare parts at Janatha Motors, Panchikawatta, Colombo 10. ${parts.length > 0 ? `${parts.length}+ verified parts` : 'Full range'} with island-wide courier delivery.`;
-  const base = pageMetadata({ title, description, path: `/models/${model.slug}` });
-  const ogImage = model.image ? { url: absoluteUrl(model.image), alt: title } : DEFAULT_OG_IMAGE;
-
-  return {
-    ...base,
-    keywords: [
-      `${model.brand} ${model.name} spare parts Sri Lanka`,
-      `${model.name} genuine parts Colombo`,
-      `${model.name} parts Panchikawatta`,
-      `Janatha Motors ${model.name}`,
-    ],
-    openGraph: { ...base.openGraph, images: [ogImage] },
-    twitter: { ...base.twitter, images: [ogImage.url] },
-  };
-}
-
-export default async function ModelDetailPage({ params }: Props) {
-  const { slug } = await params;
-  const result = await getPublicModelBySlug(slug);
-  if (!result) notFound();
-
-  const { model, parts } = result;
-  const faqs = buildModelFaqs(model.brand, model.name, model.generationYears);
-  const url = absoluteUrl(`/models/${model.slug}`);
+export default function ModelPage({
+  model,
+  parts,
+  faqs,
+}: {
+  model: PublicModelItem;
+  parts: PublicPartCard[];
+  faqs: FaqEntry[];
+}) {
   const isPerodua = model.brand === 'Perodua';
-
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'CollectionPage',
-        name: `${model.brand} ${model.name} Genuine Spare Parts`,
-        description: model.description,
-        url,
-        isPartOf: { '@id': `${absoluteUrl('/')}#website` },
-        mainEntity: {
-          '@type': 'ItemList',
-          itemListElement: parts.slice(0, 24).map((p, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            url: absoluteUrl(`/parts/${p._id}`),
-            name: p.name,
-          })),
-        },
-      },
-      breadcrumbSchema([
-        { name: 'Home', path: '/' },
-        { name: 'Shop by Model', path: '/shop-by-model' },
-        { name: `${model.brand} ${model.name}`, path: `/models/${model.slug}` },
-      ]),
-      faqSchema(faqs),
-    ],
-  };
 
   return (
     <div className="w-full bg-[#FAFAFA] min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(schema) }} />
-
       {/* Hero Header */}
       <section className="bg-[#0B0E14] text-white border-b border-gray-800 py-10 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

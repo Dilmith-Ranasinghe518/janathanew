@@ -1,13 +1,11 @@
-'use client';
-
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import Link from '@/components/Link';
+import { getSearchParams } from '@/lib/navigation';
 import { Search, X } from 'lucide-react';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { PageLoader, WheelSpinner } from '@/components/Loader';
-import type { PublicModelItem, PublicPartCard } from '@/lib/seoParts';
+import type { PublicModelItem, PublicPartCard } from '@/lib/types';
 
 const categories = [
   'All Categories',
@@ -27,7 +25,7 @@ function PartsCatalogContent({
   initialParts: PublicPartCard[];
   initialModels: PublicModelItem[];
 }) {
-  const searchParams = useSearchParams();
+  const searchParams = getSearchParams();
   const initialModel = searchParams.get('model') || 'All Models';
   const initialBrand = searchParams.get('brand') || 'All Brands';
 

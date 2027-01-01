@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
 import { MessageSquare, X, CheckCircle2, Phone, Search, Car, HelpCircle } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';

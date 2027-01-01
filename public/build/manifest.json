@@ -1,0 +1,247 @@
+{
+  "_Image-BvL01bNj.js": {
+    "file": "assets/Image-BvL01bNj.js",
+    "name": "Image",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_arrow-right-BOJxG9YC.js": {
+    "file": "assets/arrow-right-BOJxG9YC.js",
+    "name": "arrow-right",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_building-CWuW6zHu.js": {
+    "file": "assets/building-CWuW6zHu.js",
+    "name": "building",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_circle-exclamation-point-BsGk2rnD.js": {
+    "file": "assets/circle-exclamation-point-BsGk2rnD.js",
+    "name": "circle-exclamation-point",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_datetime-CwWMoeSw.js": {
+    "file": "assets/datetime-CwWMoeSw.js",
+    "name": "datetime"
+  },
+  "_external-link-Bu6XY2dY.js": {
+    "file": "assets/external-link-Bu6XY2dY.js",
+    "name": "external-link",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_phone-call-DjqzF4uy.js": {
+    "file": "assets/phone-call-DjqzF4uy.js",
+    "name": "phone-call",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_site-BarvgDGz.js": {
+    "file": "assets/site-BarvgDGz.js",
+    "name": "site",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_star-B2WUdcJG.js": {
+    "file": "assets/star-B2WUdcJG.js",
+    "name": "star",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_truck-BBScrcVY.js": {
+    "file": "assets/truck-BBScrcVY.js",
+    "name": "truck",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_wrench-DtNEKRH1.js": {
+    "file": "assets/wrench-DtNEKRH1.js",
+    "name": "wrench",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-D__qk_7_.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/components/HomeClient.tsx",
+      "resources/js/components/PartsCatalogClient.tsx",
+      "resources/js/components/PartDetailClient.tsx",
+      "resources/js/components/ShopByModelClient.tsx",
+      "resources/js/pages/model.tsx",
+      "resources/js/pages/about.tsx",
+      "resources/js/pages/contact.tsx",
+      "resources/js/pages/tracking.tsx",
+      "resources/js/pages/portal.tsx",
+      "resources/js/pages/legal/privacy-policy.tsx",
+      "resources/js/pages/legal/terms-of-service.tsx",
+      "resources/js/pages/legal/warranty-policy.tsx",
+      "resources/js/pages/not-found.tsx"
+    ],
+    "css": [
+      "assets/app-CyQBUAYG.css"
+    ]
+  },
+  "resources/js/components/HomeClient.tsx": {
+    "file": "assets/HomeClient-BqDM063j.js",
+    "name": "HomeClient",
+    "src": "resources/js/components/HomeClient.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_Image-BvL01bNj.js",
+      "_arrow-right-BOJxG9YC.js",
+      "_truck-BBScrcVY.js",
+      "_star-B2WUdcJG.js",
+      "_site-BarvgDGz.js",
+      "_phone-call-DjqzF4uy.js"
+    ]
+  },
+  "resources/js/components/PartDetailClient.tsx": {
+    "file": "assets/PartDetailClient-DTeFaMt3.js",
+    "name": "PartDetailClient",
+    "src": "resources/js/components/PartDetailClient.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_truck-BBScrcVY.js",
+      "_wrench-DtNEKRH1.js"
+    ]
+  },
+  "resources/js/components/PartsCatalogClient.tsx": {
+    "file": "assets/PartsCatalogClient-POTyzAbf.js",
+    "name": "PartsCatalogClient",
+    "src": "resources/js/components/PartsCatalogClient.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/components/ShopByModelClient.tsx": {
+    "file": "assets/ShopByModelClient-BJWo5zBJ.js",
+    "name": "ShopByModelClient",
+    "src": "resources/js/components/ShopByModelClient.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_arrow-right-BOJxG9YC.js"
+    ]
+  },
+  "resources/js/pages/about.tsx": {
+    "file": "assets/about-DQZ59xpw.js",
+    "name": "about",
+    "src": "resources/js/pages/about.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_Image-BvL01bNj.js",
+      "_truck-BBScrcVY.js",
+      "_wrench-DtNEKRH1.js",
+      "_building-CWuW6zHu.js",
+      "_arrow-right-BOJxG9YC.js"
+    ]
+  },
+  "resources/js/pages/contact.tsx": {
+    "file": "assets/contact-BRky-mYv.js",
+    "name": "contact",
+    "src": "resources/js/pages/contact.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_circle-exclamation-point-BsGk2rnD.js",
+      "_building-CWuW6zHu.js",
+      "_external-link-Bu6XY2dY.js",
+      "_phone-call-DjqzF4uy.js"
+    ]
+  },
+  "resources/js/pages/legal/privacy-policy.tsx": {
+    "file": "assets/privacy-policy-DfwkSRfm.js",
+    "name": "privacy-policy",
+    "src": "resources/js/pages/legal/privacy-policy.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/pages/legal/terms-of-service.tsx": {
+    "file": "assets/terms-of-service-pMKsu_gq.js",
+    "name": "terms-of-service",
+    "src": "resources/js/pages/legal/terms-of-service.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/pages/legal/warranty-policy.tsx": {
+    "file": "assets/warranty-policy-njxrex4x.js",
+    "name": "warranty-policy",
+    "src": "resources/js/pages/legal/warranty-policy.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/pages/model.tsx": {
+    "file": "assets/model-Dl0PKSh5.js",
+    "name": "model",
+    "src": "resources/js/pages/model.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_arrow-right-BOJxG9YC.js",
+      "_phone-call-DjqzF4uy.js",
+      "_truck-BBScrcVY.js",
+      "_site-BarvgDGz.js"
+    ]
+  },
+  "resources/js/pages/not-found.tsx": {
+    "file": "assets/not-found-D_9-YqGI.js",
+    "name": "not-found",
+    "src": "resources/js/pages/not-found.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_wrench-DtNEKRH1.js"
+    ]
+  },
+  "resources/js/pages/portal.tsx": {
+    "file": "assets/portal-C5c_ScDy.js",
+    "name": "portal",
+    "src": "resources/js/pages/portal.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_circle-exclamation-point-BsGk2rnD.js",
+      "_star-B2WUdcJG.js",
+      "_external-link-Bu6XY2dY.js",
+      "_datetime-CwWMoeSw.js"
+    ]
+  },
+  "resources/js/pages/tracking.tsx": {
+    "file": "assets/tracking-DVQJSwjw.js",
+    "name": "tracking",
+    "src": "resources/js/pages/tracking.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_circle-exclamation-point-BsGk2rnD.js",
+      "_truck-BBScrcVY.js",
+      "_datetime-CwWMoeSw.js"
+    ]
+  }
+}

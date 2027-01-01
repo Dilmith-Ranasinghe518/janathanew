@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState } from 'react';
 import { Hero } from '@/components/Hero';
 import { BrandTicker } from '@/components/BrandTicker';
@@ -17,8 +15,8 @@ export default function HomeClient({
   initialParts,
   initialModels,
 }: {
-  initialParts: PartItem[];
-  initialModels: VehicleModelItem[];
+  initialParts?: PartItem[];
+  initialModels?: VehicleModelItem[];
 }) {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
 

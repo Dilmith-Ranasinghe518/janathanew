@@ -1,14 +1,7 @@
 import React from 'react';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/Link';
 import { ArrowLeft, Car, Home, Search, Wrench } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-
-export const metadata: Metadata = {
-  title: 'Page Not Found (404)',
-  description: 'The requested page or spare part could not be found on Janatha Motors.',
-  robots: { index: false, follow: true },
-};
 
 export default function NotFoundPage() {
   return (

@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Janatha Motors website
 
-## Getting Started
+Laravel 13 + MySQL backend, with React pages built by Vite. The built files are committed, so the server needs PHP 8.3+ and Composer but not Node.js.
 
-First, run the development server:
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `routes/web.php`, `routes/api.php` | Every page and API address |
+| `app/Http/Controllers` | Pages, feeds (sitemap, robots, llms.txt) and the API |
+| `app/Support/Seo.php` | Titles, descriptions and structured data |
+| `resources/js` | React pages and components |
+| `public/uploads` | Product and vehicle images |
+
+The admin portal is at `/jms-inter-portal`. Its login comes from `ADMIN_USERNAME` and `ADMIN_PASSWORD` in `.env`.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+composer install && npm install
+php artisan migrate        # needs the MySQL database named in .env
+php artisan serve          # and, in a second terminal: npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `php artisan test` before committing. After changing anything in `resources/js` or `resources/css`, run `npm run build` and commit `public/build` and `resources/prerendered`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## First deployment on Hostinger
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. hPanel → Databases: create a **new** MySQL database for this website. Do not reuse the CRM's.
+2. hPanel → PHP Configuration: PHP 8.3 or newer.
+3. In `public_html`: `git pull`, then `cp .env.example .env` and fill it in.
+4. `bash deploy.sh`
+5. Copy the old data across (below).
 
-## Learn More
+## Later deployments
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git pull && bash deploy.sh
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Images uploaded in the admin portal stay on the server. They are not in git, so include `public/uploads` in backups.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Copying the MongoDB data
 
-## Deploy on Vercel
+```bash
+npm run export:mongo                                   # on your computer; only reads MongoDB
+scp -P 65002 storage/app/private/mongo-export.json USER@HOST:domains/janathamotors.com/public_html/storage/app/private/
+php artisan janatha:import                             # on the server
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The import only adds missing records. It never changes or deletes existing ones, checks every record it adds, and undoes everything if one doesn't match. The export contains customer details: never commit it, and delete it from the server afterwards.

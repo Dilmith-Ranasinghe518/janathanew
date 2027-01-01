@@ -1,13 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
-import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/site';
-
-export const metadata: Metadata = pageMetadata({
-  title: 'Privacy Policy',
-  description: 'How Janatha Motors collects, uses and protects your details when you send a spare part inquiry or order.',
-  path: '/legal/privacy-policy',
-});
+import Link from '@/components/Link';
 
 export default function PrivacyPolicyPage() {
   return (

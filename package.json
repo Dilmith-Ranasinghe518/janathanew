@@ -1,36 +1,29 @@
 {
-  "name": "janathanew",
-  "version": "0.1.0",
+  "name": "janatha-website",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --ssr && node bootstrap/ssr/prerender.js",
+    "images": "node scripts/optimize-images.mjs",
+    "export:mongo": "node --env-file=.env scripts/export-mongo.mjs"
   },
   "dependencies": {
-    "canvas-confetti": "^1.9.4",
-    "clsx": "^2.1.1",
     "lucide-react": "^1.39.0",
-    "mongodb": "^7.6.0",
-    "mongoose": "^9.12.1",
-    "next": "^16.4.6",
-    "nodemailer": "^11.4.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "tailwind-merge": "^3.6.0"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/canvas-confetti": "^1.9.0",
+    "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^20",
-    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "^16.4.6",
-    "tailwindcss": "^4",
-    "tsx": "^4.23.13",
-    "typescript": "^5"
+    "@vitejs/plugin-react": "^6.0.0",
+    "laravel-vite-plugin": "^3.1",
+    "mongodb": "^7.6.0",
+    "sharp": "^0.35.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5",
+    "vite": "^8.0.0"
   }
 }

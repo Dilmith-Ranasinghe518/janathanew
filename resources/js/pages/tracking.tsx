@@ -1,8 +1,6 @@
-'use client';
-
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import Link from '@/components/Link';
+import { getSearchParams } from '@/lib/navigation';
 import {
   CircleAlert,
   CircleCheck,
@@ -61,8 +59,7 @@ function journeyStep(events: TrackingEvent[]): number {
 
 
 function TrackingContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = getSearchParams();
   const initialNo = searchParams.get('no') || '';
 
   const [input, setInput] = useState(initialNo);
@@ -75,7 +72,7 @@ function TrackingContent() {
       const trackingNo = raw.trim().toUpperCase().replace(/\s+/g, '');
       if (!trackingNo) return;
       setLookup({ state: 'loading', trackingNo });
-      router.replace(`/tracking?no=${encodeURIComponent(trackingNo)}`, { scroll: false });
+      window.history.replaceState(null, '', `/tracking?no=${encodeURIComponent(trackingNo)}`);
 
       try {
         const recaptchaToken = await getRecaptchaToken('tracking');
@@ -104,7 +101,7 @@ function TrackingContent() {
         });
       }
     },
-    [router]
+    []
   );
 
   // Shareable links: /tracking?no=SP16745374 searches automatically

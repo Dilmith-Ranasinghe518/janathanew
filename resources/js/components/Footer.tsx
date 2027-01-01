@@ -1,7 +1,5 @@
-'use client';
-
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/Link';
 import { Phone, MapPin, Clock, ChevronRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -37,7 +35,6 @@ export const Footer: React.FC = () => {
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center flex-shrink-0 shadow-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/logo.png" alt="Janatha Motors Logo" className="w-full h-full object-contain" />
               </div>
               <div>
@@ -73,7 +70,6 @@ export const Footer: React.FC = () => {
                 aria-label="Janatha Motors on ikman.lk"
                 className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center hover:bg-white/[0.12] transition-colors"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/logos/ikman.png" alt="" className="w-4 h-4 rounded-xs object-contain" />
               </a>
               <a

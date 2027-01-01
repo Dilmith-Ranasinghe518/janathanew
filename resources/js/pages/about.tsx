@@ -1,8 +1,6 @@
-'use client';
-
 import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from '@/components/Link';
+import Image from '@/components/Image';
 import {
   ShieldCheck,
   Award,
@@ -295,7 +293,7 @@ export default function AboutPage() {
                         <Image
                           src={person.image}
                           alt={person.name}
-                          fill
+                          widths={[160]}
                           className="object-cover object-top scale-105"
                           sizes="(max-width: 640px) 64px, 80px"
                         />

@@ -1,11 +1,9 @@
-'use client';
-
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/Link';
 import { ShieldCheck, Truck, RotateCcw, Tag, Car, Wrench } from 'lucide-react';
 import { QuickInquiryModal } from '@/components/QuickInquiryModal';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import type { PublicPartCard } from '@/lib/seoParts';
+import type { PublicPartCard } from '@/lib/types';
 
 export type PublicPartDetail = PublicPartCard & {
   specifications?: Record<string, string>;

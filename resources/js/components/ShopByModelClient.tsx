@@ -1,9 +1,7 @@
-'use client';
-
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/Link';
 import { ArrowRight } from 'lucide-react';
-import type { PublicModelItem } from '@/lib/seoParts';
+import type { PublicModelItem } from '@/lib/types';
 
 export default function ShopByModelClient({
   initialModels,

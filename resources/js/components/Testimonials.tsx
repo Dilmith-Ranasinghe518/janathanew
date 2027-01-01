@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Quote, Star } from 'lucide-react';
 
@@ -188,7 +186,6 @@ export const Testimonials: React.FC = () => {
 
                 <figcaption className="mt-5 pt-4 border-t border-gray-100 flex items-center gap-3">
                   {item.authorPhoto ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={item.authorPhoto}
                       alt=""
