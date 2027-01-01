@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BillController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PageController;
@@ -16,6 +17,9 @@ foreach (['about', 'contact', 'tracking', 'legal/privacy-policy', 'legal/terms-o
 }
 
 Route::get('media/{kind}/{id}/{index}', MediaController::class)->whereIn('kind', ['parts', 'models'])->where('index', '[0-9]{1,2}');
+
+// Invoice links sent to customers from the CRM
+Route::get('b/{code}', BillController::class)->where('code', '[A-Za-z0-9]{10}');
 
 Route::get('sitemap.xml', [FeedController::class, 'sitemap']);
 Route::get('robots.txt', [FeedController::class, 'robots']);

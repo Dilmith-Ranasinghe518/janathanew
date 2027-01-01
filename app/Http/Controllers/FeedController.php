@@ -48,10 +48,10 @@ class FeedController extends Controller
         $bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended'];
         $allow = ['/', '/parts', '/shop-by-model', '/models/', '/about', '/contact', '/tracking', '/llms.txt'];
         $lines = [
-            'User-Agent: *', 'Allow: /', 'Disallow: /api/', '',
+            'User-Agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /b/', '',
             ...array_map(fn ($bot) => "User-Agent: {$bot}", $bots),
             ...array_map(fn ($path) => "Allow: {$path}", $allow),
-            'Disallow: /api/', '',
+            'Disallow: /api/', 'Disallow: /b/', '',
             'Host: '.Seo::siteUrl(),
             'Sitemap: '.Seo::siteUrl().'/sitemap.xml',
         ];

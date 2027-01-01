@@ -20,8 +20,10 @@ class SiteHeaders
         $response = $next($request);
         $headers = $response->headers;
 
-        // The Vite dev server uses another port and inline scripts the policy would block
-        if (! Vite::isRunningHot()) {
+        // The Vite dev server uses another port and inline scripts the policy would block.
+        // PDFs (invoice links) skip it: object-src 'none' stops browsers showing a PDF inline.
+        $isPdf = str_starts_with((string) $headers->get('Content-Type'), 'application/pdf');
+        if (! Vite::isRunningHot() && ! $isPdf) {
             $headers->set('Content-Security-Policy', self::policy($request->isSecure()));
         }
         $headers->set('X-Frame-Options', 'DENY');

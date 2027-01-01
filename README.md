@@ -40,6 +40,13 @@ git pull && bash deploy.sh
 
 Images uploaded in the admin portal stay on the server. They are not in git, so include `public/uploads` in backups.
 
+## Invoice links from the CRM
+
+The CRM sends customers invoice links like `https://www.janathamotors.com/b/7KX3M9QHTA`.
+This site fetches the PDF from the CRM behind the scenes, so the CRM's address is never shown.
+Set `CRM_BILL_URL` and `CRM_BILL_PROXY_KEY` in `.env` (the key must match `BILL_LINK_PROXY_KEY`
+in the CRM's `.env`), then run `php artisan optimize`. Until then `/b/...` shows "not available".
+
 ## Copying the MongoDB data
 
 ```bash

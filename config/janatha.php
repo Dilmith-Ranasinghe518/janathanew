@@ -32,6 +32,13 @@ return [
         'query' => env('GOOGLE_PLACE_QUERY') ?: 'Janatha Motors, Panchikawatta Road, Colombo 10, Sri Lanka',
     ],
 
+    // Invoice links sent from the CRM on WhatsApp (https://www.janathamotors.com/b/<code>).
+    // The bill is fetched from the CRM server-to-server, so customers never see the CRM's address.
+    'crm_bills' => [
+        'url' => rtrim((string) env('CRM_BILL_URL', ''), '/') ?: null,
+        'key' => env('CRM_BILL_PROXY_KEY') ?: null,
+    ],
+
     'inquiry_email' => [
         'enabled' => (bool) env('INQUIRY_EMAIL_ENABLED', false),
         'to' => env('INQUIRY_NOTIFY_TO') ?: 'janathamotors@gmail.com',
